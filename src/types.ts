@@ -1,40 +1,51 @@
+export type ProjectCategory = 'ml-nlp' | 'systems-fullstack' | 'data-analytics';
 
 export interface Project {
+  id: string;
   title: string;
-  tech: string;
-  date: string;
-  description: string[];
-  type: string;
-  demoLink?: string;
-  codeLink?: string;
-  impact?: string;
+  shortCategory: string;
+  year: string;
+  context: string;
+  categories: ProjectCategory[];
+  tagline: string;
+  summary: string;
+  highlight: string;
+  technicalNotes: string[];
+  stack: string[];
+  codeUrl?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  reportUrl?: string;
+  previewImage?: string;
+  previewAlt?: string;
+  featured?: boolean;
 }
 
-export interface Education {
+export interface OpenSourceContribution {
+  project: string;
+  role: string;
+  date: string;
+  prLabel: string;
+  prUrl: string;
+  summary: string;
+  stack: string[];
+}
+
+export interface SkillGroup {
+  label: string;
+  items: string[];
+}
+
+export interface EducationEntry {
   year: string;
   degree: string;
   institute: string;
-  score: string;
+  note?: string;
 }
 
-export interface SkillCategory {
-  category: string;
-  skills: string[];
-}
-
-export interface Experience {
+export interface LeadershipRole {
   role: string;
   organization: string;
-  duration: string;
-  details: string[];
-}
-
-export interface Course {
-  category: string;
-  courses: string[];
-}
-
-export interface ChatMessage {
-  role: 'user' | 'model';
-  text: string;
+  dates: string;
+  summary: string;
 }

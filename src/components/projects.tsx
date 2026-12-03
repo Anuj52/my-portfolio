@@ -1,144 +1,172 @@
-import { ArrowUpRight, Github, Zap } from 'lucide-react';
-import { PROJECTS } from '../constants';
-import type { Project } from '../types';
+import { useState } from 'react';
+import { ArrowRight, ArrowUpRight, Minus, Plus } from 'lucide-react';
+import { CATEGORY_TABS, PROJECTS } from '../constants';
+import type { Project, ProjectCategory } from '../types';
 import { isRealLink, linkProps } from '../utils';
-import Reveal from './Reveal';
-import Section from './Section';
-import SpotlightCard from './SpotlightCard';
-
-interface ProjectCardProps {
-  project: Project;
-  index: number;
-  featured: boolean;
-}
-
-function ProjectCard({ project, index, featured }: ProjectCardProps) {
-  const techs = project.tech
-    .split(',')
-    .map((tech) => tech.trim())
-    .filter(Boolean);
-
-  // For "Self Project" the date just repeats the type, so only show the date when it adds information.
-  const showDate = Boolean(project.date) && project.date !== project.type;
-
-  const impact = project.impact ? (
-    <div className="flex gap-3 rounded-card border border-accent/25 bg-accent/10 p-4">
-      <Zap size={18} className="mt-1 shrink-0 text-accent" aria-hidden="true" />
-      <p className="leading-relaxed text-fg/90">
-        <span className="sr-only">Impact: </span>
-        {project.impact}
-      </p>
-    </div>
-  ) : null;
-
-  const bullets = (
-    <ul className="space-y-4">
-      {project.description.map((line) => (
-        <li key={line} className="flex gap-3 leading-relaxed text-muted">
-          <span aria-hidden="true" className="mt-[11px] size-1 shrink-0 rounded-full bg-subtle" />
-          {line}
-        </li>
-      ))}
-    </ul>
-  );
-
-  const links = (
-    <div className="flex flex-wrap gap-4">
-      {isRealLink(project.demoLink) && (
-        <a
-          href={project.demoLink}
-          {...linkProps(project.demoLink)}
-          aria-label={`Live demo of ${project.title}`}
-          className="btn btn-primary btn-sm"
-        >
-          Live demo <ArrowUpRight size={16} aria-hidden="true" />
-        </a>
-      )}
-      {isRealLink(project.codeLink) && (
-        <a
-          href={project.codeLink}
-          {...linkProps(project.codeLink)}
-          aria-label={`Source code of ${project.title} on GitHub`}
-          className="btn btn-ghost btn-sm"
-        >
-          <Github size={16} aria-hidden="true" /> Source code
-        </a>
-      )}
-    </div>
-  );
-
-  return (
-    <SpotlightCard as="article" className="flex h-full flex-col p-6 sm:p-8">
-      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-4">
-        <p className="flex items-center gap-3 font-mono">
-          <span className="text-sm text-accent-text">{String(index + 1).padStart(2, '0')}</span>
-          {showDate && (
-            <span className="whitespace-nowrap text-xs uppercase tracking-wider text-subtle">{project.date}</span>
-          )}
-        </p>
-        <p className="whitespace-nowrap rounded-full border border-accent/40 bg-accent/10 px-3 py-1 font-mono text-xs uppercase tracking-wider text-accent-text">
-          {project.type}
-        </p>
-      </header>
-
-      <h3 className="mt-6 text-h3">{project.title}</h3>
-
-      <ul aria-label="Technologies used" className="mt-4 flex flex-wrap gap-2">
-        {techs.map((tech) => (
-          <li key={tech} className="chip chip-hover">
-            {tech}
-          </li>
-        ))}
-      </ul>
-
-      {featured ? (
-        // Featured card: impact + links on the left (5 of 12 columns), details on the right (7 of 12)
-        <div className="mt-8 grid flex-1 gap-8 lg:grid-cols-12">
-          <div className="flex flex-col gap-6 lg:col-span-5">
-            {impact}
-            <div className="mt-auto">{links}</div>
-          </div>
-          <div className="lg:col-span-7">{bullets}</div>
-        </div>
-      ) : (
-        <>
-          {impact && <div className="mt-6">{impact}</div>}
-          <div className="mt-6 flex-1">{bullets}</div>
-          <div className="mt-8">{links}</div>
-        </>
-      )}
-    </SpotlightCard>
-  );
-}
+import ProjectModal from './ProjectModal';
 
 export default function Projects() {
+  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [showAll, setShowAll] = useState(false);
+  const [activeCategory, setActiveCategory] = useState<'all' | ProjectCategory>('all');
+
+  const featuredProjects = PROJECTS.filter((p) => p.featured);
+  const archiveProjects = PROJECTS.filter((p) => !p.featured);
+  const filteredArchive = archiveProjects.filter(
+    (p) => activeCategory === 'all' || p.categories.includes(activeCategory),
+  );
+
   return (
-    <Section
-      id="projects"
-      index="03"
-      eyebrow="Projects"
-      title={
-        <>
-          Featured <span className="hl">projects</span>
-        </>
-      }
-    >
-      <div className="grid gap-6 md:grid-cols-2">
-        {PROJECTS.map((project, i) => {
-          const isFeatured = i === 0;
-          // Keep the grid tidy: if the last card would sit alone on a row, let it span the full width.
-          const isOrphan = i === PROJECTS.length - 1 && PROJECTS.length % 2 === 0;
-          return (
-            <Reveal
-              key={project.title}
-              delay={i > 0 ? ((i - 1) % 2) * 0.08 : 0}
-              className={isFeatured || isOrphan ? 'md:col-span-2' : ''}
+    <section id="projects" aria-labelledby="projects-title" className="border-t border-line py-16 sm:py-20">
+      <div className="mx-auto max-w-[840px] px-5 sm:px-8">
+        <div className="flex flex-col justify-between gap-2 pb-8 sm:flex-row sm:items-end">
+          <h2 id="projects-title" className="font-serif text-2xl font-medium tracking-tight text-fg sm:text-3xl">
+            Selected work
+          </h2>
+          <p className="font-mono text-xs text-subtle">Click any project for technical details</p>
+        </div>
+
+        {/* Clean 2x2 Grid of 4 Flagship Projects */}
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          {featuredProjects.map((project) => (
+            <article
+              key={project.id}
+              onClick={() => setSelectedProject(project)}
+              className="group relative flex cursor-pointer flex-col justify-between rounded-md border border-line bg-surface/60 p-6 transition-colors hover:border-line-strong hover:bg-surface"
             >
-              <ProjectCard project={project} index={i} featured={isFeatured} />
-            </Reveal>
-          );
-        })}
+              <div>
+                <div className="font-mono text-xs text-subtle">
+                  {project.shortCategory} · {project.year}
+                </div>
+                <h3 className="mt-2 font-serif text-xl font-medium text-fg">
+                  <button
+                    type="button"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setSelectedProject(project);
+                    }}
+                    className="text-left transition-colors group-hover:text-accent-text focus-visible:outline-none"
+                  >
+                    {project.title}
+                  </button>
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{project.tagline}</p>
+              </div>
+
+              <div className="mt-5 flex items-center justify-between border-t border-line pt-3 font-mono text-xs">
+                {isRealLink(project.liveUrl) ? (
+                  <a
+                    href={project.liveUrl}
+                    {...linkProps(project.liveUrl)}
+                    onClick={(e) => e.stopPropagation()}
+                    className="editorial-link inline-flex items-center gap-1 font-medium text-accent-text"
+                  >
+                    <span>{project.highlight}</span>
+                    <ArrowUpRight size={12} aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span className="font-medium text-accent-text">{project.highlight}</span>
+                )}
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedProject(project);
+                  }}
+                  className="inline-flex items-center gap-1 text-subtle transition-colors group-hover:text-fg"
+                >
+                  <span>Details</span>
+                  <ArrowRight size={12} aria-hidden="true" />
+                </button>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        {/* Progressive Disclosure Toggle for Remaining 6 Projects */}
+        <div className="mt-8">
+          <button
+            type="button"
+            onClick={() => setShowAll((prev) => !prev)}
+            aria-expanded={showAll}
+            className="inline-flex items-center gap-2 font-mono text-xs text-muted transition-colors hover:text-fg"
+          >
+            {showAll ? (
+              <>
+                <Minus size={13} aria-hidden="true" />
+                <span>Hide additional projects</span>
+              </>
+            ) : (
+              <>
+                <Plus size={13} aria-hidden="true" />
+                <span>
+                  Show all {PROJECTS.length} projects ({archiveProjects.length} more)
+                </span>
+              </>
+            )}
+          </button>
+
+          {showAll && (
+            <div className="mt-6 space-y-4">
+              <div
+                role="tablist"
+                aria-label="Filter additional projects"
+                className="flex flex-wrap gap-x-5 gap-y-2 border-b border-line pb-3 text-sm"
+              >
+                {CATEGORY_TABS.map((tab) => {
+                  const isSelected = activeCategory === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isSelected}
+                      onClick={() => setActiveCategory(tab.id)}
+                      className={`pb-1 transition-colors ${
+                        isSelected
+                          ? 'border-b border-accent-text font-medium text-fg'
+                          : 'text-subtle hover:text-fg'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="divide-y divide-line border-b border-line">
+                {filteredArchive.map((project) => (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => setSelectedProject(project)}
+                    className="group grid w-full grid-cols-1 gap-2 py-4 text-left transition-colors hover:bg-surface/50 sm:grid-cols-12 sm:items-baseline sm:gap-4 sm:px-2"
+                  >
+                    <div className="sm:col-span-5">
+                      <span className="font-medium text-fg group-hover:text-accent-text">
+                        {project.title}
+                      </span>
+                      <div className="font-mono text-xs text-subtle">
+                        {project.shortCategory} · {project.year}
+                      </div>
+                    </div>
+                    <p className="text-sm text-muted sm:col-span-5">{project.tagline}</p>
+                    <div className="flex items-center justify-between font-mono text-xs text-subtle sm:col-span-2 sm:justify-end sm:gap-2">
+                      <span className="text-accent-text sm:hidden">{project.highlight}</span>
+                      <span className="inline-flex items-center gap-1 group-hover:text-fg">
+                        <span>Details</span>
+                        <ArrowRight size={12} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
       </div>
-    </Section>
+
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
+    </section>
   );
 }

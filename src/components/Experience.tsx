@@ -1,42 +1,40 @@
-import { EXPERIENCE } from '../constants';
-import Reveal from './Reveal';
-import Section from './Section';
-import SpotlightCard from './SpotlightCard';
+import { CERTIFICATIONS, CO_CURRICULAR, LEADERSHIP } from '../constants';
 
 export default function Experience() {
   return (
-    <Section
-      id="experience"
-      index="04"
-      eyebrow="Leadership"
-      title={
-        <>
-          Leadership <span className="hl">experience</span>
-        </>
-      }
-    >
-      <div className="space-y-6">
-        {EXPERIENCE.map((exp, i) => (
-          <Reveal key={`${exp.role}-${exp.organization}`} delay={i * 0.08}>
-            <SpotlightCard as="article" className="grid gap-8 p-6 sm:p-8 lg:grid-cols-12">
-              <div className="lg:col-span-5">
-                <p className="chip">{exp.duration}</p>
-                <h3 className="mt-6 text-h3">{exp.role}</h3>
-                <p className="mt-2 text-lg text-accent-text">{exp.organization}</p>
+    <div className="space-y-6">
+      <div className="grid grid-cols-1 gap-3 border-t border-line pt-6 sm:grid-cols-12 sm:gap-6">
+        <div className="font-mono text-xs uppercase tracking-wider text-subtle sm:col-span-4">
+          Leadership &amp; Campus
+        </div>
+        <div className="space-y-4 sm:col-span-8">
+          {LEADERSHIP.map((item) => (
+            <div key={item.role} className="space-y-1">
+              <div className="flex flex-col justify-between gap-0.5 sm:flex-row sm:items-baseline">
+                <div className="text-sm font-medium text-fg">
+                  {item.role} <span className="font-normal text-muted">· {item.organization}</span>
+                </div>
+                <span className="shrink-0 font-mono text-xs text-subtle">{item.dates}</span>
               </div>
+              <p className="text-sm leading-relaxed text-muted">{item.summary}</p>
+            </div>
+          ))}
 
-              <ul className="space-y-4 lg:col-span-7">
-                {exp.details.map((detail) => (
-                  <li key={detail} className="flex gap-4 text-muted">
-                    <span aria-hidden="true" className="mt-2.5 size-1.5 shrink-0 rounded-full bg-accent" />
-                    <span className="leading-relaxed">{detail}</span>
-                  </li>
-                ))}
-              </ul>
-            </SpotlightCard>
-          </Reveal>
-        ))}
+          <p className="pt-1 text-sm text-muted">
+            <span className="font-medium text-fg">Co-curricular: </span>
+            {CO_CURRICULAR.join(' · ')}
+          </p>
+        </div>
       </div>
-    </Section>
+
+      <div className="grid grid-cols-1 gap-2 border-t border-line pt-6 sm:grid-cols-12 sm:gap-6">
+        <div className="font-mono text-xs uppercase tracking-wider text-subtle sm:col-span-4">
+          Certifications
+        </div>
+        <div className="text-sm leading-relaxed text-muted sm:col-span-8">
+          {CERTIFICATIONS.join(' · ')}
+        </div>
+      </div>
+    </div>
   );
 }

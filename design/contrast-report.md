@@ -6,201 +6,135 @@ WCAG 2.2 thresholds: normal text 4.5:1 (AA) and 7:1 (AAA); large text and UI par
 
 | Palette | Pairs checked | Passing | Failing |
 | --- | ---: | ---: | ---: |
-| Slate & Muted Indigo (`slate-indigo`) | 28 | 28 | 0 |
-| Warm Carbon & Amber (`carbon-amber`) | 28 | 28 | 0 |
-| Nordic Zinc & Arctic Ice (`nordic-zinc`) | 28 | 28 | 0 |
+| Warm Paper (`warm-paper`) | 28 | 28 | 0 |
+| Warm Ink (`warm-ink`) | 28 | 28 | 0 |
 
-## Slate & Muted Indigo
+## Warm Paper
 
-`:root (default)`. Deep charcoal surfaces, indigo identity accent, cyan actions. Site default.
-
-### Tokens
-
-| Token | Hex | Role |
-| --- | --- | --- |
-| `--color-canvas` | `#0B0E14` | page background |
-| `--color-surface` | `#181B24` | cards and panels |
-| `--color-surface-raised` | `#202532` | inputs and hover surfaces |
-| `--color-border` | `#2B3040` | decorative card and divider lines |
-| `--color-border-strong` | `#64748B` | outlines that identify a control (form inputs), and hover borders |
-| `--color-text-primary` | `#E2E8F0` | headings and body copy |
-| `--color-text-secondary` | `#94A3B8` | descriptions and supporting copy |
-| `--color-text-tertiary` | `#8190A8` | labels, placeholders, footer |
-| `--color-accent-primary` | `#6366F1` | identity accent: fills, icons, borders, large type |
-| `--color-accent-primary-text` | `#818CF8` | identity accent for small text on dark surfaces |
-| `--color-accent-secondary` | `#38BDF8` | action accent: buttons, focus ring, progress |
-| `--color-on-accent` | `#0B0E14` | label colour on action and status fills |
-| `--color-success` | `#34D399` | positive status |
-| `--color-alert` | `#F87171` | error status |
-
-### Required pairs
-
-| Foreground | Background | Ratio | Needs | Result | Used for |
-| --- | --- | ---: | ---: | --- | --- |
-| `text-primary` #E2E8F0 | `canvas` #0B0E14 | 15.66:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #94A3B8 | `canvas` #0B0E14 | 7.53:1 | 4.5:1 | AAA | Descriptions and supporting copy |
-| `text-tertiary` #8190A8 | `canvas` #0B0E14 | 5.96:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #818CF8 | `canvas` #0B0E14 | 6.47:1 | 4.5:1 | AA | Small accent text: numbers, years, tags |
-| `accent-secondary` #38BDF8 | `canvas` #0B0E14 | 9.01:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #6366F1 | `canvas` #0B0E14 | 4.32:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #64748B | `canvas` #0B0E14 | 4.05:1 | 3:1 | AA | Outlines that identify form inputs |
-| `text-primary` #E2E8F0 | `surface` #181B24 | 13.95:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #94A3B8 | `surface` #181B24 | 6.70:1 | 4.5:1 | AA | Descriptions and supporting copy |
-| `text-tertiary` #8190A8 | `surface` #181B24 | 5.31:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #818CF8 | `surface` #181B24 | 5.76:1 | 4.5:1 | AA | Small accent text: numbers, years, tags |
-| `accent-secondary` #38BDF8 | `surface` #181B24 | 8.02:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #6366F1 | `surface` #181B24 | 3.85:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #64748B | `surface` #181B24 | 3.61:1 | 3:1 | AA | Outlines that identify form inputs |
-| `text-primary` #E2E8F0 | `surface-raised` #202532 | 12.41:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #94A3B8 | `surface-raised` #202532 | 5.96:1 | 4.5:1 | AA | Descriptions and supporting copy |
-| `text-tertiary` #8190A8 | `surface-raised` #202532 | 4.72:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #818CF8 | `surface-raised` #202532 | 5.13:1 | 4.5:1 | AA | Small accent text: numbers, years, tags |
-| `accent-secondary` #38BDF8 | `surface-raised` #202532 | 7.14:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #6366F1 | `surface-raised` #202532 | 3.42:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #64748B | `surface-raised` #202532 | 3.21:1 | 3:1 | AA | Outlines that identify form inputs |
-| `success` #34D399 | `canvas` #0B0E14 | 10.04:1 | 4.5:1 | AAA | Status text and dot |
-| `success` #34D399 | `surface` #181B24 | 8.94:1 | 4.5:1 | AAA | Status text and dot on cards |
-| `alert` #F87171 | `canvas` #0B0E14 | 6.98:1 | 4.5:1 | AA | Error text |
-| `alert` #F87171 | `surface` #181B24 | 6.21:1 | 4.5:1 | AA | Error text on cards |
-| `on-accent` #0B0E14 | `accent-secondary` #38BDF8 | 9.01:1 | 4.5:1 | AAA | Label on primary buttons and the logo badge |
-| `on-accent` #0B0E14 | `success` #34D399 | 10.04:1 | 4.5:1 | AAA | Label on the "sent" button state |
-| `on-accent` #0B0E14 | `alert` #F87171 | 6.98:1 | 4.5:1 | AA | Label on the "error" button state |
-
-### Reference pairs (no threshold)
-
-| Foreground | Background | Ratio | Note |
-| --- | --- | ---: | --- |
-| `border` #2B3040 | `canvas` #0B0E14 | 1.47:1 | Decorative card and divider lines. Content is identified by text, so no ratio is required. |
-| `border` #2B3040 | `surface` #181B24 | 1.30:1 | Decorative card and divider lines. |
-| `on-accent` #0B0E14 | `accent-primary` #6366F1 | 4.32:1 | Dark label on an accent-primary fill. Below 4.5:1, avoid small text here. |
-| `text-primary` #E2E8F0 | `accent-primary` #6366F1 | 3.62:1 | Light label on an accent-primary fill. Below 4.5:1, avoid small text here. |
-
-## Warm Carbon & Amber
-
-`data-theme="carbon-amber"`. Coffee-brown carbon base, archival amber highlights, parchment text.
+`:root (default)`. Warm archival paper canvas, charcoal ink, deep terracotta accent. Site default.
 
 ### Tokens
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--color-canvas` | `#121110` | page background |
-| `--color-surface` | `#1C1A17` | cards and panels |
-| `--color-surface-raised` | `#26231F` | inputs and hover surfaces |
-| `--color-border` | `#35312C` | decorative card and divider lines |
-| `--color-border-strong` | `#7A6E61` | outlines that identify a control (form inputs), and hover borders |
-| `--color-text-primary` | `#F3EFEA` | headings and body copy (parchment) |
-| `--color-text-secondary` | `#B9B1A5` | descriptions and supporting copy |
-| `--color-text-tertiary` | `#9C9487` | labels, placeholders, footer |
-| `--color-accent-primary` | `#E5A93C` | identity accent: fills, icons, borders, large type |
-| `--color-accent-primary-text` | `#E5A93C` | identity accent for small text (amber already passes on dark) |
-| `--color-accent-secondary` | `#E5A93C` | action accent: buttons, focus ring, progress |
-| `--color-on-accent` | `#121110` | label colour on action and status fills |
-| `--color-success` | `#8FC27C` | positive status |
-| `--color-alert` | `#EE8B79` | error status |
+| `--color-canvas` | `#FAF8F4` | warm archival paper background |
+| `--color-surface` | `#F2EEE6` | subtle warm inset surface |
+| `--color-surface-raised` | `#E8E2D7` | elevated tint and hover surface |
+| `--color-border` | `#DCD4C6` | hairline editorial rules and dividers |
+| `--color-border-strong` | `#6E675C` | form input outlines and active borders |
+| `--color-text-primary` | `#181715` | primary charcoal ink for headings and prose |
+| `--color-text-secondary` | `#4A4640` | supporting prose and descriptions |
+| `--color-text-tertiary` | `#5D584F` | metadata, labels, and captions |
+| `--color-accent-primary` | `#9E3818` | terracotta accent for icons, rules, and large type |
+| `--color-accent-primary-text` | `#8C3014` | deep terracotta for small accent text |
+| `--color-accent-secondary` | `#8C3014` | primary button fill, links, and focus ring |
+| `--color-on-accent` | `#FAF8F4` | label colour on solid accent fills |
+| `--color-success` | `#1D6B48` | positive status |
+| `--color-alert` | `#A82828` | error status |
 
 ### Required pairs
 
 | Foreground | Background | Ratio | Needs | Result | Used for |
 | --- | --- | ---: | ---: | --- | --- |
-| `text-primary` #F3EFEA | `canvas` #121110 | 16.47:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #B9B1A5 | `canvas` #121110 | 8.88:1 | 4.5:1 | AAA | Descriptions and supporting copy |
-| `text-tertiary` #9C9487 | `canvas` #121110 | 6.28:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #E5A93C | `canvas` #121110 | 9.04:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
-| `accent-secondary` #E5A93C | `canvas` #121110 | 9.04:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #E5A93C | `canvas` #121110 | 9.04:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #7A6E61 | `canvas` #121110 | 3.79:1 | 3:1 | AA | Outlines that identify form inputs |
-| `text-primary` #F3EFEA | `surface` #1C1A17 | 15.16:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #B9B1A5 | `surface` #1C1A17 | 8.18:1 | 4.5:1 | AAA | Descriptions and supporting copy |
-| `text-tertiary` #9C9487 | `surface` #1C1A17 | 5.78:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #E5A93C | `surface` #1C1A17 | 8.32:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
-| `accent-secondary` #E5A93C | `surface` #1C1A17 | 8.32:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #E5A93C | `surface` #1C1A17 | 8.32:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #7A6E61 | `surface` #1C1A17 | 3.49:1 | 3:1 | AA | Outlines that identify form inputs |
-| `text-primary` #F3EFEA | `surface-raised` #26231F | 13.66:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #B9B1A5 | `surface-raised` #26231F | 7.36:1 | 4.5:1 | AAA | Descriptions and supporting copy |
-| `text-tertiary` #9C9487 | `surface-raised` #26231F | 5.21:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #E5A93C | `surface-raised` #26231F | 7.50:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
-| `accent-secondary` #E5A93C | `surface-raised` #26231F | 7.50:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #E5A93C | `surface-raised` #26231F | 7.50:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #7A6E61 | `surface-raised` #26231F | 3.15:1 | 3:1 | AA | Outlines that identify form inputs |
-| `success` #8FC27C | `canvas` #121110 | 9.13:1 | 4.5:1 | AAA | Status text and dot |
-| `success` #8FC27C | `surface` #1C1A17 | 8.41:1 | 4.5:1 | AAA | Status text and dot on cards |
-| `alert` #EE8B79 | `canvas` #121110 | 7.72:1 | 4.5:1 | AAA | Error text |
-| `alert` #EE8B79 | `surface` #1C1A17 | 7.11:1 | 4.5:1 | AAA | Error text on cards |
-| `on-accent` #121110 | `accent-secondary` #E5A93C | 9.04:1 | 4.5:1 | AAA | Label on primary buttons and the logo badge |
-| `on-accent` #121110 | `success` #8FC27C | 9.13:1 | 4.5:1 | AAA | Label on the "sent" button state |
-| `on-accent` #121110 | `alert` #EE8B79 | 7.72:1 | 4.5:1 | AAA | Label on the "error" button state |
+| `text-primary` #181715 | `canvas` #FAF8F4 | 16.88:1 | 4.5:1 | AAA | Headings and body copy |
+| `text-secondary` #4A4640 | `canvas` #FAF8F4 | 8.83:1 | 4.5:1 | AAA | Descriptions and supporting copy |
+| `text-tertiary` #5D584F | `canvas` #FAF8F4 | 6.65:1 | 4.5:1 | AA | Labels, placeholders, footer |
+| `accent-primary-text` #8C3014 | `canvas` #FAF8F4 | 7.77:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
+| `accent-secondary` #8C3014 | `canvas` #FAF8F4 | 7.77:1 | 4.5:1 | AAA | Links and hover text in the action colour |
+| `accent-primary` #9E3818 | `canvas` #FAF8F4 | 6.52:1 | 3:1 | AA | Icons, dots, borders, large display type |
+| `border-strong` #6E675C | `canvas` #FAF8F4 | 5.26:1 | 3:1 | AA | Outlines that identify form inputs |
+| `text-primary` #181715 | `surface` #F2EEE6 | 15.48:1 | 4.5:1 | AAA | Headings and body copy |
+| `text-secondary` #4A4640 | `surface` #F2EEE6 | 8.09:1 | 4.5:1 | AAA | Descriptions and supporting copy |
+| `text-tertiary` #5D584F | `surface` #F2EEE6 | 6.10:1 | 4.5:1 | AA | Labels, placeholders, footer |
+| `accent-primary-text` #8C3014 | `surface` #F2EEE6 | 7.12:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
+| `accent-secondary` #8C3014 | `surface` #F2EEE6 | 7.12:1 | 4.5:1 | AAA | Links and hover text in the action colour |
+| `accent-primary` #9E3818 | `surface` #F2EEE6 | 5.98:1 | 3:1 | AA | Icons, dots, borders, large display type |
+| `border-strong` #6E675C | `surface` #F2EEE6 | 4.82:1 | 3:1 | AA | Outlines that identify form inputs |
+| `text-primary` #181715 | `surface-raised` #E8E2D7 | 13.89:1 | 4.5:1 | AAA | Headings and body copy |
+| `text-secondary` #4A4640 | `surface-raised` #E8E2D7 | 7.26:1 | 4.5:1 | AAA | Descriptions and supporting copy |
+| `text-tertiary` #5D584F | `surface-raised` #E8E2D7 | 5.47:1 | 4.5:1 | AA | Labels, placeholders, footer |
+| `accent-primary-text` #8C3014 | `surface-raised` #E8E2D7 | 6.39:1 | 4.5:1 | AA | Small accent text: numbers, years, tags |
+| `accent-secondary` #8C3014 | `surface-raised` #E8E2D7 | 6.39:1 | 4.5:1 | AA | Links and hover text in the action colour |
+| `accent-primary` #9E3818 | `surface-raised` #E8E2D7 | 5.37:1 | 3:1 | AA | Icons, dots, borders, large display type |
+| `border-strong` #6E675C | `surface-raised` #E8E2D7 | 4.33:1 | 3:1 | AA | Outlines that identify form inputs |
+| `success` #1D6B48 | `canvas` #FAF8F4 | 6.09:1 | 4.5:1 | AA | Status text and dot |
+| `success` #1D6B48 | `surface` #F2EEE6 | 5.58:1 | 4.5:1 | AA | Status text and dot on cards |
+| `alert` #A82828 | `canvas` #FAF8F4 | 6.60:1 | 4.5:1 | AA | Error text |
+| `alert` #A82828 | `surface` #F2EEE6 | 6.05:1 | 4.5:1 | AA | Error text on cards |
+| `on-accent` #FAF8F4 | `accent-secondary` #8C3014 | 7.77:1 | 4.5:1 | AAA | Label on primary buttons and the logo badge |
+| `on-accent` #FAF8F4 | `success` #1D6B48 | 6.09:1 | 4.5:1 | AA | Label on the "sent" button state |
+| `on-accent` #FAF8F4 | `alert` #A82828 | 6.60:1 | 4.5:1 | AA | Label on the "error" button state |
 
 ### Reference pairs (no threshold)
 
 | Foreground | Background | Ratio | Note |
 | --- | --- | ---: | --- |
-| `border` #35312C | `canvas` #121110 | 1.46:1 | Decorative card and divider lines. Content is identified by text, so no ratio is required. |
-| `border` #35312C | `surface` #1C1A17 | 1.34:1 | Decorative card and divider lines. |
-| `on-accent` #121110 | `accent-primary` #E5A93C | 9.04:1 | Dark label on an accent-primary fill. Passes 4.5:1, usable for small text. |
-| `text-primary` #F3EFEA | `accent-primary` #E5A93C | 1.82:1 | Light label on an accent-primary fill. Below 4.5:1, avoid small text here. |
+| `border` #DCD4C6 | `canvas` #FAF8F4 | 1.38:1 | Decorative card and divider lines. Content is identified by text, so no ratio is required. |
+| `border` #DCD4C6 | `surface` #F2EEE6 | 1.27:1 | Decorative card and divider lines. |
+| `on-accent` #FAF8F4 | `accent-primary` #9E3818 | 6.52:1 | Dark label on an accent-primary fill. Passes 4.5:1, usable for small text. |
+| `text-primary` #181715 | `accent-primary` #9E3818 | 2.58:1 | Light label on an accent-primary fill. Below 4.5:1, avoid small text here. |
 
-## Nordic Zinc & Arctic Ice
+## Warm Ink
 
-`data-theme="nordic-zinc"`. Near-black zinc, monochrome apart from a single crisp cyan accent.
+`data-theme="warm-ink"`. Deep espresso ink canvas, parchment text, warm clay accent. Optional dark mode.
 
 ### Tokens
 
 | Token | Hex | Role |
 | --- | --- | --- |
-| `--color-canvas` | `#09090B` | page background |
-| `--color-surface` | `#18181B` | cards and panels |
-| `--color-surface-raised` | `#232326` | inputs and hover surfaces |
-| `--color-border` | `#2A2A2E` | decorative card and divider lines |
-| `--color-border-strong` | `#71717A` | outlines that identify a control (form inputs), and hover borders |
-| `--color-text-primary` | `#E4E4E7` | headings and body copy |
-| `--color-text-secondary` | `#A1A1AA` | descriptions and supporting copy |
-| `--color-text-tertiary` | `#8B8B94` | labels, placeholders, footer |
-| `--color-accent-primary` | `#38BDF8` | identity accent: fills, icons, borders, large type |
-| `--color-accent-primary-text` | `#38BDF8` | identity accent for small text (cyan already passes on dark) |
-| `--color-accent-secondary` | `#38BDF8` | action accent: buttons, focus ring, progress |
-| `--color-on-accent` | `#09090B` | label colour on action and status fills |
-| `--color-success` | `#4ADE80` | positive status |
-| `--color-alert` | `#F87171` | error status |
+| `--color-canvas` | `#141311` | warm espresso ink canvas |
+| `--color-surface` | `#1C1A17` | subtle raised card surface |
+| `--color-surface-raised` | `#25221E` | hover tint and active controls |
+| `--color-border` | `#322E28` | hairline editorial rules and dividers |
+| `--color-border-strong` | `#7D7569` | form input outlines and active borders |
+| `--color-text-primary` | `#F2EDE4` | warm parchment ink for headings and prose |
+| `--color-text-secondary` | `#B8B0A4` | supporting prose and descriptions |
+| `--color-text-tertiary` | `#9A9286` | metadata, labels, and captions |
+| `--color-accent-primary` | `#DF7A57` | warm clay accent for icons, rules, and large type |
+| `--color-accent-primary-text` | `#E88D6D` | warm clay for small accent text |
+| `--color-accent-secondary` | `#E88D6D` | primary button fill, links, and focus ring |
+| `--color-on-accent` | `#141311` | label colour on solid accent fills |
+| `--color-success` | `#6DBE92` | positive status |
+| `--color-alert` | `#F08078` | error status |
 
 ### Required pairs
 
 | Foreground | Background | Ratio | Needs | Result | Used for |
 | --- | --- | ---: | ---: | --- | --- |
-| `text-primary` #E4E4E7 | `canvas` #09090B | 15.67:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #A1A1AA | `canvas` #09090B | 7.76:1 | 4.5:1 | AAA | Descriptions and supporting copy |
-| `text-tertiary` #8B8B94 | `canvas` #09090B | 5.89:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #38BDF8 | `canvas` #09090B | 9.28:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
-| `accent-secondary` #38BDF8 | `canvas` #09090B | 9.28:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #38BDF8 | `canvas` #09090B | 9.28:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #71717A | `canvas` #09090B | 4.11:1 | 3:1 | AA | Outlines that identify form inputs |
-| `text-primary` #E4E4E7 | `surface` #18181B | 13.96:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #A1A1AA | `surface` #18181B | 6.91:1 | 4.5:1 | AA | Descriptions and supporting copy |
-| `text-tertiary` #8B8B94 | `surface` #18181B | 5.24:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #38BDF8 | `surface` #18181B | 8.27:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
-| `accent-secondary` #38BDF8 | `surface` #18181B | 8.27:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #38BDF8 | `surface` #18181B | 8.27:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #71717A | `surface` #18181B | 3.66:1 | 3:1 | AA | Outlines that identify form inputs |
-| `text-primary` #E4E4E7 | `surface-raised` #232326 | 12.35:1 | 4.5:1 | AAA | Headings and body copy |
-| `text-secondary` #A1A1AA | `surface-raised` #232326 | 6.11:1 | 4.5:1 | AA | Descriptions and supporting copy |
-| `text-tertiary` #8B8B94 | `surface-raised` #232326 | 4.64:1 | 4.5:1 | AA | Labels, placeholders, footer |
-| `accent-primary-text` #38BDF8 | `surface-raised` #232326 | 7.31:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
-| `accent-secondary` #38BDF8 | `surface-raised` #232326 | 7.31:1 | 4.5:1 | AAA | Links and hover text in the action colour |
-| `accent-primary` #38BDF8 | `surface-raised` #232326 | 7.31:1 | 3:1 | AA | Icons, dots, borders, large display type |
-| `border-strong` #71717A | `surface-raised` #232326 | 3.24:1 | 3:1 | AA | Outlines that identify form inputs |
-| `success` #4ADE80 | `canvas` #09090B | 11.41:1 | 4.5:1 | AAA | Status text and dot |
-| `success` #4ADE80 | `surface` #18181B | 10.16:1 | 4.5:1 | AAA | Status text and dot on cards |
-| `alert` #F87171 | `canvas` #09090B | 7.19:1 | 4.5:1 | AAA | Error text |
-| `alert` #F87171 | `surface` #18181B | 6.40:1 | 4.5:1 | AA | Error text on cards |
-| `on-accent` #09090B | `accent-secondary` #38BDF8 | 9.28:1 | 4.5:1 | AAA | Label on primary buttons and the logo badge |
-| `on-accent` #09090B | `success` #4ADE80 | 11.41:1 | 4.5:1 | AAA | Label on the "sent" button state |
-| `on-accent` #09090B | `alert` #F87171 | 7.19:1 | 4.5:1 | AAA | Label on the "error" button state |
+| `text-primary` #F2EDE4 | `canvas` #141311 | 15.92:1 | 4.5:1 | AAA | Headings and body copy |
+| `text-secondary` #B8B0A4 | `canvas` #141311 | 8.65:1 | 4.5:1 | AAA | Descriptions and supporting copy |
+| `text-tertiary` #9A9286 | `canvas` #141311 | 6.03:1 | 4.5:1 | AA | Labels, placeholders, footer |
+| `accent-primary-text` #E88D6D | `canvas` #141311 | 7.48:1 | 4.5:1 | AAA | Small accent text: numbers, years, tags |
+| `accent-secondary` #E88D6D | `canvas` #141311 | 7.48:1 | 4.5:1 | AAA | Links and hover text in the action colour |
+| `accent-primary` #DF7A57 | `canvas` #141311 | 6.24:1 | 3:1 | AA | Icons, dots, borders, large display type |
+| `border-strong` #7D7569 | `canvas` #141311 | 4.08:1 | 3:1 | AA | Outlines that identify form inputs |
+| `text-primary` #F2EDE4 | `surface` #1C1A17 | 14.88:1 | 4.5:1 | AAA | Headings and body copy |
+| `text-secondary` #B8B0A4 | `surface` #1C1A17 | 8.08:1 | 4.5:1 | AAA | Descriptions and supporting copy |
+| `text-tertiary` #9A9286 | `surface` #1C1A17 | 5.64:1 | 4.5:1 | AA | Labels, placeholders, footer |
+| `accent-primary-text` #E88D6D | `surface` #1C1A17 | 6.99:1 | 4.5:1 | AA | Small accent text: numbers, years, tags |
+| `accent-secondary` #E88D6D | `surface` #1C1A17 | 6.99:1 | 4.5:1 | AA | Links and hover text in the action colour |
+| `accent-primary` #DF7A57 | `surface` #1C1A17 | 5.83:1 | 3:1 | AA | Icons, dots, borders, large display type |
+| `border-strong` #7D7569 | `surface` #1C1A17 | 3.82:1 | 3:1 | AA | Outlines that identify form inputs |
+| `text-primary` #F2EDE4 | `surface-raised` #25221E | 13.57:1 | 4.5:1 | AAA | Headings and body copy |
+| `text-secondary` #B8B0A4 | `surface-raised` #25221E | 7.37:1 | 4.5:1 | AAA | Descriptions and supporting copy |
+| `text-tertiary` #9A9286 | `surface-raised` #25221E | 5.14:1 | 4.5:1 | AA | Labels, placeholders, footer |
+| `accent-primary-text` #E88D6D | `surface-raised` #25221E | 6.38:1 | 4.5:1 | AA | Small accent text: numbers, years, tags |
+| `accent-secondary` #E88D6D | `surface-raised` #25221E | 6.38:1 | 4.5:1 | AA | Links and hover text in the action colour |
+| `accent-primary` #DF7A57 | `surface-raised` #25221E | 5.32:1 | 3:1 | AA | Icons, dots, borders, large display type |
+| `border-strong` #7D7569 | `surface-raised` #25221E | 3.48:1 | 3:1 | AA | Outlines that identify form inputs |
+| `success` #6DBE92 | `canvas` #141311 | 8.33:1 | 4.5:1 | AAA | Status text and dot |
+| `success` #6DBE92 | `surface` #1C1A17 | 7.79:1 | 4.5:1 | AAA | Status text and dot on cards |
+| `alert` #F08078 | `canvas` #141311 | 7.12:1 | 4.5:1 | AAA | Error text |
+| `alert` #F08078 | `surface` #1C1A17 | 6.66:1 | 4.5:1 | AA | Error text on cards |
+| `on-accent` #141311 | `accent-secondary` #E88D6D | 7.48:1 | 4.5:1 | AAA | Label on primary buttons and the logo badge |
+| `on-accent` #141311 | `success` #6DBE92 | 8.33:1 | 4.5:1 | AAA | Label on the "sent" button state |
+| `on-accent` #141311 | `alert` #F08078 | 7.12:1 | 4.5:1 | AAA | Label on the "error" button state |
 
 ### Reference pairs (no threshold)
 
 | Foreground | Background | Ratio | Note |
 | --- | --- | ---: | --- |
-| `border` #2A2A2E | `canvas` #09090B | 1.39:1 | Decorative card and divider lines. Content is identified by text, so no ratio is required. |
-| `border` #2A2A2E | `surface` #18181B | 1.23:1 | Decorative card and divider lines. |
-| `on-accent` #09090B | `accent-primary` #38BDF8 | 9.28:1 | Dark label on an accent-primary fill. Passes 4.5:1, usable for small text. |
-| `text-primary` #E4E4E7 | `accent-primary` #38BDF8 | 1.68:1 | Light label on an accent-primary fill. Below 4.5:1, avoid small text here. |
+| `border` #322E28 | `canvas` #141311 | 1.37:1 | Decorative card and divider lines. Content is identified by text, so no ratio is required. |
+| `border` #322E28 | `surface` #1C1A17 | 1.28:1 | Decorative card and divider lines. |
+| `on-accent` #141311 | `accent-primary` #DF7A57 | 6.24:1 | Dark label on an accent-primary fill. Passes 4.5:1, usable for small text. |
+| `text-primary` #F2EDE4 | `accent-primary` #DF7A57 | 2.55:1 | Light label on an accent-primary fill. Below 4.5:1, avoid small text here. |

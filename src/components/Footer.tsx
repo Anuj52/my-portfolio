@@ -1,18 +1,20 @@
-import { ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO } from '../constants';
 
 const YEAR = new Date().getFullYear();
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 py-8 text-sm text-subtle sm:flex-row sm:px-8">
-        <p>
-          © {YEAR} {PERSONAL_INFO.name}. Built with React, Tailwind &amp; Framer Motion.
-        </p>
-        <a href="#home" className="inline-flex items-center gap-2 transition-colors hover:text-accent-text">
-          Back to top <ArrowUp size={16} aria-hidden="true" />
-        </a>
+    <footer className="border-t border-line py-8">
+      <div className="mx-auto flex max-w-[840px] flex-col items-start justify-between gap-3 px-5 font-mono text-xs text-subtle sm:flex-row sm:items-center sm:px-8">
+        <div>
+          {PERSONAL_INFO.name} · {PERSONAL_INFO.eyebrow}
+        </div>
+        <div className="flex items-center gap-5">
+          <span>© {YEAR}</span>
+          <a href="#home" className="editorial-link text-fg">
+            Top ↑
+          </a>
+        </div>
       </div>
     </footer>
   );

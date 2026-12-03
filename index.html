@@ -4,55 +4,68 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          if (saved === 'warm-ink') {
+            document.documentElement.dataset.theme = 'warm-ink';
+          }
+        } catch (e) {}
+      })();
+    </script>
+
     <!-- ======================================================================
          SEO
-         Live site URL used below: https://my-portfolio-blush-psi-24.vercel.app
-         If you ever move to a custom domain, replace that URL in this file,
-         in public/robots.txt and in public/sitemap.xml (search & replace).
+         Live site URL: https://my-portfolio-blush-psi-24.vercel.app
          ====================================================================== -->
-    <title>Anuj Chaudhary – Full Stack &amp; ML Developer | IIT Kanpur</title>
+    <title>Anuj Chaudhary — ML, Systems &amp; Full-Stack Engineer</title>
     <meta
       name="description"
-      content="Portfolio of Anuj Chaudhary, a final-year IIT Kanpur student building scalable full stack web apps, data analytics dashboards and machine learning projects."
+      content="Portfolio of Anuj Chaudhary (IIT Kanpur, Class of 2026) — scratch PyTorch Transformers, 6-bit microscaling quantization, reinforcement learning simulations, geospatial analytics dashboards, and full-stack software."
+    />
+    <meta
+      name="keywords"
+      content="Anuj Chaudhary, IIT Kanpur, Machine Learning Engineer, Data Scientist, Full Stack Developer, PyTorch, Transformers, Quantization, FastAPI, Next.js, TypeScript, Portfolio"
     />
     <meta name="author" content="Anuj Chaudhary" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <link rel="canonical" href="https://my-portfolio-blush-psi-24.vercel.app/" />
-    <meta name="theme-color" content="#0B0E14" />
-    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#FAF8F4" />
+    <meta name="color-scheme" content="light dark" />
 
     <!-- Icons -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <!-- Open Graph (WhatsApp, LinkedIn, Facebook, Slack, Discord...) -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Anuj Chaudhary" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:url" content="https://my-portfolio-blush-psi-24.vercel.app/" />
-    <meta property="og:title" content="Anuj Chaudhary – Full Stack &amp; ML Developer | IIT Kanpur" />
+    <meta property="og:title" content="Anuj Chaudhary — ML, Systems &amp; Full-Stack Engineer" />
     <meta
       property="og:description"
-      content="Portfolio of Anuj Chaudhary, a final-year IIT Kanpur student building scalable full stack web apps, data analytics dashboards and machine learning projects."
+      content="IIT Kanpur (Class of 2026). Custom PyTorch Transformers, 6-bit quantization, Dueling DQN simulations, geospatial analytics dashboards, and containerized FastAPI/React systems."
     />
     <meta property="og:image" content="https://my-portfolio-blush-psi-24.vercel.app/og-image.png" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Anuj Chaudhary – Full Stack, Data Analytics and Machine Learning portfolio" />
+    <meta property="og:image:alt" content="Anuj Chaudhary — ML, Systems & Full-Stack Engineer" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Anuj Chaudhary – Full Stack &amp; ML Developer | IIT Kanpur" />
+    <meta name="twitter:title" content="Anuj Chaudhary — ML, Systems &amp; Full-Stack Engineer" />
     <meta
       name="twitter:description"
-      content="Portfolio of Anuj Chaudhary, a final-year IIT Kanpur student building scalable full stack web apps, data analytics dashboards and machine learning projects."
+      content="IIT Kanpur (Class of 2026). Custom PyTorch Transformers, 6-bit quantization, Dueling DQN simulations, geospatial analytics dashboards, and containerized FastAPI/React systems."
     />
     <meta name="twitter:image" content="https://my-portfolio-blush-psi-24.vercel.app/og-image.png" />
-    <meta name="twitter:image:alt" content="Anuj Chaudhary – Full Stack, Data Analytics and Machine Learning portfolio" />
+    <meta name="twitter:image:alt" content="Anuj Chaudhary — ML, Systems & Full-Stack Engineer" />
 
-    <!-- Structured data (helps Google understand who this site is about) -->
+    <!-- Structured data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -61,98 +74,105 @@
             "@type": "WebSite",
             "@id": "https://my-portfolio-blush-psi-24.vercel.app/#website",
             "url": "https://my-portfolio-blush-psi-24.vercel.app/",
-            "name": "Anuj Chaudhary – Portfolio",
+            "name": "Anuj Chaudhary — Portfolio",
             "inLanguage": "en",
             "publisher": { "@id": "https://my-portfolio-blush-psi-24.vercel.app/#person" }
+          },
+          {
+            "@type": "ProfilePage",
+            "@id": "https://my-portfolio-blush-psi-24.vercel.app/#profilepage",
+            "url": "https://my-portfolio-blush-psi-24.vercel.app/",
+            "name": "Anuj Chaudhary — ML, Systems & Full-Stack Engineer",
+            "isPartOf": { "@id": "https://my-portfolio-blush-psi-24.vercel.app/#website" },
+            "mainEntity": { "@id": "https://my-portfolio-blush-psi-24.vercel.app/#person" }
           },
           {
             "@type": "Person",
             "@id": "https://my-portfolio-blush-psi-24.vercel.app/#person",
             "name": "Anuj Chaudhary",
             "url": "https://my-portfolio-blush-psi-24.vercel.app/",
-            "description": "Final year Mechanical Engineering undergraduate at IIT Kanpur with a strong foundation in Full Stack Development, Data Analytics, and Machine Learning.",
+            "email": "mailto:anujmtr07@gmail.com",
+            "telephone": "+91-6396178114",
+            "jobTitle": "B.Tech Mechanical Engineering (Class of 2026) · ML, Data Science & Full-Stack Engineering",
+            "description": "IIT Kanpur undergraduate (Class of 2026) building scratch PyTorch Transformers, low-precision quantization libraries, reinforcement learning simulations, geospatial analytics apps, and transactional web services.",
             "affiliation": {
               "@type": "CollegeOrUniversity",
               "name": "Indian Institute of Technology Kanpur",
               "url": "https://www.iitk.ac.in/"
             },
-            "sameAs": ["https://github.com/Anuj52", "https://linkedin.com/in/Anuj"],
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "Indian Institute of Technology Kanpur",
+              "url": "https://www.iitk.ac.in/"
+            },
+            "sameAs": [
+              "https://github.com/Anuj52",
+              "https://www.linkedin.com/in/anuj-chaudhary-44907421b/"
+            ],
             "knowsAbout": [
-              "Full Stack Development",
-              "Data Analytics",
               "Machine Learning",
+              "Large Language Models",
+              "Natural Language Processing",
+              "Low-Precision Quantization",
+              "Reinforcement Learning",
+              "Data Analytics",
+              "Full-Stack Engineering",
               "Python",
-              "JavaScript",
+              "PyTorch",
+              "TypeScript",
+              "FastAPI",
+              "PostgreSQL",
+              "Next.js",
               "React",
-              "Node.js",
-              "Django",
-              "MongoDB",
-              "D3.js"
+              "Docker"
             ]
           }
         ]
       }
     </script>
 
-    <!-- Fonts: Geist (UI), Geist Mono (labels), Instrument Serif (italic accents) -->
+    <!-- Fonts: Newsreader (editorial serif), Geist (body), JetBrains Mono (metrics & dates) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&display=swap"
     />
   </head>
   <body>
     <div id="root"></div>
 
-    <!-- No-JavaScript fallback: plain-text version of the key content for crawlers that don't run JS
-         (some search engines, AI crawlers, link scrapers). Keep roughly in sync with src/constants.ts. -->
     <noscript>
-      <div style="max-width: 720px; margin: 0 auto; padding: 6rem 1.25rem; font-family: system-ui, sans-serif; line-height: 1.65">
+      <div style="max-width: 720px; margin: 0 auto; padding: 4rem 1.25rem; font-family: Georgia, serif; line-height: 1.65; color: #181715; background: #FAF8F4;">
         <h1>Anuj Chaudhary</h1>
-        <p>Final Year Undergraduate | Mechanical Engineering – Indian Institute of Technology Kanpur</p>
+        <p>B.Tech, Indian Institute of Technology Kanpur (2021 – 2026) · Machine Learning, Systems &amp; Full-Stack Engineering</p>
         <p>
-          Final year student at IIT Kanpur with a strong foundation in Full Stack Development, Data Analytics, and
-          Machine Learning. Passionate about building scalable web applications and data-driven solutions.
+          Building custom PyTorch Transformers and low-bit quantization tools, reinforcement learning simulations,
+          interactive geospatial dashboards, and containerized FastAPI/React applications.
         </p>
 
-        <h2>Projects</h2>
+        <h2>Selected Projects</h2>
         <ul>
-          <li>
-            <a href="https://github.com/Anuj52/CS-661_project/tree/main/Visual%20Analytics%20System%20based%20on%20Google%20Trends%20Visualization">Visual Analytics Dashboard for Google Trends</a>
-            – Python, Flask, D3.js, JSON APIs
-          </li>
-          <li>
-            <a href="https://github.com/Anuj52/Picperfect-Hub">Pic-Picture Hub</a>
-            – Django, REST Framework, Pillow, SQL Parse
-          </li>
-          <li>
-            <a href="https://github.com/Anuj52/Mern-Ecom-project">Ecom-Project Powered by MERN</a>
-            – MongoDB, Express.js, React, Node.js, Redux, JWT
-          </li>
-          <li>
-            <a href="https://github.com/Anuj52/movie-recommender-system">Movie Recommender System</a>
-            – Python, Pandas, NumPy, Scikit-Learn, Streamlit
-          </li>
-          <li>
-            <a href="https://blogsphere-lake.vercel.app/">Blogsphere</a>
-            – React, Node.js, Express.js, MongoDB, Tailwind CSS
-          </li>
+          <li><a href="https://github.com/Anuj52/cs781-project">Legal-Domain LLM &amp; Multi-Task NLP Suite</a> — PyTorch, Byte-Level BPE, PEFT, Knowledge Distillation</li>
+          <li><a href="https://github.com/Anuj52/cs611-g8">Microscaling 6-Bit Quantization Library</a> — Python, NumPy, MXFP6 / BFP6, pytest</li>
+          <li><a href="https://election-dashboard-seven.vercel.app">Electoral Analytics &amp; Swing Dashboard</a> — Next.js, TypeScript, Recharts, Leaflet</li>
+          <li><a href="https://github.com/Anuj52/HackBio">Bacterial Evolution RL Simulator</a> — PyTorch Dueling Double DQN, SumTree PER, Mesa, Flask-SocketIO, Docker</li>
+          <li><a href="https://github.com/Anuj52/inventory-management-system">Transactional Inventory &amp; Order Platform</a> — FastAPI, SQLAlchemy, PostgreSQL, React, Docker</li>
+          <li><a href="https://github.com/Anuj52/Neural-Machine-Translation-for-Indian-Languages-Report">English–Hindi &amp; English–Bengali NMT from Scratch</a> — PyTorch, Word vs. BPE Tokenization</li>
         </ul>
 
-        <h2>Skills</h2>
+        <h2>Open Source</h2>
         <p>
-          Python, C, C++, SQL, MATLAB, HTML, CSS, JavaScript, Django, React, Node.js, Express.js, Bootstrap, Tailwind
-          CSS, MySQL, MongoDB, Pandas, NumPy, SciPy, Scikit-Learn, TensorFlow, PyTorch, Matplotlib, Plotly, Git,
-          GitHub, VS Code, Jupyter, Figma, Canva, LaTeX
+          <a href="https://github.com/superdoc/docx-editor/pull/2784">superdoc/docx-editor (PR #2784 merged)</a> —
+          OOXML radical (m:rad) to MathML (&lt;msqrt&gt;/&lt;mroot&gt;) conversion in TypeScript with Vitest unit and E2E tests.
         </p>
 
-        <h2>Find me online</h2>
+        <h2>Contact</h2>
         <ul>
-          <li><a href="https://github.com/Anuj52">GitHub – Anuj52</a></li>
-          <li><a href="https://linkedin.com/in/Anuj">LinkedIn – Anuj Chaudhary</a></li>
+          <li>Email: <a href="mailto:anujmtr07@gmail.com">anujmtr07@gmail.com</a> / <a href="mailto:anujc21@iitk.ac.in">anujc21@iitk.ac.in</a></li>
+          <li><a href="https://github.com/Anuj52">github.com/Anuj52</a></li>
+          <li><a href="https://www.linkedin.com/in/anuj-chaudhary-44907421b/">LinkedIn</a></li>
         </ul>
-        <p>Please enable JavaScript to view the full interactive portfolio.</p>
       </div>
     </noscript>
 

@@ -16,20 +16,16 @@ const SOURCE = resolve(ROOT, 'src/styles/tokens.css');
 const OUT_DIR = resolve(ROOT, 'design');
 const CHECK_ONLY = process.argv.includes('--check');
 
-const DEFAULT_PALETTE = 'slate-indigo';
+const DEFAULT_PALETTE = 'warm-paper';
 // Display names only. Colour values always come from the CSS. An unknown id falls back to its own name.
 const PALETTE_INFO = {
-  'slate-indigo': {
-    name: 'Slate & Muted Indigo',
-    summary: 'Deep charcoal surfaces, indigo identity accent, cyan actions. Site default.',
+  'warm-paper': {
+    name: 'Warm Paper',
+    summary: 'Warm archival paper canvas, charcoal ink, deep terracotta accent. Site default.',
   },
-  'carbon-amber': {
-    name: 'Warm Carbon & Amber',
-    summary: 'Coffee-brown carbon base, archival amber highlights, parchment text.',
-  },
-  'nordic-zinc': {
-    name: 'Nordic Zinc & Arctic Ice',
-    summary: 'Near-black zinc, monochrome apart from a single crisp cyan accent.',
+  'warm-ink': {
+    name: 'Warm Ink',
+    summary: 'Deep espresso ink canvas, parchment text, warm clay accent. Optional dark mode.',
   },
 };
 
