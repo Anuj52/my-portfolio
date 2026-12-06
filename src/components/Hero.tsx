@@ -1,9 +1,29 @@
-import { useState } from 'react';
-import { ArrowDown, ArrowUpRight, Check, Copy } from 'lucide-react';
-import { PERSONAL_INFO } from '../constants';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, ArrowUpRight, Check, ChevronDown, Copy, FileText } from 'lucide-react';
+import { PERSONAL_INFO, RESUME_TRACKS } from '../constants';
 
 export default function Hero() {
   const [copied, setCopied] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const resumeMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!resumeOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setResumeOpen(false);
+    };
+    const onPointerDown = (e: MouseEvent) => {
+      if (resumeMenuRef.current && !resumeMenuRef.current.contains(e.target as Node)) {
+        setResumeOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    document.addEventListener('mousedown', onPointerDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('mousedown', onPointerDown);
+    };
+  }, [resumeOpen]);
 
   const handleCopyEmail = () => {
     void navigator.clipboard.writeText(PERSONAL_INFO.email);
@@ -30,7 +50,7 @@ export default function Hero() {
           {PERSONAL_INFO.introShort}
         </p>
 
-        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-sm">
+        <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
           <a
             href="#projects"
             className="inline-flex items-center gap-1.5 rounded-md bg-action px-4 py-2 font-medium text-on-accent transition-opacity hover:opacity-90"
@@ -38,6 +58,56 @@ export default function Hero() {
             <span>Explore work</span>
             <ArrowDown size={14} aria-hidden="true" />
           </a>
+
+          <div ref={resumeMenuRef} className="relative">
+            <button
+              type="button"
+              onClick={() => setResumeOpen((open) => !open)}
+              aria-expanded={resumeOpen}
+              aria-haspopup="menu"
+              className="inline-flex items-center gap-1.5 rounded-md border border-line bg-surface px-3.5 py-2 font-medium text-fg transition-colors hover:border-line-strong"
+            >
+              <FileText size={14} aria-hidden="true" className="text-accent-text" />
+              <span>Resume</span>
+              <ChevronDown
+                size={13}
+                aria-hidden="true"
+                className={`text-subtle transition-transform ${resumeOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {resumeOpen && (
+              <div
+                role="menu"
+                aria-label="Download resume by role track"
+                className="absolute left-0 z-30 mt-2 w-64 rounded-md border border-line bg-canvas p-1.5 shadow-lg"
+              >
+                {RESUME_TRACKS.map((track) => (
+                  <a
+                    key={track.id}
+                    role="menuitem"
+                    href={track.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={() => setResumeOpen(false)}
+                    className="group flex items-start justify-between gap-2 rounded px-2.5 py-2 transition-colors hover:bg-surface"
+                  >
+                    <div>
+                      <div className="text-sm font-medium text-fg group-hover:text-accent-text">
+                        {track.label}
+                      </div>
+                      <div className="font-mono text-[11px] text-subtle">{track.subtitle}</div>
+                    </div>
+                    <ArrowUpRight
+                      size={13}
+                      aria-hidden="true"
+                      className="mt-0.5 shrink-0 text-subtle group-hover:text-accent-text"
+                    />
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
 
           <a
             href={PERSONAL_INFO.githubUrl}

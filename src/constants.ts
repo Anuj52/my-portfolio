@@ -4,6 +4,7 @@ import type {
   OpenSourceContribution,
   Project,
   ProjectCategory,
+  ResumeTrack,
   SkillGroup,
 } from './types';
 
@@ -13,7 +14,8 @@ export const PERSONAL_INFO = {
   roleLine: 'Machine Learning, Systems & Full-Stack Engineering',
   introShort:
     'I build machine learning models, low-precision systems, and full-stack software — from training custom Transformers on a single GPU to shipping live web products.',
-  availability: 'Graduating May 2026 — open to ML, Data Science, and Full-Stack Engineering roles.',
+  availability:
+    'IIT Kanpur ’26 graduate — available immediately for ML, GenAI, Data Science, and Full-Stack Engineering roles.',
   email: 'anujmtr07@gmail.com',
   academicEmail: 'anujc21@iitk.ac.in',
   phone: '+91-6396178114',
@@ -32,6 +34,33 @@ export const CORE_STACK: string[] = [
   'PostgreSQL',
   'Docker',
   'C++',
+];
+
+export const RESUME_TRACKS: ResumeTrack[] = [
+  {
+    id: 'ml',
+    label: 'ML / AI Engineer',
+    subtitle: 'PyTorch, Transformers, Quantization & RL',
+    href: '/resumes/Anuj_Chaudhary_ML_Resume.pdf',
+  },
+  {
+    id: 'genai-fullstack',
+    label: 'GenAI & Full-Stack',
+    subtitle: 'LLMs, FastAPI, Next.js, TypeScript & Docker',
+    href: '/resumes/Anuj_Chaudhary_GenAI_DS_Resume.pdf',
+  },
+  {
+    id: 'ds',
+    label: 'Data Scientist',
+    subtitle: 'Modeling, NLP, Experiments & Python/SQL',
+    href: '/resumes/Anuj_Chaudhary_DS_Resume.pdf',
+  },
+  {
+    id: 'da',
+    label: 'Data Analyst / BA',
+    subtitle: 'SQL, Dashboards, Geo-Analytics & Insights',
+    href: '/resumes/Anuj_Chaudhary_DA_Resume.pdf',
+  },
 ];
 
 export const CATEGORY_TABS: { id: 'all' | ProjectCategory; label: string }[] = [
@@ -82,6 +111,9 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['Python', 'NumPy', 'MXFP6 / BFP6', 'Matplotlib', 'pytest'],
     codeUrl: 'https://github.com/Anuj52/cs611-g8',
+    previewImage: '/previews/cs611-scale-tradeoff.png',
+    previewAlt:
+      'Clipping versus resolution scale tradeoff across 6-bit microscaling quantization formats (MXFP6, MXINT6, BFP6)',
   },
   {
     id: 'election-dashboard',
@@ -146,6 +178,8 @@ export const PROJECTS: Project[] = [
     ],
     stack: ['FastAPI', 'SQLAlchemy', 'PostgreSQL', 'React', 'Recharts', 'Docker Compose'],
     codeUrl: 'https://github.com/Anuj52/inventory-management-system',
+    liveUrl: 'https://inventory-management-system-1-x2po.onrender.com/',
+    liveLabel: 'Live demo',
   },
   {
     id: 'cs779-nmt',

@@ -1,10 +1,15 @@
 # Anuj Chaudhary — Personal Portfolio
 
-A minimal, editorial portfolio website built with **React**, **TypeScript**, **Tailwind CSS v4**, and **Vite**, designed around progressive disclosure so visitors get a calm overview first and deeper technical details on demand.
+**Live Site:** [my-portfolio-blush-psi-24.vercel.app](https://my-portfolio-blush-psi-24.vercel.app)
+
+![Anuj Chaudhary — Portfolio Preview](public/og-image.png)
+
+A minimal, editorial engineering portfolio built with **React**, **TypeScript**, **Tailwind CSS v4**, and **Vite**, designed around progressive disclosure so visitors get a calm overview first and deeper technical details on demand.
 
 ## Features
 
 - **Editorial Paper & Ink Themes**: Warm archival paper light mode (`Warm Paper`, default) with a toggleable dark mode (`Warm Ink`), backed by WCAG 2.2 AA/AAA contrast-checked design tokens.
+- **Role-Specific Resume Switcher**: One-click PDF access across 4 ATS tracks (ML/AI, GenAI & Full-Stack, Data Science, Data Analyst) directly from the hero bar.
 - **Progressive Disclosure**: 2×2 flagship showcase grid with an accessible detail modal (`ProjectModal`), collapsible archive for 10 verified projects with domain filters, expandable coursework/toolkit/leadership drawer, and on-demand EmailJS contact form.
 - **Typography**: `Newsreader` for display and section headings, `Geist` for body prose, and `JetBrains Mono` for dates and benchmarks.
 
