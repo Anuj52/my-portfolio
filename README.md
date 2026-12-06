@@ -4,18 +4,18 @@
 
 ![Anuj Chaudhary — Portfolio Preview](public/og-image.png)
 
-A minimal, editorial engineering portfolio built with **React**, **TypeScript**, **Tailwind CSS v4**, and **Vite**, designed around progressive disclosure so visitors get a calm overview first and deeper technical details on demand.
+A minimal, editorial engineering portfolio built with **React**, **TypeScript**, **Tailwind CSS**, and **Vite**, designed around progressive disclosure so visitors get a calm overview first and deeper technical details on demand.
 
 ## Features
 
-- **Editorial Paper & Ink Themes**: Warm archival paper light mode (`Warm Paper`, default) with a toggleable dark mode (`Warm Ink`), backed by WCAG 2.2 AA/AAA contrast-checked design tokens.
+- **Editorial Paper & Ink Themes**: Warm archival paper light mode (`Warm Paper`, default) with a toggleable dark mode (`Warm Ink`), backed by WCAG AA/AAA contrast-checked design tokens.
 - **Role-Specific Resume Switcher**: One-click PDF access across 4 ATS tracks (ML/AI, GenAI & Full-Stack, Data Science, Data Analyst) directly from the hero bar.
 - **Progressive Disclosure**: 2×2 flagship showcase grid with an accessible detail modal (`ProjectModal`), collapsible archive for 10 verified projects with domain filters, expandable coursework/toolkit/leadership drawer, and on-demand EmailJS contact form.
 - **Typography**: `Newsreader` for display and section headings, `Geist` for body prose, and `JetBrains Mono` for dates and benchmarks.
 
 ## Tech Stack
 
-- **Frontend**: React 18, TypeScript, Tailwind CSS v4, Vite 7
+- **Frontend**: React, TypeScript, Tailwind CSS, Vite
 - **Icons**: Lucide React
 - **Contact Form**: `@emailjs/browser` with `mailto:` fallback
 
@@ -54,7 +54,7 @@ All palette colours, spacing, radii, and typography tokens live in [`src/styles/
 | **Warm Paper** (default) | none | Archival paper `#FAF8F4`, charcoal ink `#181715`, terracotta `#8C3014` |
 | **Warm Ink** | `warm-ink` | Espresso canvas `#141311`, parchment text `#F2EDE4`, clay `#E88D6D` |
 
-`npm run tokens:check` verifies all 28 required foreground/background pairs per palette against WCAG 2.2 (`4.5:1` for text, `3:1` for UI controls). The full report is in [`design/contrast-report.md`](design/contrast-report.md).
+`npm run tokens:check` verifies all 28 required foreground/background pairs per palette against WCAG (`4.5:1` for text, `3:1` for UI controls). The full report is in [`design/contrast-report.md`](design/contrast-report.md).
 
 To re-render `public/og-image.png` from [`design/og-image.html`](design/og-image.html) on Windows using Chrome:
 
@@ -72,7 +72,7 @@ src/
 ├── types.ts      # TypeScript interfaces
 ├── utils.ts      # Link helpers
 ├── App.tsx       # Root layout and theme persistence
-└── index.css     # Tailwind v4 entry, base rules, and subtle transitions
+└── index.css     # Tailwind entry, base rules, and subtle transitions
 design/           # Generated tokens.json, contrast-report.md, swatches/*.svg, and og-image.html
 scripts/          # design-tokens.mjs: token exporter and WCAG contrast checker
 ```
