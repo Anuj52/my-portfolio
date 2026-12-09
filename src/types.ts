@@ -31,9 +31,17 @@ export interface OpenSourceContribution {
   stack: string[];
 }
 
+export interface SkillProof {
+  project: string;
+  context: string;
+  detail: string;
+  url: string;
+}
+
 export interface SkillGroup {
   label: string;
   items: string[];
+  proofs?: SkillProof[];
 }
 
 export interface EducationEntry {

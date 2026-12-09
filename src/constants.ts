@@ -57,14 +57,14 @@ export const PROJECTS: Project[] = [
     tagline: '4 scratch PyTorch Transformers trained on 157k Indian court documents.',
     highlight: '0.711 Macro-F1',
     summary:
-      'Trained four PyTorch Transformer architectures from scratch (88M–243M parameters) on 157k+ Indian court documents streamed through a custom 40k Byte-Level BPE tokenizer on a single 16 GB T4 GPU, then adapted them across six legal NLP benchmarks.',
+      'Pretrained four custom PyTorch decoder architectures from scratch (zero external weights) on a single 16 GB T4 GPU over Indian Acts, Supreme Court judgments, and Tribunal orders, then adapted the backbone across six downstream legal NLP tasks.',
     technicalNotes: [
-      'Streamed 157,950 train (532.99M tokens) and 18,577 validation (36.62M tokens) documents into uint16 np.memmap shards while filtering OCR noise and Devanagari UTF-8 fragmentation.',
-      'Pretrained a 201.44M-parameter Hybrid Local-Global (GQA + RoPE + SwiGLU) decoder at 10,408 tok/s on T4, reaching 2.4760 best validation loss (11.89 PPL, 0.8322 BERTScore-F1).',
-      'Built LORMALinear (r=16, alpha=32) with focal loss and deterministic BPE byte-offset alignment (98.18% span recovery), lifting Legal NER Strict Macro-F1 to 0.5429 (+0.22 gain).',
-      'Improved long-document judgment prediction from 0.56 to 0.7106 Macro-F1 using 4-zone slicing + BitFit + TF-IDF, added per-statute threshold calibration (43:1 imbalance across 100 statutes) with hybrid Bi-Encoder, BM25, and graph retrieval, and distilled a 12L teacher into a 6L KV-cached student retaining 95% accuracy at 2x speed.',
+      'Corpus & Tokenizer: Built a streaming uint16 np.memmap pipeline over 157k+ legal documents (530M+ tokens) and trained a custom 40k Byte-Level BPE tokenizer with OCR noise filtering to reduce 3-byte UTF-8 Devanagari subword fragmentation.',
+      'Scratch Pretraining: Implemented and ablated 4 PyTorch decoders (88M–243M) comparing GQA, RoPE, SwiGLU, and a 12-layer hybrid local-global sliding-window attention layout (L-L-G) on a single T4 GPU.',
+      'Legal NER, PEFT & Distillation: Diagnosed leading-space BPE subword boundary shifts corrupting strict span alignment and fixed them via deterministic byte-offset alignment; adapted with LoRMA/AdaLoRA + focal loss (+0.22 Strict Macro-F1), then distilled 12L -> 6L retaining 95% accuracy at 2x KV-cached speed.',
+      'Long Appeals, Discourse & Retrieval: Mitigated head-only truncation on lengthy appeals via 4-zone hierarchical slicing (Head, Mid-1, Mid-2, Tail) + BitFit + tail TF-IDF (0.71 Macro-F1); added predecessor-conditioned Rhetorical Roles, per-statute dev-set threshold calibration across 100 imbalanced statutes, and hybrid distilled Bi-Encoder + BM25 + 2-hop citation graph diffusion.',
     ],
-    stack: ['PyTorch', 'Transformers (GQA/RoPE)', 'Hugging Face', 'LoRA / AdaLoRA / BitFit', 'BM25 + Graph RAG', 'Distillation'],
+    stack: ['PyTorch', 'GQA / RoPE / SwiGLU', 'Byte-Level BPE', 'LoRMA / AdaLoRA / BitFit', 'BM25 + Graph Diffusion', 'Distillation'],
     codeUrl: 'https://github.com/Anuj52/cs781-project',
   },
   {
@@ -75,16 +75,16 @@ export const PROJECTS: Project[] = [
     context: 'CS787 · Generative AI',
     categories: ['ml-nlp'],
     featured: true,
-    tagline: 'LoRA conversion of Qwen2.5-7B & Ministral-8B into diffusion LLMs with an 8-way benchmark.',
+    tagline: 'Controlled 8-arm study testing when LoRA AR-to-diffusion conversion helps vs. data-shift drops.',
     highlight: '+0.14 infilling',
     summary:
-      'Converted autoregressive LLMs (Qwen2.5-7B, Ministral-8B) into diffusion language models using LoRA and built an automated multi-task PyTorch evaluation harness comparing 8 model variants against baseline, control, and LLaDA-8B.',
+      'Reproduced Bring Your Own Diffusion (BYOD) LoRA conversion on Qwen2.5-7B and Ministral-8B to test when cheap autoregressive-to-diffusion adaptation helps versus where regressions stem from fine-tuning data shift.',
     technicalNotes: [
-      'Adapted Qwen2.5-7B and Ministral-8B from autoregressive to masked-diffusion decoding via LoRA and ran an 8-way PyTorch benchmark against baseline, control, and LLaDA-8B models.',
-      'Engineered an automated multi-task evaluation suite with paired statistical significance tests across code infilling, math reasoning (GSM8K), knowledge QA, and reversal-curse tasks.',
-      'Isolated fine-tuning data shift as the primary driver of math degradation (0.92 to 0.50 on GSM8K), quantified a 30–46 point code-generation drop, and demonstrated a +0.14 gain on single-line code infilling.',
+      'Controlled 8-Arm Evaluation: Benchmarked originals, LoRA diffusion conversions, same-data AR controls, and native LLaDA-8B across maths, knowledge, code generation, infilling, and reversal-curse probes with paired statistical significance tests.',
+      'Where Diffusion Helped: Conversions beat the same-data AR control on single-line code infilling (+0.14), stayed close on knowledge tasks, and exposed denoising steps as a length-independent compute dial; native LLaDA-8B was the strongest infiller.',
+      'Where It Lagged: Quantified a 30–46 point open-ended code-generation drop, KV-cache-free throughput overhead, and exact gap-length sensitivity; the same-data AR control isolated fine-tuning data shift as the main driver of the GSM8K maths drop (0.92 -> 0.50).',
     ],
-    stack: ['PyTorch', 'LoRA', 'Qwen2.5-7B', 'Ministral-8B', 'LLaDA-8B', 'Eval Harness'],
+    stack: ['PyTorch', 'LoRA', 'Qwen2.5-7B', 'Ministral-8B', 'LLaDA-8B', 'Paired Eval'],
     codeUrl: 'https://github.com/Anuj52/cs787-diffusion-conversion',
   },
   {
@@ -95,16 +95,15 @@ export const PROJECTS: Project[] = [
     context: 'CS611 · Group Project',
     categories: ['ml-nlp', 'systems-fullstack'],
     featured: true,
-    tagline: 'OCP MXFP6 & BFP6 quantizer library with an 11x faster histogram format selector.',
+    tagline: 'Bit-exact OCP MXFP6/MXINT6/BFP6 quantizers and an 11x faster shared-histogram format selector.',
     highlight: '11x faster selector',
     summary:
-      'Co-authored a bit-exact Python/NumPy quantization library and histogram-based format selector benchmarking OCP MXFP6 (E3M2, E2M3, E4M1), MXINT6, and BFP6 policies on heavy-tailed tensor distributions.',
+      'Designed an additive shared-histogram format selector and bit-exact Python/NumPy quantizer library comparing OCP MXFP6 (E3M2, E2M3, E4M1), MXINT6, and BFP6 across heavy-tailed and sparse weight regimes without exhaustive quantization.',
     technicalNotes: [
-      'Built a histogram-based format selector predicting exact quantization error across 5 low-bit formats without full quantization, running 11x faster using importance sampling (0.03% of blocks).',
-      'Authored scale optimization and ablation modules (PRs #1 & #4) showing higher mantissa precision (E2M3) reduced relative quantization error to 3.076% vs. 5.257% (E3M2) and 10.237% (E4M1).',
-      'Verified bit-exact specification alignment and numerical parity across 1,000 random test matrices and 50/50 passing pytest checks.',
+      'Shared-Histogram Format Selector: Built an additive histogram sketch over each weight’s octave offset below its block maximum and its mantissa to compute exact activation-weighted output error across all 5 formats without quantizing; matched brute force on 1,000 random matrices across 9 activation families and 4096x4096 layers, with an importance-sampled certified variant running 11x faster while rounding only 0.03% of blocks.',
+      'Bit-Exact Quantizers & Regime Analysis: Implemented shared power-of-two scales, round-to-nearest-even, and saturation cross-checked against an independent exact-fraction reference (50/50 pytest); showed how large outliers favor wider exponents, high sparsity favors integer grids, and BFP’s 4-bit block exponent saturates on large activations.',
     ],
-    stack: ['Python', 'NumPy', 'MXFP6 / MXINT6 / BFP6', 'Matplotlib', 'pytest'],
+    stack: ['Python', 'NumPy', 'MXFP6 / MXINT6 / BFP6', 'Importance Sampling', 'pytest'],
     codeUrl: 'https://github.com/Anuj52/cs611-g8',
     previewImage: '/previews/cs611-scale-tradeoff.png',
     previewAlt:
@@ -360,84 +359,193 @@ export const ENGINEERING_PRINCIPLES: EngineeringPrinciple[] = [
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    label: 'Languages & Databases',
-    items: [
-      'Python',
-      'TypeScript',
-      'JavaScript (ES6+)',
-      'SQL',
-      'PostgreSQL',
-      'MySQL',
-      'C++ (C++17 / C++20)',
-    ],
-  },
-  {
-    label: 'LLMs, GenAI & Agents',
+    label: 'Transformers & Generative Models',
     items: [
       'PyTorch',
-      'Custom Transformers (GQA, RoPE, SwiGLU, Sliding-Window)',
-      'Diffusion LLMs',
-      'Hugging Face (peft, accelerate, safetensors)',
-      'RAG & FAISS',
-      'Sentence-Transformers',
-      'Hybrid Retrieval (Bi-Encoder, BM25, Graph)',
-      'LangGraph & LangChain',
-      'MCP Servers (FastMCP)',
-      'ReAct Agents',
+      'Transformer Decoders & Encoder-Decoder',
+      'Grouped-Query Attention (GQA)',
+      'RoPE & SwiGLU',
+      'Sliding-Window Attention (L-L-G)',
+      'Diffusion Language Models',
+      'GRU/LSTM Seq2Seq & Bahdanau Attention',
+      'Memory-Mapped Pretraining (np.memmap)',
+      'Mixed-Precision (AMP)',
       'KV-Caching & Speculative Decoding',
+    ],
+    proofs: [
+      {
+        project: 'Legal LLM',
+        context: 'CS781',
+        detail:
+          'Implemented 4 from-scratch PyTorch decoders (GQA, RoPE, SwiGLU, L-L-G sliding-window attention) streamed via np.memmap on a single 16 GB T4 GPU.',
+        url: 'https://github.com/Anuj52/cs781-project',
+      },
+      {
+        project: 'AR-to-Diffusion',
+        context: 'CS787',
+        detail:
+          'Converted Qwen2.5-7B & Ministral-8B into diffusion LLMs via BYOD LoRA, exposing denoising steps as a length-independent compute dial.',
+        url: 'https://github.com/Anuj52/cs787-diffusion-conversion',
+      },
+      {
+        project: 'Indic NMT',
+        context: 'CS779',
+        detail:
+          'Stabilized from-scratch Encoder-Decoder Transformers on ~150k EN–HI/BN pairs using Noam scheduling, label smoothing, and AMP.',
+        url: 'https://github.com/Anuj52/Neural-Machine-Translation-for-Indian-Languages-Report',
+      },
     ],
   },
   {
-    label: 'Post-Training, PEFT & RL',
+    label: 'PEFT, Distillation & Quantization',
     items: [
       'LoRA, QLoRA, LoRMA & AdaLoRA',
       'BitFit, Soft Prompts & Bottleneck Adapters',
+      'Knowledge Distillation (12L → 6L)',
       'DPO, ORPO, GRPO & REINFORCE',
-      'Knowledge Distillation',
-      'MXFP6 / MXINT6 / BFP6 Quantization',
-      'Dueling Double DQN',
-      'Binary SumTree PER',
+      'OCP MXFP6 (E3M2 / E2M3 / E4M1)',
+      'MXINT6 & BFP6 Block-Scaled Quantization',
+      'Importance Sampling',
+      'Hugging Face (peft, accelerate, safetensors)',
+    ],
+    proofs: [
+      {
+        project: 'Legal LLM',
+        context: 'CS781',
+        detail:
+          'Adapted backbones with LoRMA/AdaLoRA + focal loss for NER, BitFit + 4-zone slicing (Head/Mid-1/Mid-2/Tail) for long appeals, and 12L → 6L layer-preserving distillation.',
+        url: 'https://github.com/Anuj52/cs781-project',
+      },
+      {
+        project: '6-Bit Quantization',
+        context: 'CS611',
+        detail:
+          'Wrote bit-exact shared-scale quantizers (round-to-nearest-even, saturation) and an additive octave-offset histogram selector running 11x faster via importance sampling.',
+        url: 'https://github.com/Anuj52/cs611-g8',
+      },
     ],
   },
   {
-    label: 'ML, Data Science & Eval',
+    label: 'NLP, Retrieval, Agents & Evaluation',
     items: [
-      'Scikit-learn',
-      'XGBoost',
-      'TensorFlow',
-      'Pandas, NumPy & SciPy',
       'Byte-Level BPE & Span Alignment',
-      'Mechanistic Interpretability (Logit Lens, Activation Patching, Head Ablation)',
-      'LLM-as-a-Judge & Self-Consistency',
-      'Threshold Calibration',
-      'Hypothesis & A/B Testing',
-      'EDA, Feature Engineering & KPI Reporting',
+      'Word2Vec & TF-IDF',
+      'Bi-Encoder Retrieval & BM25',
+      '2-Hop Citation Graph Diffusion',
+      'RAG, FAISS & Sentence-Transformers',
+      'LangGraph, LangChain & MCP (FastMCP)',
+      'Per-Class Threshold Calibration & Focal Loss',
+      'Paired Statistical Testing',
+      'Strict Macro-F1, BERTScore, BLEU & ChrF',
+      'Mechanistic Interpretability (Logit Lens, Patching)',
+    ],
+    proofs: [
+      {
+        project: 'Legal LLM',
+        context: 'CS781',
+        detail:
+          'Trained a 40k Byte-Level BPE tokenizer with OCR filtering, fixed leading-space boundary shifts via byte-offset alignment, calibrated per-statute thresholds across 100 imbalanced classes, and fused Bi-Encoder + BM25 + 2-hop graph diffusion.',
+        url: 'https://github.com/Anuj52/cs781-project',
+      },
+      {
+        project: 'AR-to-Diffusion',
+        context: 'CS787',
+        detail:
+          'Built an 8-arm paired-significance evaluation suite across maths, knowledge, code, infilling, and reversal-curse probes isolating data-shift effects.',
+        url: 'https://github.com/Anuj52/cs787-diffusion-conversion',
+      },
+      {
+        project: 'Indic NMT',
+        context: 'CS779',
+        detail:
+          'Controlled word vs. BPE vocabularies, showing BPE over-fragmented Indic inflections and why character-level ChrF preserved quality signal where exact BLEU collapsed.',
+        url: 'https://github.com/Anuj52/Neural-Machine-Translation-for-Indian-Languages-Report',
+      },
     ],
   },
   {
-    label: 'Full-Stack, APIs & Viz',
+    label: 'ML, Reinforcement Learning & Data Science',
     items: [
-      'FastAPI',
-      'SQLAlchemy & Pydantic',
+      'NumPy, Pandas & SciPy',
+      'Scikit-learn, XGBoost & TensorFlow',
+      'Dueling Double DQN',
+      'Binary SumTree Prioritized Experience Replay',
+      'Replay-Free Continual Learning',
+      'PCA & Compact 1D CNNs',
+      'Hypothesis Testing, A/B Testing & EDA',
+    ],
+    proofs: [
+      {
+        project: 'Bacterial Evolution RL',
+        context: 'HackBio',
+        detail:
+          'Formulated multi-drug antibiotic dosing as a continuous-state MDP in Mesa ABM and built DuelingDQNetwork separating V(s) and A(s,a) with Double DQN targets and a custom binary SumTree PER buffer.',
+        url: 'https://github.com/Anuj52/HackBio',
+      },
+      {
+        project: 'Feature Geometry & CL',
+        context: 'CS771',
+        detail:
+          'Compared linear, PCA+SVM, and <10k-param 1D CNN inductive biases, and built a replay-free 10-task continual learner on ResNet20 features using a Gaussian generative classifier and confidence-filtered pseudo-labeling.',
+        url: 'https://github.com/Anuj52/cs771-project',
+      },
+    ],
+  },
+  {
+    label: 'Full-Stack, APIs & Visual Analytics',
+    items: [
+      'FastAPI, SQLAlchemy & Pydantic',
       'Flask & Flask-SocketIO',
-      'REST APIs',
-      'Next.js & React',
-      'Tailwind CSS',
+      'Next.js, React & Tailwind CSS',
+      'ProseMirror & Yjs',
       'D3.js, Recharts & Leaflet',
-      'Matplotlib, Seaborn & Plotly',
-      'HTML5 Canvas',
+      'HTML5 Canvas, Matplotlib, Seaborn & Plotly',
       'MS Excel (Pivot Tables, Modeling)',
     ],
+    proofs: [
+      {
+        project: 'SuperDoc',
+        context: 'Merged PR #2784',
+        detail:
+          'Implemented OOXML radical (m:rad) to MathML (<msqrt>/<mroot>) AST conversion in TypeScript for the ProseMirror/Yjs document editor.',
+        url: 'https://github.com/superdoc/docx-editor/pull/2784',
+      },
+      {
+        project: 'Inventory & Electoral Apps',
+        context: 'Live Deployments',
+        detail:
+          'Built atomic PostgreSQL/FastAPI order transactions with React/Recharts telemetry and a live 430+ seat Next.js/Leaflet choropleth & vote-swing simulator.',
+        url: 'https://election-dashboard-seven.vercel.app',
+      },
+    ],
   },
   {
-    label: 'Infra, Testing & Tooling',
+    label: 'Languages, Systems & Verification',
     items: [
+      'Python',
+      'C++17 / C++20 (POSIX Sockets)',
+      'TypeScript & JavaScript (ES6+)',
+      'SQL (PostgreSQL & MySQL)',
       'Docker & Docker Compose',
       'GitHub Actions CI/CD',
       'pytest & Vitest',
-      'Git & Linux',
-      'Vercel',
-      'Jupyter Notebook & LaTeX',
+      'Git, Linux, Vercel & LaTeX',
+    ],
+    proofs: [
+      {
+        project: 'Networks Suite',
+        context: 'CS425',
+        detail:
+          'Implemented a multithreaded C++20 POSIX TCP chat server, an iterative/recursive dnspython DNS resolver, and a C++17 raw-socket handshake simulator.',
+        url: 'https://github.com/Anuj52/cs425-project',
+      },
+      {
+        project: 'Test & CI Verification',
+        context: 'CS611 · HackBio · SuperDoc',
+        detail:
+          'Cross-checked bit-exact quantizers with 50/50 pytest checks, verified RL trajectories with 49 pytest checks in Docker, and merged Vitest unit/E2E tests into upstream CI.',
+        url: 'https://github.com/Anuj52/cs611-g8',
+      },
     ],
   },
 ];
