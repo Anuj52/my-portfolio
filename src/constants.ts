@@ -10,11 +10,11 @@ import type {
 export const PERSONAL_INFO = {
   name: 'Anuj Chaudhary',
   eyebrow: 'IIT Kanpur · Class of 2026',
-  roleLine: 'Machine Learning, Generative AI, Systems & Full-Stack Engineering',
+  roleLine: 'Machine Learning & AI Engineering',
   introShort:
-    'I build language models, low-precision systems, and full-stack AI software — from pretraining custom Transformers and converting AR LLMs to diffusion models, to shipping live full-stack web products.',
+    'I build language models, low-precision quantization systems, and deep learning pipelines — from pretraining custom PyTorch Transformers on a single GPU to controlled diffusion-LLM studies and reinforcement learning.',
   availability:
-    'IIT Kanpur ’26 graduate — available immediately (open to relocation) for ML, GenAI / Applied AI, Data Science, and Full-Stack AI Engineering roles.',
+    'IIT Kanpur ’26 graduate — available immediately (open to relocation) for Machine Learning, Generative AI, Applied AI, and Data Science roles.',
   email: 'anujmtr07@gmail.com',
   academicEmail: 'anujc21@iitk.ac.in',
   phone: '+91-6396178114',
@@ -27,20 +27,20 @@ export const PERSONAL_INFO = {
 export const CORE_STACK: string[] = [
   'Python',
   'PyTorch',
+  'Transformers',
   'Hugging Face',
-  'LoRA / RAG',
-  'TypeScript',
-  'Next.js',
-  'FastAPI',
-  'PostgreSQL',
-  'Docker',
+  'LoRA / PEFT',
+  'RAG & Retrieval',
+  'Quantization (MXFP6)',
+  'NumPy / Scikit-learn',
   'C++',
+  'Docker',
 ];
 
 export const CATEGORY_TABS: { id: 'all' | ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All' },
   { id: 'ml-nlp', label: 'ML & NLP' },
-  { id: 'systems-fullstack', label: 'Systems & Full-Stack' },
+  { id: 'systems-fullstack', label: 'Systems & Tooling' },
   { id: 'data-analytics', label: 'Data & Analytics' },
 ];
 
@@ -111,11 +111,11 @@ export const PROJECTS: Project[] = [
   {
     id: 'election-dashboard',
     title: 'Electoral Swing Dashboard',
-    shortCategory: 'Web App',
+    shortCategory: 'Data App',
     year: '2026',
-    context: 'Deployed Web App',
+    context: 'Deployed Analytics App',
     categories: ['data-analytics', 'systems-fullstack'],
-    featured: true,
+    featured: false,
     tagline: 'Live 430+ constituency choropleth analytics and vote-swing simulator.',
     highlight: 'Live on Vercel',
     summary:
@@ -135,11 +135,11 @@ export const PROJECTS: Project[] = [
   {
     id: 'hackbio',
     title: 'Bacterial Evolution RL Simulator',
-    shortCategory: 'RL Simulation',
+    shortCategory: 'Deep RL',
     year: '2026',
     context: 'Bio-RL · Team Project',
     categories: ['ml-nlp', 'systems-fullstack'],
-    featured: false,
+    featured: true,
     tagline: 'Dueling Double DQN controlling 300+ agents with real-time Canvas streaming.',
     highlight: '+11.7% resistance',
     summary:
@@ -444,14 +444,14 @@ export const SKILL_GROUPS: SkillGroup[] = [
     ],
   },
   {
-    label: 'Full-Stack, APIs & Visual Analytics',
+    label: 'ML Serving, APIs & Visualization',
     items: [
       'FastAPI, SQLAlchemy & Pydantic',
       'Flask & Flask-SocketIO',
-      'Next.js, React & Tailwind CSS',
-      'ProseMirror & Yjs',
+      'Matplotlib, Seaborn & Plotly',
       'D3.js, Recharts & Leaflet',
-      'HTML5 Canvas, Matplotlib, Seaborn & Plotly',
+      'Next.js, React & HTML5 Canvas',
+      'ProseMirror & Yjs',
       'MS Excel (Pivot Tables, Modeling)',
     ],
     proofs: [
