@@ -57,10 +57,3 @@ export interface LeadershipRole {
   dates: string;
   summary: string;
 }
-
-export interface EngineeringPrinciple {
-  step: string;
-  title: string;
-  summary: string;
-  practices: string[];
-}

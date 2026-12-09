@@ -1,6 +1,5 @@
 import type {
   EducationEntry,
-  EngineeringPrinciple,
   LeadershipRole,
   OpenSourceContribution,
   Project,
@@ -309,53 +308,6 @@ export const OPEN_SOURCE: OpenSourceContribution = {
     'Merged OOXML radical (m:rad) to MathML (<msqrt>/<mroot>) equation conversion across 4 TypeScript files with Vitest unit & E2E DOCX tests.',
   stack: ['TypeScript', 'ProseMirror / Yjs', 'Vitest'],
 };
-
-export const ENGINEERING_PRINCIPLES: EngineeringPrinciple[] = [
-  {
-    step: '01',
-    title: 'From-scratch modeling & compute discipline',
-    summary:
-      'I prefer building core components from first principles — tokenizers, memory-mapped data loaders, custom attention blocks, and bit-exact quantizers — so memory and throughput bottlenecks are understood rather than hidden behind abstractions.',
-    practices: [
-      'uint16 np.memmap streaming for 530M+ tokens on a single 16 GB GPU',
-      'Custom GQA, RoPE & SwiGLU Transformers + 2x faster KV-cached student distillation',
-      'Importance-sampled histogram error estimation (11x faster 6-bit format selection)',
-    ],
-  },
-  {
-    step: '02',
-    title: 'Diagnostic evaluation over headline metrics',
-    summary:
-      'When a model underperforms, I isolate whether the failure comes from tokenization, data shift, class imbalance, or decoding — backing every claim with ablations and paired statistical tests.',
-    practices: [
-      '8-way AR vs. diffusion LLM benchmark with paired significance tests across 4 task families',
-      'Byte-offset span alignment (98.18% recovery) + per-statute calibration under 43:1 imbalance',
-      'Mechanistic interpretability probes (logit lens, activation patching, head ablation)',
-    ],
-  },
-  {
-    step: '03',
-    title: 'Transactional full-stack & real-time UIs',
-    summary:
-      'Models only matter when people can use them reliably. I ship clean relational schemas, atomic API workflows, and responsive frontends packaged for repeatable deployment.',
-    practices: [
-      'Normalized PostgreSQL + SQLAlchemy transactions with atomic stock deduction & rollbacks',
-      'Containerized FastAPI, Flask-SocketIO & HTML5 Canvas telemetry via Docker Compose',
-      'Interactive Next.js, TypeScript, Leaflet & Recharts analytics deployed live on Vercel/Render',
-    ],
-  },
-  {
-    step: '04',
-    title: 'Spec-aligned testing & reproducible delivery',
-    summary:
-      'Every library, simulator, and open-source patch is backed by deterministic unit/E2E tests and automated CI so behavior stays verified as the codebase evolves.',
-    practices: [
-      '50/50 pytest parity checks across 1,000 random matrices for 6-bit quantization',
-      '49 core pytest checks for multi-agent RL simulation + Vitest unit/E2E for SuperDoc PR #2784',
-      'Automated GitHub Actions CI/CD pipelines shipping versioned Windows installers',
-    ],
-  },
-];
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
