@@ -49,10 +49,3 @@ export interface LeadershipRole {
   dates: string;
   summary: string;
 }
-
-export interface ResumeTrack {
-  id: string;
-  label: string;
-  subtitle: string;
-  href: string;
-}

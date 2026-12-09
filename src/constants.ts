@@ -4,7 +4,6 @@ import type {
   OpenSourceContribution,
   Project,
   ProjectCategory,
-  ResumeTrack,
   SkillGroup,
 } from './types';
 
@@ -34,33 +33,6 @@ export const CORE_STACK: string[] = [
   'PostgreSQL',
   'Docker',
   'C++',
-];
-
-export const RESUME_TRACKS: ResumeTrack[] = [
-  {
-    id: 'ml',
-    label: 'ML / AI Engineer',
-    subtitle: 'PyTorch, Transformers, Quantization & RL',
-    href: '/resumes/Anuj_Chaudhary_ML_Resume.pdf',
-  },
-  {
-    id: 'genai-fullstack',
-    label: 'GenAI & Full-Stack',
-    subtitle: 'LLMs, FastAPI, Next.js, TypeScript & Docker',
-    href: '/resumes/Anuj_Chaudhary_GenAI_DS_Resume.pdf',
-  },
-  {
-    id: 'ds',
-    label: 'Data Scientist',
-    subtitle: 'Modeling, NLP, Experiments & Python/SQL',
-    href: '/resumes/Anuj_Chaudhary_DS_Resume.pdf',
-  },
-  {
-    id: 'da',
-    label: 'Data Analyst / BA',
-    subtitle: 'SQL, Dashboards, Geo-Analytics & Insights',
-    href: '/resumes/Anuj_Chaudhary_DA_Resume.pdf',
-  },
 ];
 
 export const CATEGORY_TABS: { id: 'all' | ProjectCategory; label: string }[] = [

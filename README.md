@@ -9,7 +9,6 @@ A minimal, editorial engineering portfolio built with **React**, **TypeScript**,
 ## Features
 
 - **Editorial Paper & Ink Themes**: Warm archival paper light mode (`Warm Paper`, default) with a toggleable dark mode (`Warm Ink`), backed by WCAG AA/AAA contrast-checked design tokens.
-- **Role-Specific Resume Switcher**: One-click PDF access across 4 ATS tracks (ML/AI, GenAI & Full-Stack, Data Science, Data Analyst) directly from the hero bar.
 - **Progressive Disclosure**: 2×2 flagship showcase grid with an accessible detail modal (`ProjectModal`), collapsible archive for 10 verified projects with domain filters, expandable coursework/toolkit/leadership drawer, and on-demand EmailJS contact form.
 - **Typography**: `Newsreader` for display and section headings, `Geist` for body prose, and `JetBrains Mono` for dates and benchmarks.
 
