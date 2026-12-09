@@ -51,30 +51,6 @@ export default function Projects() {
                   </button>
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted">{project.tagline}</p>
-
-                {project.technicalNotes.length > 0 && (
-                  <ul className="mt-4 space-y-1.5 border-t border-line pt-3 text-xs leading-relaxed text-muted">
-                    {project.technicalNotes.slice(0, 2).map((note) => (
-                      <li key={note} className="flex gap-2">
-                        <span aria-hidden="true" className="shrink-0 text-accent-text">
-                          —
-                        </span>
-                        <span>{note}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-
-                <div className="mt-3 flex flex-wrap gap-1.5">
-                  {project.stack.slice(0, 4).map((tech) => (
-                    <span
-                      key={tech}
-                      className="rounded border border-line bg-canvas px-2 py-0.5 font-mono text-[11px] text-subtle"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
               </div>
 
               <div className="mt-5 flex items-center justify-between border-t border-line pt-3 font-mono text-xs">
@@ -99,7 +75,7 @@ export default function Projects() {
                   }}
                   className="inline-flex items-center gap-1 text-subtle transition-colors group-hover:text-fg"
                 >
-                  <span>Full breakdown</span>
+                  <span>Details</span>
                   <ArrowRight size={12} aria-hidden="true" />
                 </button>
               </div>
