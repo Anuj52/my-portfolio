@@ -22,7 +22,7 @@ export default function Hero() {
         >
           {PERSONAL_INFO.name}
           <span className="mt-1.5 block text-2xl font-normal text-accent-text italic sm:text-3xl">
-            ML, low-precision systems &amp; full-stack engineering.
+            LLMs, low-precision systems &amp; full-stack AI engineering.
           </span>
         </h1>
 

@@ -10,11 +10,11 @@ import type {
 export const PERSONAL_INFO = {
   name: 'Anuj Chaudhary',
   eyebrow: 'IIT Kanpur · Class of 2026',
-  roleLine: 'Machine Learning, Systems & Full-Stack Engineering',
+  roleLine: 'Machine Learning, Generative AI, Systems & Full-Stack Engineering',
   introShort:
-    'I build machine learning models, low-precision systems, and full-stack software — from training custom Transformers on a single GPU to shipping live web products.',
+    'I build language models, low-precision systems, and full-stack AI software — from pretraining custom Transformers and converting AR LLMs to diffusion models, to shipping live full-stack web products.',
   availability:
-    'IIT Kanpur ’26 graduate — available immediately for ML, GenAI, Data Science, and Full-Stack Engineering roles.',
+    'IIT Kanpur ’26 graduate — available immediately (open to relocation) for ML, GenAI / Applied AI, Data Science, and Full-Stack AI Engineering roles.',
   email: 'anujmtr07@gmail.com',
   academicEmail: 'anujc21@iitk.ac.in',
   phone: '+91-6396178114',
@@ -27,6 +27,8 @@ export const PERSONAL_INFO = {
 export const CORE_STACK: string[] = [
   'Python',
   'PyTorch',
+  'Hugging Face',
+  'LoRA / RAG',
   'TypeScript',
   'Next.js',
   'FastAPI',
@@ -58,30 +60,50 @@ export const PROJECTS: Project[] = [
     technicalNotes: [
       'Streamed 157,950 train (532.99M tokens) and 18,577 validation (36.62M tokens) documents into uint16 np.memmap shards while filtering OCR noise and Devanagari UTF-8 fragmentation.',
       'Pretrained a 201.44M-parameter Hybrid Local-Global (GQA + RoPE + SwiGLU) decoder at 10,408 tok/s on T4, reaching 2.4760 best validation loss (11.89 PPL, 0.8322 BERTScore-F1).',
-      'Built LORMALinear (r=16, alpha=32) with focal loss and deterministic BPE offset alignment (98.18% span recovery), lifting Legal NER Strict Macro-F1 to 0.5429 (+0.22 gain).',
-      'Improved long-document judgment prediction from 0.56 to 0.7106 Macro-F1 using 4-zone slicing + BitFit + Tail TF-IDF, and distilled a 12L teacher into a 6L student retaining 95% accuracy.',
+      'Built LORMALinear (r=16, alpha=32) with focal loss and deterministic BPE byte-offset alignment (98.18% span recovery), lifting Legal NER Strict Macro-F1 to 0.5429 (+0.22 gain).',
+      'Improved long-document judgment prediction from 0.56 to 0.7106 Macro-F1 using 4-zone slicing + BitFit + TF-IDF, added per-statute threshold calibration (43:1 imbalance across 100 statutes) with hybrid Bi-Encoder, BM25, and graph retrieval, and distilled a 12L teacher into a 6L KV-cached student retaining 95% accuracy at 2x speed.',
     ],
-    stack: ['PyTorch', 'HF Tokenizers', 'PEFT (LoRA / BitFit)', 'Knowledge Distillation', 'np.memmap'],
+    stack: ['PyTorch', 'Transformers (GQA/RoPE)', 'Hugging Face', 'LoRA / AdaLoRA / BitFit', 'BM25 + Graph RAG', 'Distillation'],
     codeUrl: 'https://github.com/Anuj52/cs781-project',
   },
   {
+    id: 'cs787-diffusion-conversion',
+    title: 'AR-to-Diffusion LLM Conversion & Eval Suite',
+    shortCategory: 'Diffusion LLMs',
+    year: '2026',
+    context: 'CS787 · Generative AI',
+    categories: ['ml-nlp'],
+    featured: true,
+    tagline: 'LoRA conversion of Qwen2.5-7B & Ministral-8B into diffusion LLMs with an 8-way benchmark.',
+    highlight: '+0.14 infilling',
+    summary:
+      'Converted autoregressive LLMs (Qwen2.5-7B, Ministral-8B) into diffusion language models using LoRA and built an automated multi-task PyTorch evaluation harness comparing 8 model variants against baseline, control, and LLaDA-8B.',
+    technicalNotes: [
+      'Adapted Qwen2.5-7B and Ministral-8B from autoregressive to masked-diffusion decoding via LoRA and ran an 8-way PyTorch benchmark against baseline, control, and LLaDA-8B models.',
+      'Engineered an automated multi-task evaluation suite with paired statistical significance tests across code infilling, math reasoning (GSM8K), knowledge QA, and reversal-curse tasks.',
+      'Isolated fine-tuning data shift as the primary driver of math degradation (0.92 to 0.50 on GSM8K), quantified a 30–46 point code-generation drop, and demonstrated a +0.14 gain on single-line code infilling.',
+    ],
+    stack: ['PyTorch', 'LoRA', 'Qwen2.5-7B', 'Ministral-8B', 'LLaDA-8B', 'Eval Harness'],
+    codeUrl: 'https://github.com/Anuj52/cs787-diffusion-conversion',
+  },
+  {
     id: 'cs611-g8',
-    title: '6-Bit Quantization Library',
+    title: '6-Bit Microscaling Quantization',
     shortCategory: 'Quantization',
     year: '2026',
     context: 'CS611 · Group Project',
     categories: ['ml-nlp', 'systems-fullstack'],
     featured: true,
-    tagline: 'OCP MXFP6 & BFP6 block-scale compression benchmarked in Python/NumPy.',
-    highlight: '3.08% rel. error',
+    tagline: 'OCP MXFP6 & BFP6 quantizer library with an 11x faster histogram format selector.',
+    highlight: '11x faster selector',
     summary:
-      'Co-authored a Python/NumPy quantization and block-scale optimization library benchmarking OCP MXFP6 (E3M2, E2M3, E4M1), MXINT6, and BFP6 policies on heavy-tailed tensor distributions for low-bit neural network compression.',
+      'Co-authored a bit-exact Python/NumPy quantization library and histogram-based format selector benchmarking OCP MXFP6 (E3M2, E2M3, E4M1), MXINT6, and BFP6 policies on heavy-tailed tensor distributions.',
     technicalNotes: [
-      'Authored scale optimization and ablation modules (PRs #1 & #4) evaluating shared-exponent block scaling policies across calibration and heavy-tailed matrices.',
-      'Showed that higher mantissa precision (E2M3) reduced relative quantization error to 3.076% compared to 5.257% on E3M2 and 10.237% on E4M1.',
-      'Verified bit-exact specification alignment and numerical parity against an independent reference across 7 test matrices and 50/50 passing pytest checks.',
+      'Built a histogram-based format selector predicting exact quantization error across 5 low-bit formats without full quantization, running 11x faster using importance sampling (0.03% of blocks).',
+      'Authored scale optimization and ablation modules (PRs #1 & #4) showing higher mantissa precision (E2M3) reduced relative quantization error to 3.076% vs. 5.257% (E3M2) and 10.237% (E4M1).',
+      'Verified bit-exact specification alignment and numerical parity across 1,000 random test matrices and 50/50 passing pytest checks.',
     ],
-    stack: ['Python', 'NumPy', 'MXFP6 / BFP6', 'Matplotlib', 'pytest'],
+    stack: ['Python', 'NumPy', 'MXFP6 / MXINT6 / BFP6', 'Matplotlib', 'pytest'],
     codeUrl: 'https://github.com/Anuj52/cs611-g8',
     previewImage: '/previews/cs611-scale-tradeoff.png',
     previewAlt:
@@ -118,7 +140,7 @@ export const PROJECTS: Project[] = [
     year: '2026',
     context: 'Bio-RL · Team Project',
     categories: ['ml-nlp', 'systems-fullstack'],
-    featured: true,
+    featured: false,
     tagline: 'Dueling Double DQN controlling 300+ agents with real-time Canvas streaming.',
     highlight: '+11.7% resistance',
     summary:
@@ -255,6 +277,26 @@ export const PROJECTS: Project[] = [
     codeUrl: 'https://github.com/Anuj52/cs771-project',
     reportUrl: 'https://github.com/Anuj52/cs771-project/blob/main/Project_report.pdf',
   },
+  {
+    id: 'black-friday-eda',
+    title: 'Black Friday Retail Sales & Customer EDA',
+    shortCategory: 'Data Analytics',
+    year: '2024',
+    context: 'Retail Analytics',
+    categories: ['data-analytics'],
+    featured: false,
+    tagline: 'Cohort spend segmentation and category demand analysis across 537k+ retail transactions.',
+    highlight: '537k+ rows',
+    summary:
+      'Built a Python and Pandas exploratory analytics workflow across 537k+ retail transactions and 12 attributes to audit data quality, segment customer spend, and uncover category and city-tier purchasing behavior.',
+    technicalNotes: [
+      'Audited 537k+ retail transactions across 12 attributes for missing product categories, schema consistency, and purchase outliers.',
+      'Created Pandas group-by aggregations and Seaborn/Matplotlib reports segmenting volume and spend by gender, age, occupation, and marital status (60% unmarried vs. 40% married).',
+      'Analyzed product-category demand and city-tier cohorts via pivot tables and distribution plots to identify high-value customer segments.',
+    ],
+    stack: ['Python', 'Pandas', 'NumPy', 'Seaborn', 'Matplotlib'],
+    codeUrl: 'https://github.com/Anuj52/Black-Friday-Sales-Data-Analysis',
+  },
 ];
 
 export const OPEN_SOURCE: OpenSourceContribution = {
@@ -270,44 +312,84 @@ export const OPEN_SOURCE: OpenSourceContribution = {
 
 export const SKILL_GROUPS: SkillGroup[] = [
   {
-    label: 'Languages',
-    items: ['Python', 'TypeScript', 'JavaScript (ES6+)', 'SQL (PostgreSQL)', 'C++ (C++17 / C++20)'],
-  },
-  {
-    label: 'ML & Modeling',
+    label: 'Languages & Databases',
     items: [
-      'PyTorch (Transformers, GQA, RoPE, Dueling DQN)',
-      'Hugging Face Tokenizers',
-      'PEFT (LoRA, BitFit, Knowledge Distillation)',
-      'MXFP6 / BFP6 Quantization',
-      'TensorFlow',
-      'Scikit-learn',
-      'XGBoost',
-      'Pandas & NumPy',
+      'Python',
+      'TypeScript',
+      'JavaScript (ES6+)',
+      'SQL',
+      'PostgreSQL',
+      'MySQL',
+      'C++ (C++17 / C++20)',
     ],
   },
   {
-    label: 'Web, APIs & Viz',
+    label: 'LLMs, GenAI & Agents',
+    items: [
+      'PyTorch',
+      'Custom Transformers (GQA, RoPE, SwiGLU, Sliding-Window)',
+      'Diffusion LLMs',
+      'Hugging Face (peft, accelerate, safetensors)',
+      'RAG & FAISS',
+      'Sentence-Transformers',
+      'Hybrid Retrieval (Bi-Encoder, BM25, Graph)',
+      'LangGraph & LangChain',
+      'MCP Servers (FastMCP)',
+      'ReAct Agents',
+      'KV-Caching & Speculative Decoding',
+    ],
+  },
+  {
+    label: 'Post-Training, PEFT & RL',
+    items: [
+      'LoRA, QLoRA, LoRMA & AdaLoRA',
+      'BitFit, Soft Prompts & Bottleneck Adapters',
+      'DPO, ORPO, GRPO & REINFORCE',
+      'Knowledge Distillation',
+      'MXFP6 / MXINT6 / BFP6 Quantization',
+      'Dueling Double DQN',
+      'Binary SumTree PER',
+    ],
+  },
+  {
+    label: 'ML, Data Science & Eval',
+    items: [
+      'Scikit-learn',
+      'XGBoost',
+      'TensorFlow',
+      'Pandas, NumPy & SciPy',
+      'Byte-Level BPE & Span Alignment',
+      'Mechanistic Interpretability (Logit Lens, Activation Patching, Head Ablation)',
+      'LLM-as-a-Judge & Self-Consistency',
+      'Threshold Calibration',
+      'Hypothesis & A/B Testing',
+      'EDA, Feature Engineering & KPI Reporting',
+    ],
+  },
+  {
+    label: 'Full-Stack, APIs & Viz',
     items: [
       'FastAPI',
       'SQLAlchemy & Pydantic',
       'Flask & Flask-SocketIO',
+      'REST APIs',
       'Next.js & React',
       'Tailwind CSS',
       'D3.js, Recharts & Leaflet',
-      'Matplotlib & Plotly',
+      'Matplotlib, Seaborn & Plotly',
       'HTML5 Canvas',
+      'MS Excel (Pivot Tables, Modeling)',
     ],
   },
   {
-    label: 'Infra & Testing',
+    label: 'Infra, Testing & Tooling',
     items: [
-      'PostgreSQL',
       'Docker & Docker Compose',
       'GitHub Actions CI/CD',
       'pytest & Vitest',
       'Git & Linux',
-      'Vercel & LaTeX',
+      'Vercel',
+      'Jupyter Notebook & LaTeX',
     ],
   },
 ];
@@ -335,12 +417,15 @@ export const EDUCATION: EducationEntry[] = [
 
 export const COURSEWORK: string[] = [
   'CS781 Large Language Models',
+  'CS787 Generative AI',
   'CS779 Statistical NLP',
   'CS771 Intro to Machine Learning',
+  'CS611 AI Data Formats & Representations',
   'CS661 Big Data Visual Analytics',
   'CS425 Computer Networks',
-  'Fundamentals of Computing',
+  'Probability & Statistics',
   'Linear Algebra',
+  'Fundamentals of Computing',
   'Partial Differential Equations',
   'Intro to Robotics',
   'Design AR & VR',
@@ -348,11 +433,11 @@ export const COURSEWORK: string[] = [
 
 export const LEADERSHIP: LeadershipRole[] = [
   {
-    role: 'Secretary, Card & Board Games Club',
+    role: 'Senior Secretary, Card & Board Games Club',
     organization: 'IIT Kanpur',
     dates: 'Jul 2022 – Jun 2023',
     summary:
-      'Organized campus gaming tournaments and weekly sessions; led club operations, meeting agendas, and member communications.',
+      'Organized campus gaming tournaments (50+ participants) and weekly sessions; led club operations, meeting agendas, and member communications.',
   },
   {
     role: 'Junior Executive, Techkriti',
@@ -364,6 +449,7 @@ export const LEADERSHIP: LeadershipRole[] = [
 ];
 
 export const CO_CURRICULAR: string[] = [
+  'Active Tournament Chess Player',
   'Institute Trading Competition participant',
   'National & Campus Hackathons',
   'Student Volunteer, Y20 Batch Reconvocation (IIT Kanpur)',
@@ -372,6 +458,7 @@ export const CO_CURRICULAR: string[] = [
 export const CERTIFICATIONS: string[] = [
   'Foundations: Data, Data, Everywhere (Google)',
   'SQL for Finance Professionals (LinkedIn)',
+  'Data Analytics for Business Professionals (LinkedIn)',
   'Statistics Foundations 1 & 2 (LinkedIn)',
   'Financial Analysis & Modeling (CFI)',
 ];
