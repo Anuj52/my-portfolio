@@ -5,6 +5,8 @@ import { PERSONAL_INFO } from '../constants';
 
 const NAV_LINKS = [
   { name: 'Work', href: '#projects' },
+  { name: 'Approach', href: '#approach' },
+  { name: 'Skills', href: '#skills' },
   { name: 'About', href: '#about' },
   { name: 'Contact', href: '#contact' },
 ];

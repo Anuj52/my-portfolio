@@ -1,11 +1,13 @@
 import { useEffect, useState } from 'react';
 import About from './components/About';
+import Approach from './components/Approach';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import Hero from './components/Hero';
 import Navbar from './components/Navbar';
 import OpenSource from './components/OpenSource';
 import Projects from './components/projects';
+import Skills from './components/Skills';
 
 export type ThemeMode = 'warm-paper' | 'warm-ink';
 
@@ -51,6 +53,8 @@ export default function App() {
         <Hero />
         <Projects />
         <OpenSource />
+        <Approach />
+        <Skills />
         <About />
         <Contact />
       </main>

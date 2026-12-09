@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Minus, Plus } from 'lucide-react';
 import { CORE_STACK, COURSEWORK, EDUCATION } from '../constants';
 import Experience from './Experience';
-import Skills from './Skills';
 
 export default function About() {
   const [expanded, setExpanded] = useState(false);
@@ -48,21 +47,19 @@ export default function About() {
             {expanded ? (
               <>
                 <Minus size={13} aria-hidden="true" />
-                <span>Hide full toolkit, coursework &amp; campus roles</span>
+                <span>Hide coursework, schooling &amp; campus roles</span>
               </>
             ) : (
               <>
                 <Plus size={13} aria-hidden="true" />
-                <span>Coursework, full toolkit &amp; campus roles</span>
+                <span>Coursework, schooling &amp; campus roles</span>
               </>
             )}
           </button>
 
           {expanded && (
-            <div className="mt-6 space-y-8 rounded-md border border-line bg-surface p-6 sm:p-8">
-              <Skills />
-
-              <div className="grid grid-cols-1 gap-2 border-t border-line pt-6 sm:grid-cols-12 sm:gap-6">
+            <div className="mt-6 space-y-6 rounded-md border border-line bg-surface p-6 sm:p-8">
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:gap-6">
                 <div className="font-mono text-xs uppercase tracking-wider text-subtle sm:col-span-4">
                   Coursework
                 </div>
