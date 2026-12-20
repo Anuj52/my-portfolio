@@ -1,12 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#FAF8F4" stroke="#DCD4C6" stroke-width="2" />
-  <path
-    d="M19 47L32 16l13 31M24.5 36.5h15"
-    fill="none"
-    stroke="#181715"
-    stroke-width="4.5"
-    stroke-linecap="round"
-    stroke-linejoin="round"
-  />
-  <circle cx="47" cy="47" r="3" fill="#8C3014" />
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 92 92" width="92" height="92"><rect width="92" height="92" rx="18" fill="#F9F9F5"/><g transform="translate(6 24)"><path fill="#163EA5" stroke="none" fill-rule="evenodd" d="M0 41 21 3h11l21 38H42L27 13 11 41H0Zm21-8 6-11 10 19H17l4-8Zm51-5a12 12 0 1 1 0-12l8-5A22 22 0 1 0 80 33l-8-5Z"/></g></svg>

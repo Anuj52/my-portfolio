@@ -1,0 +1,327 @@
+{
+  "heading": "Selected work",
+  "methodsLabel": "Methods and evidence",
+  "stories": [
+    {
+      "id": "legal",
+      "title": "Legal language modeling",
+      "projectIds": [
+        "legal"
+      ],
+      "teaser": "I found a case where the tokenizer captured the right name and still missed the annotation by one character.",
+      "figure": {
+        "kind": "span",
+        "title": "One character too far",
+        "label": "Token alignment",
+        "projectId": "legal",
+        "documentId": "736324",
+        "entityType": "AUTH",
+        "text": "Railway Board",
+        "annotation": [
+          1963,
+          1976
+        ],
+        "tokenCoverage": [
+          1963,
+          1977
+        ],
+        "extraCharacter": null,
+        "annotationLabel": "Human annotation",
+        "tokenLabel": "Token coverage",
+        "rangeNote": "The start is included. The end is excluded. Hatching marks an unknown character.",
+        "initialCaption": "The name has 13 characters. The token covers one extra character.",
+        "matchedCaption": "Exact match. Only the displayed selection changed.",
+        "matchAction": "Match annotation",
+        "resetAction": "Reset"
+      },
+      "methods": {
+        "note": "This example comes from a separate judgment. Moving the endpoint changes the selection in this illustration. The saved token boundaries stay the same.",
+        "context": {
+          "title": "Which earlier tokens can this layer read?",
+          "label": "Allowed context",
+          "position": 832,
+          "contextLength": 1024,
+          "layers": [
+            "local",
+            "local",
+            "global",
+            "local",
+            "local",
+            "global",
+            "local",
+            "local",
+            "global",
+            "local",
+            "local",
+            "global"
+          ],
+          "local": [
+            577,
+            832
+          ],
+          "global": [
+            1,
+            832
+          ],
+          "caption": "At token 832, each local layer can read positions 577–832. Each global layer can read positions 1–832. These inclusive ranges describe direct access in a layer. They do not measure attention weights."
+        }
+      }
+    },
+    {
+      "id": "diffusion",
+      "title": "Autoregressive vs. masked diffusion",
+      "projectIds": [
+        "diffusion"
+      ],
+      "teaser": "How much does code completion depend on knowing the length of the missing line?",
+      "figure": {
+        "kind": "pairedCounts",
+        "title": "What did the benchmark tell the model?",
+        "label": "Code completion",
+        "projectId": "diffusion",
+        "scope": "Retrained Qwen diffusion · Strict single-line task",
+        "axis": [
+          0,
+          500
+        ],
+        "unit": "Examples passed",
+        "rows": [
+          {
+            "label": "Exact gap length",
+            "passed": 332,
+            "evaluated": 500,
+            "sourceKey": "qwen-byod-retrained/he_single_strict"
+          },
+          {
+            "label": "1.5× the exact length",
+            "passed": 66,
+            "evaluated": 500,
+            "sourceKey": "qwen-byod-retrained/he_single_strict_gapx1.5"
+          }
+        ],
+        "caption": "The same model passed fewer examples when I gave it a longer gap."
+      },
+      "methods": {
+        "note": "Both bars use the same retrained diffusion model. I set the second gap to 1.5 times the known length. I did not test a length estimator. The autoregressive control had to write the whole function, so it had a different output format.",
+        "control": {
+          "label": "Autoregressive control · Whole function",
+          "passed": 262,
+          "evaluated": 500,
+          "sourceKey": "qwen-ar-control/he_single_strict"
+        }
+      }
+    },
+    {
+      "id": "grounding",
+      "title": "Agentic RAG and Groundedness Evaluation",
+      "projectIds": [
+        "assistant",
+        "checker"
+      ],
+      "teaser": "An automated judge gave high marks to an answer that got the meaning of CPI wrong.",
+      "figure": {
+        "kind": "omittedCondition",
+        "title": "Which word changed the rule?",
+        "label": "Prepared comparison",
+        "projectId": "checker",
+        "policy": "Only sealed boxes qualify.",
+        "claim": "Only boxes qualify.",
+        "omitted": "sealed",
+        "revealAction": "Reveal the missing condition",
+        "resetAction": "Reset",
+        "caption": "The claim leaves out the requirement that a box must be sealed."
+      },
+      "methods": {
+        "note": "I compared the policy with a shorter claim to isolate the effect of one missing condition. This example illustrates the test. It does not show a live verdict.",
+        "projectId": "checker"
+      }
+    },
+    {
+      "id": "scales",
+      "title": "Six-bit quantization",
+      "projectIds": [
+        "scales"
+      ],
+      "teaser": "A scale that fit the calibration inputs more closely made slightly larger errors on held-out inputs.",
+      "figure": {
+        "kind": "comparisonTable",
+        "title": "Does the better fit carry over?",
+        "label": "Six-bit weights",
+        "projectId": "scales",
+        "scope": "Dataset C · E2M3",
+        "unit": "Relative Frobenius output error (%)",
+        "direction": "Lower is better.",
+        "columns": [
+          "Scale selection",
+          "Calibration",
+          "Held out"
+        ],
+        "decimals": 3,
+        "rows": [
+          {
+            "label": "Weight error",
+            "key": "opt",
+            "calibrationPct": 3.04,
+            "heldOutPct": 3.076
+          },
+          {
+            "label": "Output search",
+            "key": "oracle_y",
+            "calibrationPct": 3.024,
+            "heldOutPct": 3.118
+          }
+        ],
+        "caption": "On dataset C, the lower calibration error did not carry over to held-out inputs."
+      },
+      "methods": {
+        "note": "I used 128 even columns for calibration and held out 128 odd columns. Only the output search used the calibration inputs to choose scales. This comparison applies to this split and format.",
+        "credit": "I worked on scale optimization, the study and its tests. My team built the surrounding library."
+      }
+    }
+  ],
+  "projects": {
+    "legal": {
+      "title": "Legal language modeling",
+      "anchor": "#legal",
+      "question": "How can the right name still fail an exact match?",
+      "skills": [
+        "PyTorch",
+        "Byte-level BPE",
+        "Named entity recognition",
+        "Token alignment"
+      ],
+      "paragraphs": [
+        "I trained four Transformers from scratch on Indian legal text. To extract names from long judgments, I split the text into overlapping sections and mapped the model’s tokens back to the original characters.",
+        "In one judgment, the last token in “Railway Board” reached one character beyond the annotated name. That was enough to fail an exact match. I started checking the text covered by each token before changing the classifier. That check helped me distinguish a boundary error from a classification mistake."
+      ],
+      "proofKeys": [
+        "span",
+        "training"
+      ]
+    },
+    "diffusion": {
+      "title": "Autoregressive vs. masked diffusion",
+      "anchor": "#diffusion",
+      "question": "What changed when I lengthened the gap in a line of Python?",
+      "skills": [
+        "Masked diffusion",
+        "Autoregressive modeling",
+        "Code completion",
+        "Controlled evaluation"
+      ],
+      "paragraphs": [
+        "I compared two ways to complete a missing line of Python. I matched the fine-tuning examples, their order and the adapter capacity. The autoregressive model wrote a whole function. The diffusion model filled a fixed gap between the surrounding lines.",
+        "When I gave the diffusion model the exact token count, it led on the strict single-line task. When I made the gap one and a half times as long, its lead disappeared. I learned to check what a benchmark tells the model before using its score to predict how a code editor will behave."
+      ],
+      "proofKeys": [
+        "results",
+        "task"
+      ]
+    },
+    "assistant": {
+      "title": "Academic-manual assistant · Coursework",
+      "anchor": "#grounding-assistant",
+      "question": "When should an assistant search the handbook, and when should it use a calculator?",
+      "skills": [
+        "Retrieval-augmented generation",
+        "FAISS",
+        "LangGraph",
+        "Human evaluation"
+      ],
+      "paragraphs": [
+        "I built a retrieval-augmented generation (RAG) assistant for IIT Kanpur’s academic manuals. I used FAISS to retrieve rules and LangGraph to route grade calculations to a calculator. When I compared human ratings with an automated judge, the judge accepted “Consumer Price Index” in an answer about the Cumulative Performance Index. I learned to check the retrieved passage, the answer and the judge separately."
+      ],
+      "proofKeys": []
+    },
+    "checker": {
+      "title": "Grounded or Not?",
+      "anchor": "#grounding-checker",
+      "question": "What disappears when a claim drops the word “sealed”?",
+      "skills": [
+        "Claim verification",
+        "Text normalization",
+        "Test design"
+      ],
+      "paragraphs": [
+        "In a second project, I built a policy checker and tested how it handled quantities, negation and missing conditions. A single missing word could change what the rule required."
+      ],
+      "proofKeys": [
+        "policyTests",
+        "checkerCode"
+      ]
+    },
+    "scales": {
+      "title": "Six-bit quantization",
+      "anchor": "#scales",
+      "question": "Did a better fit on calibration inputs carry over to fresh inputs?",
+      "skills": [
+        "Six-bit quantization",
+        "Scale optimization",
+        "Calibration",
+        "Held-out evaluation"
+      ],
+      "paragraphs": [
+        "In a team project on six-bit quantization, I worked on choosing a shared scale for a block of weights. I compared a search that minimized weight error with one that used the layer’s outputs on calibration inputs.",
+        "I fitted the second method on one set of inputs and evaluated both on a separate set. In this example, the output-based search fit the calibration set more closely but lost its advantage on fresh inputs. I now check the held-out result before choosing a scaling rule."
+      ],
+      "proofKeys": [
+        "study",
+        "scaleCode",
+        "scaleTests",
+        "credits"
+      ]
+    }
+  },
+  "evidence": {
+    "span": {
+      "label": "Inspect the annotation",
+      "url": "https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase2/phase2-arch4-ner.ipynb",
+      "locator": "Document 736324, start 1963. See notebook cells 18 and 20, counting from one and including Markdown cells."
+    },
+    "training": {
+      "label": "Read the training notebook",
+      "url": "https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase1/train-arch4-t4-v4-1.ipynb",
+      "locator": "Architecture 4, local and global layers."
+    },
+    "results": {
+      "label": "Compare the saved runs",
+      "url": "https://github.com/Anuj52/cs787-diffusion-conversion/blob/3bf09bcd4ebc3c7899a65ec77a45e3ba7fdadd66/results/summary.json",
+      "locator": "Strict single-line results for retrained Qwen and the autoregressive control."
+    },
+    "task": {
+      "label": "Read the infilling task",
+      "url": "https://github.com/Anuj52/cs787-diffusion-conversion/blob/3bf09bcd4ebc3c7899a65ec77a45e3ba7fdadd66/eval/tasks.py#L87-L112",
+      "locator": "Lines 87–112 describe the two output formats."
+    },
+    "policyTests": {
+      "label": "Inspect the policy tests",
+      "url": "https://github.com/Anuj52/grounded-or-not/blob/222fbbf83cab9cdb425ec6b1315dfc137e177388/test_checker.py",
+      "locator": "Find the sealed boxes example."
+    },
+    "checkerCode": {
+      "label": "Read the checker",
+      "url": "https://github.com/Anuj52/grounded-or-not/blob/222fbbf83cab9cdb425ec6b1315dfc137e177388/checker.py",
+      "locator": "Policy and claim comparison."
+    },
+    "study": {
+      "label": "Read the scale study",
+      "url": "https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/results/scale_study.md",
+      "locator": "Dataset C, section 2a, E2M3 row."
+    },
+    "scaleCode": {
+      "label": "Inspect my implementation",
+      "url": "https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/scale_opt.py",
+      "locator": "Block scale selection."
+    },
+    "scaleTests": {
+      "label": "Read the scale tests",
+      "url": "https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/test_scale_opt.py",
+      "locator": "Checks for scale selection."
+    },
+    "credits": {
+      "label": "Check contributions",
+      "url": "https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/README.md?plain=1#L37-L89",
+      "locator": "Team contribution breakdown in the project README."
+    }
+  }
+}

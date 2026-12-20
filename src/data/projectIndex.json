@@ -1,0 +1,516 @@
+{
+  "copy": {
+    "heading": "Explore by role",
+    "intro": "Choose a role to bring the most relevant projects to the top.",
+    "searchLabel": "Search projects",
+    "searchHint": "Try PyTorch, retrieval or SQL",
+    "clear": "Clear search",
+    "more": "More projects",
+    "empty": "No projects match this search.",
+    "return": "Back to projects",
+    "columns": [
+      "Project",
+      "Question",
+      "Evidence"
+    ]
+  },
+  "defaultRole": "research",
+  "roles": [
+    {
+      "label": "Research / RA",
+      "value": "research",
+      "priorityIds": [
+        "legal",
+        "diffusion",
+        "scales",
+        "checker",
+        "nmt"
+      ]
+    },
+    {
+      "label": "ML Engineering",
+      "value": "ml",
+      "priorityIds": [
+        "legal",
+        "diffusion",
+        "scales",
+        "rl"
+      ]
+    },
+    {
+      "label": "GenAI",
+      "value": "genai",
+      "priorityIds": [
+        "assistant",
+        "checker",
+        "legal",
+        "diffusion"
+      ]
+    },
+    {
+      "label": "Data Science",
+      "value": "ds",
+      "priorityIds": [
+        "classification",
+        "diffusion"
+      ]
+    },
+    {
+      "label": "Data Analytics",
+      "value": "da",
+      "priorityIds": [
+        "trends"
+      ]
+    },
+    {
+      "label": "Full-stack",
+      "value": "fullstack",
+      "priorityIds": [
+        "inventory",
+        "superdoc",
+        "trends"
+      ]
+    },
+    {
+      "label": "All projects",
+      "value": "all",
+      "priorityIds": []
+    }
+  ],
+  "baseOrder": [
+    "legal",
+    "diffusion",
+    "scales",
+    "checker",
+    "assistant",
+    "nmt",
+    "rl",
+    "classification",
+    "trends",
+    "inventory",
+    "superdoc",
+    "network"
+  ],
+  "storyRows": {
+    "legal": {
+      "terms": [
+        "Python",
+        "Transformer",
+        "NLP",
+        "Legal NER",
+        "tokenizer",
+        "CS781",
+        "Railway Board"
+      ],
+      "rowLocator": "Document 736324"
+    },
+    "diffusion": {
+      "terms": [
+        "CS787",
+        "code infilling",
+        "Python",
+        "gap length",
+        "LLM evaluation"
+      ],
+      "rowLocator": "Strict single-line task"
+    },
+    "scales": {
+      "terms": [
+        "CS611",
+        "NumPy",
+        "E2M3",
+        "6-bit",
+        "model compression",
+        "calibration"
+      ],
+      "rowLocator": "Dataset C, section 2a"
+    },
+    "checker": {
+      "terms": [
+        "groundedness",
+        "negation",
+        "quantities",
+        "missing conditions",
+        "sealed",
+        "claim checking"
+      ],
+      "rowLocator": "Sealed boxes test"
+    },
+    "assistant": {
+      "terms": [
+        "RAG",
+        "IIT Kanpur",
+        "retrieval",
+        "calculator",
+        "manuals",
+        "agentic AI"
+      ],
+      "internalAction": "Read the coursework note"
+    }
+  },
+  "additionalProjects": {
+    "nmt": {
+      "title": "English to Hindi and Bengali",
+      "question": "What can a character-level score reveal when two word endings differ?",
+      "anchor": "#nmt",
+      "kind": "inline",
+      "skills": [
+        "Neural machine translation",
+        "Tokenization",
+        "BLEU",
+        "chrF"
+      ],
+      "terms": [
+        "CS779",
+        "NMT",
+        "Transformers",
+        "Hindi",
+        "Bengali",
+        "subword",
+        "BPE",
+        "NLP"
+      ],
+      "proofKeys": [
+        "translationReport"
+      ],
+      "note": "I trained models to translate English into Hindi and Bengali. I compared word and subword vocabularies, then checked how two metrics handled partial matches. Model size also changed between runs, so I couldn’t attribute the difference to tokenization alone. Shared characters can reveal overlap even when the meaning is wrong.",
+      "figure": {
+        "type": "comparison",
+        "title": "What counts as a match?",
+        "columns": [
+          "Metric",
+          "What it compares"
+        ],
+        "rows": [
+          [
+            "BLEU",
+            "Sequences of whole tokens"
+          ],
+          [
+            "chrF",
+            "Sequences of characters"
+          ]
+        ],
+        "caption": "Two words can share a stem and still have different endings."
+      }
+    },
+    "rl": {
+      "title": "Reinforcement learning in HackBio",
+      "question": "How could I check a reward rule without running a full simulation?",
+      "anchor": "#rl",
+      "kind": "inline",
+      "skills": [
+        "PyTorch",
+        "Reinforcement learning",
+        "pytest"
+      ],
+      "terms": [
+        "HackBio",
+        "RL",
+        "Python",
+        "bacterial evolution",
+        "agent testing",
+        "replay buffer",
+        "action selection",
+        "reward function"
+      ],
+      "proofKeys": [
+        "agentTests",
+        "agentCode"
+      ],
+      "note": "I built the agent and its tests for our team’s bacterial evolution simulator. I wrote separate tests for survival, cell division and death. If a cell divided and the agent received the wrong bonus, I could trace the problem to that reward rule.",
+      "figure": {
+        "type": "steps",
+        "title": "Three checks on the agent",
+        "steps": [
+          [
+            "Network output",
+            "Check the shape and look for NaNs."
+          ],
+          [
+            "Replay buffer",
+            "Check the capacity limit and the size of a sample."
+          ],
+          [
+            "Rewards",
+            "Check the survival bonus, division bonus and death penalty."
+          ]
+        ],
+        "caption": "These tests check individual parts of the agent. To evaluate learning, I also need to observe how the policy behaves over time."
+      }
+    },
+    "classification": {
+      "title": "Comparing feature representations",
+      "question": "Did combining three feature sets improve classification?",
+      "anchor": "#classification",
+      "kind": "inline",
+      "skills": [
+        "scikit-learn",
+        "PCA",
+        "Support vector machine",
+        "Logistic regression"
+      ],
+      "terms": [
+        "CS771",
+        "validation",
+        "feature fusion",
+        "embeddings",
+        "SVM",
+        "classification"
+      ],
+      "proofKeys": [
+        "classificationReport"
+      ],
+      "note": "In our team study, I compared a model trained on embeddings with one trained on three combined feature sets. In Table 1, the embedding model scored higher on validation. We also changed the classifier. To test the effect of combining features, I would keep the classifier fixed.",
+      "figure": {
+        "type": "comparison",
+        "title": "What changed between runs?",
+        "columns": [
+          "Representation",
+          "Classifier"
+        ],
+        "rows": [
+          [
+            "Features",
+            "Support vector machine"
+          ],
+          [
+            "Combined",
+            "Logistic regression"
+          ]
+        ],
+        "context": "Validation set · Table 1",
+        "caption": "The feature sets and classifiers both changed, so this comparison cannot isolate the effect of combining features."
+      }
+    },
+    "trends": {
+      "title": "Google Trends visual analytics",
+      "question": "Did a regional pattern persist when I changed the date range?",
+      "anchor": "#trends",
+      "kind": "inline",
+      "skills": [
+        "Flask",
+        "JavaScript",
+        "D3.js",
+        "Visual analytics"
+      ],
+      "terms": [
+        "CS661",
+        "time series",
+        "map",
+        "timeline",
+        "regional trends",
+        "Google Trends",
+        "dashboard"
+      ],
+      "proofKeys": [
+        "trendsSource"
+      ],
+      "note": "I connected a Flask endpoint to a regional map and a timeline in JavaScript. Selecting a region updated the timeline. I could then change the date range to check whether a pattern persisted beyond the original period.",
+      "figure": {
+        "type": "steps",
+        "title": "One region, two views",
+        "steps": [
+          [
+            "Map",
+            "Select a region."
+          ],
+          [
+            "Timeline",
+            "Follow the selected region."
+          ],
+          [
+            "Date range",
+            "Change the period and compare."
+          ]
+        ],
+        "caption": "The map and timeline follow the same selection."
+      }
+    },
+    "inventory": {
+      "title": "Inventory and orders",
+      "question": "How does an order move from a form to a database transaction?",
+      "anchor": "#inventory",
+      "kind": "inline",
+      "skills": [
+        "React",
+        "FastAPI",
+        "Pydantic",
+        "SQLAlchemy",
+        "PostgreSQL"
+      ],
+      "terms": [
+        "SQL",
+        "orders",
+        "database",
+        "API",
+        "request validation",
+        "transactions",
+        "full-stack"
+      ],
+      "proofKeys": [
+        "inventorySource"
+      ],
+      "note": "I connected a React order form to FastAPI, validated requests with Pydantic and managed PostgreSQL transactions through SQLAlchemy. Following one order across those steps helped me separate problems with the submitted data from errors that occurred while saving it.",
+      "figure": {
+        "type": "steps",
+        "title": "Where can an order fail?",
+        "steps": [
+          [
+            "React",
+            "Collect the order."
+          ],
+          [
+            "FastAPI + Pydantic",
+            "Validate the request."
+          ],
+          [
+            "SQLAlchemy + PostgreSQL",
+            "Save the order in a transaction."
+          ]
+        ],
+        "caption": "Follow an order from the form through validation to the database."
+      }
+    },
+    "superdoc": {
+      "title": "SuperDoc equation import",
+      "question": "Why could the same square root look different inside two Word files?",
+      "anchor": "#open-source",
+      "kind": "open-source",
+      "skills": [
+        "TypeScript",
+        "Vitest",
+        "DOCX import"
+      ],
+      "terms": [
+        "SuperDoc",
+        "Word",
+        "equation",
+        "square root",
+        "regression test",
+        "open source",
+        "2784"
+      ],
+      "proofKeys": [
+        "superdocPR",
+        "superdocDiff"
+      ],
+      "note": "Word can save the same square root with an empty or missing degree. I updated the TypeScript importer and added a document fixture to check both cases.",
+      "figure": {
+        "type": "comparison",
+        "title": "Two ways to store a square root",
+        "context": "Illustration",
+        "columns": [
+          "Degree field",
+          "Expected display"
+        ],
+        "rows": [
+          [
+            "Missing",
+            "√x"
+          ],
+          [
+            "Empty",
+            "√x"
+          ]
+        ],
+        "caption": "Both representations should display the same square root."
+      }
+    },
+    "network": {
+      "title": "Networking lab",
+      "question": "Where does a chat server keep track of connected clients?",
+      "anchor": "#network",
+      "kind": "inline",
+      "skills": [
+        "C++",
+        "Sockets",
+        "TCP",
+        "DNS"
+      ],
+      "terms": [
+        "CS425",
+        "chat",
+        "server",
+        "routing",
+        "private messages",
+        "protocols",
+        "Python"
+      ],
+      "proofKeys": [
+        "chatServer",
+        "tcpExercise",
+        "dnsExercise"
+      ],
+      "note": "I built a multithreaded C++ chat server and traced how a private message reached its recipient. Following the message helped me see why the server needs to track each connection. I explored the TCP handshake and DNS resolution in separate exercises.",
+      "figure": {
+        "type": "steps",
+        "title": "One private message",
+        "context": "Illustration",
+        "steps": [
+          [
+            "Sender",
+            "Send a message for one recipient."
+          ],
+          [
+            "Server",
+            "Look up the recipient’s connection."
+          ],
+          [
+            "Recipient",
+            "Receive the message on that socket."
+          ]
+        ],
+        "caption": "The server uses the recipient’s connection to route the message."
+      }
+    }
+  },
+  "evidence": {
+    "translationReport": {
+      "label": "Read the translation report",
+      "url": "https://github.com/Anuj52/Neural-Machine-Translation-for-Indian-Languages-Report/blob/814214bc1d9f3cd857d1b825632681695047ebc8/cs779-reports.pdf",
+      "locator": "Page 6, section 5"
+    },
+    "agentTests": {
+      "label": "Inspect the agent tests",
+      "url": "https://github.com/Anuj52/HackBio/blob/7195a0eac5d56384dab9608ded5337afada2be1f/tests/test_rl_agent.py"
+    },
+    "agentCode": {
+      "label": "Read the agent implementation",
+      "url": "https://github.com/Anuj52/HackBio/blob/7195a0eac5d56384dab9608ded5337afada2be1f/rl_agent.py"
+    },
+    "classificationReport": {
+      "label": "Read the team report",
+      "url": "https://github.com/Anuj52/cs771-project/blob/ccba7debad8e7cfe0687ac73059284b08f18e255/Project_report.pdf",
+      "locator": "Page 7, Table 1"
+    },
+    "trendsSource": {
+      "label": "Explore the visualization source",
+      "url": "https://github.com/Anuj52/CS-661_project/tree/f1cfecde9ec2033437d13a922296c09517d7cdd2/Visual%20Analytics%20System%20based%20on%20Google%20Trends%20Visualization"
+    },
+    "inventorySource": {
+      "label": "Inspect the inventory project",
+      "url": "https://github.com/Anuj52/inventory-management-system/tree/1d83972f31dea704e9e8c8cbfcf16875b3b09215"
+    },
+    "superdocPR": {
+      "label": "Read pull request #2784",
+      "url": "https://github.com/superdoc/docx-editor/pull/2784"
+    },
+    "superdocDiff": {
+      "label": "Review the changed files",
+      "url": "https://github.com/superdoc/docx-editor/pull/2784/files"
+    },
+    "chatServer": {
+      "label": "Inspect the chat server",
+      "url": "https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/Chat%20Server%20with%20Groups%20and%20Private%20Messages-A1"
+    },
+    "tcpExercise": {
+      "label": "TCP handshake",
+      "url": "https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/tcp-handshake-simulator"
+    },
+    "dnsExercise": {
+      "label": "DNS resolver",
+      "url": "https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/DNS%20Resolver"
+    }
+  }
+}

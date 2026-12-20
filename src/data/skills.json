@@ -1,0 +1,321 @@
+{
+  "copy": {
+    "heading": "Skills through projects",
+    "intro": "Open a skill to see what I checked and what I learned.",
+    "columns": [
+      "Skill",
+      "How I used it",
+      "Evidence"
+    ],
+    "checkLabel": "What I checked",
+    "lessonLabel": "What I learned",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "returnLabel": "Back to skills"
+  },
+  "initialOpen": [
+    "training"
+  ],
+  "groups": [
+    {
+      "title": "Language models and evaluation",
+      "rows": [
+        {
+          "id": "training",
+          "skill": "Python and PyTorch",
+          "projectId": "legal",
+          "proofKeys": [
+            "training"
+          ],
+          "use": "I trained four Transformers on Indian legal text and compared how they handled earlier context.",
+          "check": "I compared the input positions available to a local layer and a global layer at the same token.",
+          "lesson": "The mask shows which tokens a layer can read. I need a separate test to find out which ones affected the prediction.",
+          "example": {
+            "from": "legalContext"
+          }
+        },
+        {
+          "id": "alignment",
+          "skill": "Natural language processing",
+          "projectId": "legal",
+          "proofKeys": [
+            "span"
+          ],
+          "use": "I mapped tokens back to characters to check the boundaries of names in court judgments.",
+          "check": "I compared the annotation for “Railway Board” with the token offsets. The final token extended one character past the name.",
+          "lesson": "An exact match can fail even when the name is right. I now check the offsets before changing the classifier.",
+          "example": {
+            "from": "legalSpan"
+          }
+        },
+        {
+          "id": "experiment",
+          "skill": "Experiment design",
+          "projectId": "diffusion",
+          "proofKeys": [
+            "task",
+            "results"
+          ],
+          "use": "I kept the diffusion model fixed and changed the number of tokens it could fill in a missing line of Python.",
+          "check": "I compared an exact gap with a longer one on the same examples. I set both lengths using the known answer.",
+          "lesson": "The advantage disappeared when I lengthened the gap. I would test a length estimator separately before predicting performance in an editor.",
+          "example": {
+            "title": "Gap supplied to the model",
+            "pairs": [
+              [
+                "First run",
+                "Exact token count"
+              ],
+              [
+                "Second run",
+                "1.5× the count, rounded"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "quantization",
+          "skill": "NumPy and numerical testing",
+          "projectId": "scales",
+          "proofKeys": [
+            "study",
+            "scaleTests"
+          ],
+          "use": "I tested how two ways of choosing a shared scale affected the output of a layer with six-bit weights.",
+          "check": "In our team project, I fitted the output-based scale on one set of inputs and evaluated both choices on a separate set.",
+          "lesson": "On this split, the better calibration fit did not carry over. I now check the held-out error before choosing a scale.",
+          "example": {
+            "title": "Dataset C · E2M3",
+            "pairs": [
+              [
+                "Calibration",
+                "Even columns"
+              ],
+              [
+                "Held out",
+                "Odd columns"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "translation",
+          "skill": "Machine translation",
+          "projectId": "nmt",
+          "proofKeys": [
+            "translationReport"
+          ],
+          "use": "I trained English-to-Hindi and English-to-Bengali models and compared word and subword vocabularies.",
+          "check": "I compared token and character matches to see how a different word ending could affect the score.",
+          "lesson": "Character overlap can reveal a partial match. It cannot establish meaning. Model size also varied, so I couldn’t isolate the effect of tokenization.",
+          "example": {
+            "title": "Translation metrics",
+            "pairs": [
+              [
+                "BLEU",
+                "Token sequences"
+              ],
+              [
+                "chrF",
+                "Character sequences"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Retrieval and applied ML",
+      "rows": [
+        {
+          "id": "retrieval",
+          "skill": "FAISS and LangGraph",
+          "projectId": "assistant",
+          "proofKeys": [],
+          "use": "I used FAISS to find rules in IIT Kanpur’s academic manuals and LangGraph to route grade calculations to a calculator.",
+          "check": "I compared human ratings with an automated judge. The judge accepted “Consumer Price Index” in an answer about a student’s Cumulative Performance Index.",
+          "lesson": "I check the retrieved passage, the answer and the judge separately. A confident rating can hide a mistake in the answer.",
+          "example": {
+            "title": "Two kinds of questions",
+            "pairs": [
+              [
+                "Academic rule",
+                "Search the manuals"
+              ],
+              [
+                "Grade calculation",
+                "Use the calculator"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "grounding",
+          "skill": "Groundedness evaluation",
+          "projectId": "checker",
+          "proofKeys": [
+            "checkerCode",
+            "policyTests"
+          ],
+          "use": "I built a policy checker and wrote tests for quantities, negation and missing conditions.",
+          "check": "I compared a rule with a shorter claim that drops the word “sealed”. The two sentences still share almost every word.",
+          "lesson": "I check each requirement separately. The shorter claim leaves the seal requirement out, so it can’t tell me whether an open box qualifies.",
+          "example": {
+            "from": "preparedPolicy"
+          }
+        },
+        {
+          "id": "classification",
+          "skill": "scikit-learn",
+          "projectId": "classification",
+          "proofKeys": [
+            "classificationReport"
+          ],
+          "use": "I reduced the dimensions of embeddings with PCA before training a support vector machine.",
+          "check": "In our team’s validation table, I compared the embeddings with a model trained on three combined feature sets.",
+          "lesson": "The classifier changed too. To isolate the effect of combining features, I would keep the classifier fixed.",
+          "example": {
+            "title": "Validation · Table 1",
+            "pairs": [
+              [
+                "Features",
+                "Support vector machine"
+              ],
+              [
+                "Combined",
+                "Logistic regression"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "reinforcement",
+          "skill": "Reinforcement learning and pytest",
+          "projectId": "rl",
+          "proofKeys": [
+            "agentTests",
+            "agentCode"
+          ],
+          "use": "I used pytest to check how the HackBio agent selected actions for a single input and for a batch.",
+          "check": "I also tested two parts of the replay buffer. I checked how many experiences it could hold and how many it returned when sampled.",
+          "lesson": "A buffer can stay within its capacity and still return a batch of the wrong size. I learned to test those two conditions separately.",
+          "example": {
+            "title": "Replay buffer checks",
+            "pairs": [
+              [
+                "Capacity",
+                "Does the buffer stay within its limit?"
+              ],
+              [
+                "Sampling",
+                "Does the sample have the requested size?"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "title": "Data and software engineering",
+      "rows": [
+        {
+          "id": "analytics",
+          "skill": "Flask and JavaScript",
+          "projectId": "trends",
+          "proofKeys": [
+            "trendsSource"
+          ],
+          "use": "I connected a Flask endpoint to a regional map and a timeline of Google search interest.",
+          "check": "I selected a region on the map and changed the date range while following that region on the timeline.",
+          "lesson": "Keeping the region fixed lets me check whether a pattern depends on the time window.",
+          "example": {
+            "title": "Linked views",
+            "pairs": [
+              [
+                "Keep fixed",
+                "Selected region"
+              ],
+              [
+                "Change",
+                "Date range"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "transactions",
+          "skill": "React, FastAPI and PostgreSQL",
+          "projectId": "inventory",
+          "proofKeys": [
+            "inventorySource"
+          ],
+          "use": "I traced an order from a React form through a FastAPI endpoint to a PostgreSQL transaction.",
+          "check": "I followed the request through Pydantic validation and then through the SQLAlchemy transaction that saves the order.",
+          "lesson": "When an order fails, I first check whether the request reached the database. That tells me which part of the flow to inspect.",
+          "example": {
+            "title": "Order request",
+            "pairs": [
+              [
+                "Validate input",
+                "Pydantic"
+              ],
+              [
+                "Save the order",
+                "SQLAlchemy"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "importer",
+          "skill": "TypeScript and Vitest",
+          "projectId": "superdoc",
+          "proofKeys": [
+            "superdocDiff",
+            "superdocPR"
+          ],
+          "use": "I updated SuperDoc’s equation importer and added a regression test for square roots saved by Word.",
+          "check": "I covered two document structures in the test fixture. One omits the degree field and the other leaves it empty.",
+          "lesson": "A single visible equation can have two file representations. I need both cases in the import test.",
+          "example": {
+            "title": "Illustration · Square root",
+            "pairs": [
+              [
+                "Missing degree",
+                "√x"
+              ],
+              [
+                "Empty degree",
+                "√x"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "sockets",
+          "skill": "C++ and sockets",
+          "projectId": "network",
+          "proofKeys": [
+            "chatServer"
+          ],
+          "use": "I built a multithreaded chat server and traced how it routed a private message to a connected client.",
+          "check": "I followed one message from the sender’s socket through the server’s connection lookup to the recipient.",
+          "lesson": "Tracing a message made it clear where to look when a connection drops. The server has to keep its record of connected clients current.",
+          "example": {
+            "title": "Message routing",
+            "pairs": [
+              [
+                "Look up",
+                "Recipient"
+              ],
+              [
+                "Deliver through",
+                "Connected socket"
+              ]
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -16,8 +16,6 @@ export const PERSONAL_INFO = {
   availability:
     'IIT Kanpur ’26 graduate — available immediately (open to relocation) for Machine Learning, Generative AI, Applied AI, and Data Science roles.',
   email: 'anujmtr07@gmail.com',
-  academicEmail: 'anujc21@iitk.ac.in',
-  phone: '+91-6396178114',
   githubLabel: 'github.com/Anuj52',
   githubUrl: 'https://github.com/Anuj52',
   linkedinLabel: 'linkedin.com/in/anuj-chaudhary-44907421b',
