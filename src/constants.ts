@@ -56,12 +56,12 @@ export const PROJECTS: Project[] = [
     tagline: '4 scratch PyTorch Transformers trained on 157k Indian court documents.',
     highlight: '0.711 Macro-F1',
     summary:
-      'Pretrained four custom PyTorch decoder architectures from scratch (zero external weights) on a single 16 GB T4 GPU over Indian Acts, Supreme Court judgments, and Tribunal orders, then adapted the backbone across six downstream legal NLP tasks.',
+      'Pretrained four custom PyTorch Transformer architectures from scratch (zero external weights) on 16 GB T4 GPUs (FP16 AMP) over Indian Acts, Supreme Court judgments, and Tribunal orders, then adapted the backbone across six downstream legal NLP tasks (77 Codabench submissions).',
     technicalNotes: [
-      'Corpus & Tokenizer: Built a streaming uint16 np.memmap pipeline over 157k+ legal documents (530M+ tokens) and trained a custom 40k Byte-Level BPE tokenizer with OCR noise filtering to reduce 3-byte UTF-8 Devanagari subword fragmentation.',
-      'Scratch Pretraining: Implemented and ablated 4 PyTorch decoders (88M–243M) comparing GQA, RoPE, SwiGLU, and a 12-layer hybrid local-global sliding-window attention layout (L-L-G) on a single T4 GPU.',
-      'Legal NER, PEFT & Distillation: Diagnosed leading-space BPE subword boundary shifts corrupting strict span alignment and fixed them via deterministic byte-offset alignment; adapted with LoRMA/AdaLoRA + focal loss (+0.22 Strict Macro-F1), then distilled 12L -> 6L retaining 95% accuracy at 2x KV-cached speed.',
-      'Long Appeals, Discourse & Retrieval: Mitigated head-only truncation on lengthy appeals via 4-zone hierarchical slicing (Head, Mid-1, Mid-2, Tail) + BitFit + tail TF-IDF (0.71 Macro-F1); added predecessor-conditioned Rhetorical Roles, per-statute dev-set threshold calibration across 100 imbalanced statutes, and hybrid distilled Bi-Encoder + BM25 + 2-hop citation graph diffusion.',
+      'Corpus & Tokenizer: Built a streaming uint16 np.memmap pipeline over 157,950 train docs (533M tokens) + 18,577 val docs (36.6M tokens) and trained a custom 40k Byte-Level BPE tokenizer with OCR and Devanagari UTF-8 fragmentation filtering.',
+      'Scratch Pretraining & FastGen: Implemented and ablated 4 PyTorch architectures (88.2M–242.5M) comparing GQA, RoPE, SwiGLU, and a 201.44M 12-layer hybrid local-global sliding-window decoder (L-L-G) on 16 GB T4 GPUs, reaching 11.89 PPL and 0.8322 test BERTScore-F1 with custom FastGen hybrid KV-cached 4-gram-blocked decoding.',
+      'Legal NER, PEFT & Distillation: Diagnosed leading-space BPE subword boundary shifts corrupting strict span alignment and fixed them via deterministic byte-offset alignment (98.18% of 8,393 spans); adapted with multiplicative LoRMA (+0.22 Strict Macro-F1 to 0.5429), and distilled 12L -> 6L retaining ~93% teacher F1 (0.5023) at 2x speed.',
+      'Long Appeals, Discourse & Retrieval: Mitigated head-only truncation on lengthy appeals via 4-zone hierarchical slicing (Head, Mid-1, Mid-2, Tail) + BitFit (0.20% params) + tail TF-IDF (0.7106 Macro-F1); added predecessor-conditioned Rhetorical Roles (0.4807 F1), LoRA Seq2Seq Summarization (0.8389 BERTScore-F1), per-statute KD threshold calibration across 100 imbalanced statutes (0.3392 F1), and distilled Bi-Encoder + BM25 + 2-hop citation graph diffusion (0.3627 Micro-F1@7).',
     ],
     stack: ['PyTorch', 'GQA / RoPE / SwiGLU', 'Byte-Level BPE', 'LoRMA / AdaLoRA / BitFit', 'BM25 + Graph Diffusion', 'Distillation'],
     codeUrl: 'https://github.com/Anuj52/cs781-project',
@@ -79,9 +79,9 @@ export const PROJECTS: Project[] = [
     summary:
       'Reproduced Bring Your Own Diffusion (BYOD) LoRA conversion on Qwen2.5-7B and Ministral-8B to test when cheap autoregressive-to-diffusion adaptation helps versus where regressions stem from fine-tuning data shift.',
     technicalNotes: [
-      'Controlled 8-Arm Evaluation: Benchmarked originals, LoRA diffusion conversions, same-data AR controls, and native LLaDA-8B across maths, knowledge, code generation, infilling, and reversal-curse probes with paired statistical significance tests.',
-      'Where Diffusion Helped: Conversions beat the same-data AR control on single-line code infilling (+0.14), stayed close on knowledge tasks, and exposed denoising steps as a length-independent compute dial; native LLaDA-8B was the strongest infiller.',
-      'Where It Lagged: Quantified a 30–46 point open-ended code-generation drop, KV-cache-free throughput overhead, and exact gap-length sensitivity; the same-data AR control isolated fine-tuning data shift as the main driver of the GSM8K maths drop (0.92 -> 0.50).',
+      'Controlled 8-Arm Evaluation: Converted Qwen2.5-7B and Ministral-8B via bidirectional attention and rank-1024 LoRA (323M/491M params, 25k updates), training matched same-data causal AR LoRA controls across 500-sample/task benchmarks (Wilson/bootstrap 95% CIs, McNemar\'s test) against originals and native LLaDA-8B.',
+      'Where Diffusion Helped: Conversions beat the same-data AR control on Qwen single-line code infilling (+0.14 retrain / +0.20 released: 0.664–0.720 vs. 0.524) when told exact gap length (falling 0.73 -> 0.25 at 1.5x length) and exposed denoising steps as a linear pre-generation compute dial.',
+      'Where It Lagged: Quantified a 30–46 point open-ended code-generation drop, 17x no-KV-cache latency overhead at batch 16, and 0/1,000 reverse recall on a 1,000-fact reversal test; the same-data AR control isolated fine-tuning data shift behind Qwen\'s GSM8K maths drop (0.922 -> 0.502).',
     ],
     stack: ['PyTorch', 'LoRA', 'Qwen2.5-7B', 'Ministral-8B', 'LLaDA-8B', 'Paired Eval'],
     codeUrl: 'https://github.com/Anuj52/cs787-diffusion-conversion',
