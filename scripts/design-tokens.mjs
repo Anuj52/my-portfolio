@@ -20,12 +20,12 @@ const DEFAULT_PALETTE = 'warm-paper';
 // Display names only. Colour values always come from the CSS. An unknown id falls back to its own name.
 const PALETTE_INFO = {
   'warm-paper': {
-    name: 'Warm Paper',
-    summary: 'Warm archival paper canvas, charcoal ink, deep terracotta accent. Site default.',
+    name: 'Paper',
+    summary: 'Warm archival paper canvas, cobalt engraving, vermilion scanner. Site default.',
   },
   'warm-ink': {
-    name: 'Warm Ink',
-    summary: 'Deep espresso ink canvas, parchment text, warm clay accent. Optional dark mode.',
+    name: 'Blueprint',
+    summary: 'Deep architectural blueprint navy, ice-blue engraving, coral scanner. Alternate theme.',
   },
 };
 

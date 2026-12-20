@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { ArrowUpRight, Contrast, Menu, X } from 'lucide-react';
 import type { ThemeMode } from '../App';
 import { PERSONAL_INFO } from '../constants';
+import AcMark from './court/AcMark';
 
 const NAV_LINKS = [
-  { name: 'Work', href: '#projects' },
+  { name: 'Projects', href: '#projects' },
   { name: 'Skills', href: '#skills' },
   { name: 'About', href: '#about' },
-  { name: 'Contact', href: '#contact' },
 ];
 
 interface NavbarProps {
@@ -46,18 +46,22 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [open]);
 
-  return (
-    <header className="sticky top-0 z-40 w-full border-b border-line bg-canvas/90 backdrop-blur-sm transition-colors duration-200">
-      <div className="mx-auto flex h-16 max-w-[840px] items-center justify-between gap-4 px-5 sm:px-8">
-        <a
-          href="#home"
-          className="font-serif text-lg font-medium tracking-tight text-fg transition-colors hover:text-accent-text"
-        >
-          {PERSONAL_INFO.name}
-        </a>
+  const isBlueprint = theme === 'warm-ink';
+  const toggleLabel = isBlueprint ? 'Switch to Paper theme' : 'Switch to Blueprint theme';
 
-        <div className="flex items-center gap-4 sm:gap-6">
-          <nav aria-label="Primary" className="hidden items-center gap-6 text-sm md:flex">
+  return (
+    <header className="sticky top-0 z-40 w-full border-b border-line bg-canvas/95 backdrop-blur-sm transition-colors duration-150">
+      <div className="mx-auto flex h-16 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-[68px]">
+        <div className="flex items-center gap-8 lg:gap-12">
+          <a
+            href="#home"
+            aria-label={`${PERSONAL_INFO.name} — Home`}
+            className="inline-flex min-h-[44px] items-center text-[var(--court-art)] transition-opacity hover:opacity-80"
+          >
+            <AcMark className="h-[24px] w-auto sm:h-[26px]" />
+          </a>
+
+          <nav aria-label="Primary" className="hidden items-center gap-7 text-[15px] font-medium md:flex">
             {NAV_LINKS.map((link) => {
               const isActive = active === link.href;
               return (
@@ -65,10 +69,10 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
                   key={link.href}
                   href={link.href}
                   aria-current={isActive ? 'location' : undefined}
-                  className={`py-1 transition-colors ${
+                  className={`inline-flex min-h-[44px] items-center transition-colors ${
                     isActive
-                      ? 'text-fg underline decoration-accent-text decoration-1 underline-offset-8'
-                      : 'text-muted hover:text-fg'
+                      ? 'text-fg underline decoration-[var(--court-art)] decoration-2 underline-offset-8'
+                      : 'text-fg/85 hover:text-[var(--court-art)]'
                   }`}
                 >
                   {link.name}
@@ -76,20 +80,42 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
               );
             })}
           </nav>
+        </div>
 
+        <div className="flex items-center gap-2 sm:gap-4">
           <button
             type="button"
             onClick={onToggleTheme}
-            aria-label={theme === 'warm-paper' ? 'Switch to dark theme' : 'Switch to light theme'}
-            title={theme === 'warm-paper' ? 'Dark theme (Warm Ink)' : 'Light theme (Warm Paper)'}
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface text-muted transition-colors hover:border-line-strong hover:text-fg"
+            aria-label={toggleLabel}
+            title={toggleLabel}
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-fg transition-colors hover:bg-surface-raised"
           >
-            {theme === 'warm-paper' ? (
-              <Moon size={15} aria-hidden="true" />
-            ) : (
-              <Sun size={15} aria-hidden="true" />
-            )}
+            <Contrast
+              size={19}
+              aria-hidden="true"
+              className={isBlueprint ? 'rotate-180 transition-transform' : 'transition-transform'}
+            />
           </button>
+
+          <span className="hidden h-5 w-px bg-line md:block" aria-hidden="true" />
+
+          <a
+            href={PERSONAL_INFO.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden min-h-[44px] items-center gap-1 text-[15px] font-medium text-fg transition-colors hover:text-[var(--court-art)] md:inline-flex"
+          >
+            <span>GitHub</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+
+          <a
+            href={`mailto:${PERSONAL_INFO.email}`}
+            className="inline-flex min-h-[44px] items-center gap-1 rounded-full bg-[var(--court-pill-bg)] px-4 text-[14px] font-medium text-[var(--court-pill-fg)] transition-opacity hover:opacity-90 sm:px-5"
+          >
+            <span>Email me</span>
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
 
           <button
             type="button"
@@ -97,9 +123,9 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            className="flex h-8 w-8 items-center justify-center rounded-md border border-line bg-surface text-fg transition-colors hover:border-line-strong md:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg transition-colors hover:bg-surface-raised md:hidden"
           >
-            {open ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
       </div>
@@ -108,7 +134,7 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
         <nav
           id="mobile-menu"
           aria-label="Mobile"
-          className="border-t border-line bg-canvas px-5 py-3 text-sm md:hidden"
+          className="border-t border-line bg-canvas px-5 py-3 text-base md:hidden"
         >
           <ul className="space-y-1">
             {NAV_LINKS.map((link) => (
@@ -116,16 +142,37 @@ export default function Navbar({ theme, onToggleTheme }: NavbarProps) {
                 <a
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={`block rounded-md px-2 py-2 transition-colors ${
+                  className={`flex min-h-[44px] items-center rounded-md px-3 font-medium transition-colors ${
                     active === link.href
-                      ? 'bg-surface font-medium text-accent-text'
-                      : 'text-muted hover:bg-surface hover:text-fg'
+                      ? 'bg-surface text-[var(--court-art)]'
+                      : 'text-fg hover:bg-surface'
                   }`}
                 >
                   {link.name}
                 </a>
               </li>
             ))}
+            <li className="border-t border-line pt-1">
+              <a
+                href={PERSONAL_INFO.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => setOpen(false)}
+                className="flex min-h-[44px] items-center justify-between rounded-md px-3 font-medium text-fg hover:bg-surface"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight size={15} aria-hidden="true" />
+              </a>
+            </li>
+            <li>
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="flex min-h-[44px] items-center rounded-md px-3 font-medium text-muted hover:bg-surface hover:text-fg"
+              >
+                Contact form &amp; copy email
+              </a>
+            </li>
           </ul>
         </nav>
       )}

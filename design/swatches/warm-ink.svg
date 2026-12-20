@@ -1,72 +1,72 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="752" viewBox="0 0 960 752" role="img" aria-labelledby="t">
-<title id="t">Warm Ink colour swatches</title>
-<rect width="960" height="752" fill="#141311"/>
-<text x="32" y="60" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#F2EDE4" text-anchor="start">Warm Ink</text>
-<text x="928" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#9A9286" text-anchor="end">data-theme=&quot;warm-ink&quot;</text>
-<text x="32" y="84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#B8B0A4" text-anchor="start">Deep espresso ink canvas, parchment text, warm clay accent. Optional dark mode.</text>
-<text x="32" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">SURFACES AND BORDERS</text>
-<line x1="32" y1="144" x2="928" y2="144" stroke="#322E28"/>
-<rect x="32" y="160" width="136" height="88" rx="8" fill="#141311" stroke="#7D7569" stroke-opacity="0.35"/>
-<text x="32" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">canvas</text>
-<text x="32" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#141311</text>
-<rect x="184" y="160" width="136" height="88" rx="8" fill="#1C1A17" stroke="#7D7569" stroke-opacity="0.35"/>
-<text x="184" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">surface</text>
-<text x="184" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#1C1A17</text>
-<rect x="336" y="160" width="136" height="88" rx="8" fill="#25221E" stroke="#7D7569" stroke-opacity="0.35"/>
-<text x="336" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">surface-raised</text>
-<text x="336" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#25221E</text>
-<rect x="488" y="160" width="136" height="88" rx="8" fill="#322E28" stroke="#7D7569" stroke-opacity="0.35"/>
-<text x="488" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">border</text>
-<text x="488" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#322E28</text>
-<rect x="640" y="160" width="136" height="88" rx="8" fill="#7D7569" stroke="#7D7569" stroke-opacity="1"/>
-<text x="640" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">border-strong</text>
-<text x="640" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#7D7569</text>
-<text x="640" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">3.82:1 AA on surface</text>
-<text x="32" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">TEXT ON CANVAS</text>
-<line x1="32" y1="344" x2="928" y2="344" stroke="#322E28"/>
-<rect x="32" y="360" width="136" height="88" rx="8" fill="#141311" stroke="#322E28"/>
-<text x="48" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#F2EDE4" text-anchor="start">Aa</text>
-<text x="32" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">text-primary</text>
-<text x="32" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#F2EDE4</text>
-<text x="32" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">15.92:1 AAA</text>
-<rect x="184" y="360" width="136" height="88" rx="8" fill="#141311" stroke="#322E28"/>
-<text x="200" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#B8B0A4" text-anchor="start">Aa</text>
-<text x="184" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">text-secondary</text>
-<text x="184" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#B8B0A4</text>
-<text x="184" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">8.65:1 AAA</text>
-<rect x="336" y="360" width="136" height="88" rx="8" fill="#141311" stroke="#322E28"/>
-<text x="352" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#9A9286" text-anchor="start">Aa</text>
-<text x="336" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">text-tertiary</text>
-<text x="336" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#9A9286</text>
-<text x="336" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">6.03:1 AA</text>
-<rect x="488" y="360" width="136" height="88" rx="8" fill="#141311" stroke="#322E28"/>
-<text x="504" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#E88D6D" text-anchor="start">Aa</text>
-<text x="488" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">accent-primary-text</text>
-<text x="488" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#E88D6D</text>
-<text x="488" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">7.48:1 AAA</text>
-<text x="32" y="532" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">ACCENTS, INK AND STATUS</text>
-<line x1="32" y1="544" x2="928" y2="544" stroke="#322E28"/>
-<rect x="32" y="560" width="136" height="88" rx="8" fill="#DF7A57"/>
-<text x="32" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">accent-primary</text>
-<text x="32" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#DF7A57</text>
-<text x="32" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">6.24:1 AA on canvas</text>
-<rect x="184" y="560" width="136" height="88" rx="8" fill="#E88D6D"/>
-<text x="200" y="612" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#141311" text-anchor="start">Button</text>
-<text x="184" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">accent-secondary</text>
-<text x="184" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#E88D6D</text>
-<text x="184" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">7.48:1 AAA on canvas</text>
-<rect x="336" y="560" width="136" height="88" rx="8" fill="#6DBE92"/>
-<text x="336" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">success</text>
-<text x="336" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#6DBE92</text>
-<text x="336" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">8.33:1 AAA on canvas</text>
-<rect x="488" y="560" width="136" height="88" rx="8" fill="#F08078"/>
-<text x="488" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">alert</text>
-<text x="488" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#F08078</text>
-<text x="488" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">7.12:1 AAA on canvas</text>
-<rect x="640" y="560" width="136" height="88" rx="8" fill="#E88D6D"/>
-<text x="656" y="616" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#141311" text-anchor="start">Aa</text>
-<text x="640" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F2EDE4" text-anchor="start">on-accent</text>
-<text x="640" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#B8B0A4" text-anchor="start">#141311</text>
-<text x="640" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">7.48:1 AAA on button</text>
-<text x="32" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#9A9286" text-anchor="start">28/28 required contrast pairs pass WCAG 2.2 AA. Generated from src/styles/tokens.css.</text>
+<title id="t">Blueprint colour swatches</title>
+<rect width="960" height="752" fill="#081D49"/>
+<text x="32" y="60" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="28" font-weight="700" fill="#F5F7FF" text-anchor="start">Blueprint</text>
+<text x="928" y="60" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="400" fill="#A7C2EA" text-anchor="end">data-theme=&quot;warm-ink&quot;</text>
+<text x="32" y="84" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="14" font-weight="400" fill="#BACFED" text-anchor="start">Deep architectural blueprint navy, ice-blue engraving, coral scanner. Alternate theme.</text>
+<text x="32" y="132" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">SURFACES AND BORDERS</text>
+<line x1="32" y1="144" x2="928" y2="144" stroke="#395581"/>
+<rect x="32" y="160" width="136" height="88" rx="8" fill="#081D49" stroke="#7B9ACA" stroke-opacity="0.35"/>
+<text x="32" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">canvas</text>
+<text x="32" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#081D49</text>
+<rect x="184" y="160" width="136" height="88" rx="8" fill="#0D2558" stroke="#7B9ACA" stroke-opacity="0.35"/>
+<text x="184" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">surface</text>
+<text x="184" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#0D2558</text>
+<rect x="336" y="160" width="136" height="88" rx="8" fill="#14316C" stroke="#7B9ACA" stroke-opacity="0.35"/>
+<text x="336" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">surface-raised</text>
+<text x="336" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#14316C</text>
+<rect x="488" y="160" width="136" height="88" rx="8" fill="#395581" stroke="#7B9ACA" stroke-opacity="0.35"/>
+<text x="488" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">border</text>
+<text x="488" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#395581</text>
+<rect x="640" y="160" width="136" height="88" rx="8" fill="#7B9ACA" stroke="#7B9ACA" stroke-opacity="1"/>
+<text x="640" y="268" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">border-strong</text>
+<text x="640" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#7B9ACA</text>
+<text x="640" y="300" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">5.14:1 AA on surface</text>
+<text x="32" y="332" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">TEXT ON CANVAS</text>
+<line x1="32" y1="344" x2="928" y2="344" stroke="#395581"/>
+<rect x="32" y="360" width="136" height="88" rx="8" fill="#081D49" stroke="#395581"/>
+<text x="48" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#F5F7FF" text-anchor="start">Aa</text>
+<text x="32" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">text-primary</text>
+<text x="32" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#F5F7FF</text>
+<text x="32" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">15.30:1 AAA</text>
+<rect x="184" y="360" width="136" height="88" rx="8" fill="#081D49" stroke="#395581"/>
+<text x="200" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#BACFED" text-anchor="start">Aa</text>
+<text x="184" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">text-secondary</text>
+<text x="184" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#BACFED</text>
+<text x="184" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">10.32:1 AAA</text>
+<rect x="336" y="360" width="136" height="88" rx="8" fill="#081D49" stroke="#395581"/>
+<text x="352" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#A7C2EA" text-anchor="start">Aa</text>
+<text x="336" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">text-tertiary</text>
+<text x="336" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#A7C2EA</text>
+<text x="336" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">9.00:1 AAA</text>
+<rect x="488" y="360" width="136" height="88" rx="8" fill="#081D49" stroke="#395581"/>
+<text x="504" y="416" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#FFAC78" text-anchor="start">Aa</text>
+<text x="488" y="468" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">accent-primary-text</text>
+<text x="488" y="484" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#FFAC78</text>
+<text x="488" y="500" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">8.90:1 AAA</text>
+<text x="32" y="532" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">ACCENTS, INK AND STATUS</text>
+<line x1="32" y1="544" x2="928" y2="544" stroke="#395581"/>
+<rect x="32" y="560" width="136" height="88" rx="8" fill="#FF9957"/>
+<text x="32" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">accent-primary</text>
+<text x="32" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#FF9957</text>
+<text x="32" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">7.75:1 AA on canvas</text>
+<rect x="184" y="560" width="136" height="88" rx="8" fill="#C0E3FF"/>
+<text x="200" y="612" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="18" font-weight="600" fill="#081D49" text-anchor="start">Button</text>
+<text x="184" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">accent-secondary</text>
+<text x="184" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#C0E3FF</text>
+<text x="184" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">12.22:1 AAA on canvas</text>
+<rect x="336" y="560" width="136" height="88" rx="8" fill="#77E8CA"/>
+<text x="336" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">success</text>
+<text x="336" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#77E8CA</text>
+<text x="336" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">11.05:1 AAA on canvas</text>
+<rect x="488" y="560" width="136" height="88" rx="8" fill="#FF9E96"/>
+<text x="488" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">alert</text>
+<text x="488" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#FF9E96</text>
+<text x="488" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">8.25:1 AAA on canvas</text>
+<rect x="640" y="560" width="136" height="88" rx="8" fill="#C0E3FF"/>
+<text x="656" y="616" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="36" font-weight="700" fill="#081D49" text-anchor="start">Aa</text>
+<text x="640" y="668" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif" font-size="12" font-weight="500" fill="#F5F7FF" text-anchor="start">on-accent</text>
+<text x="640" y="684" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#BACFED" text-anchor="start">#081D49</text>
+<text x="640" y="700" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">12.22:1 AAA on button</text>
+<text x="32" y="724" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="400" fill="#A7C2EA" text-anchor="start">28/28 required contrast pairs pass WCAG 2.2 AA. Generated from src/styles/tokens.css.</text>
 </svg>

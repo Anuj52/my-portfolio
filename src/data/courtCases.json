@@ -1,0 +1,216 @@
+{
+  "sources": {
+    "writSource": "https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase1/phase1-tokens-v40k-clean.ipynb",
+    "courtSource": "https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase3/arch-4-phase-3-rhetorical-role-prediction.ipynb"
+  },
+  "projectUrl": "https://github.com/Anuj52/cs781-project",
+  "cases": [
+    {
+      "id": "writ",
+      "title": "Writ petition",
+      "court": "Supreme Court of India",
+      "excerpt": "The respondents then filed a petition in the High Court of Bombay under Art. 226 of the Constitution …",
+      "sourceKey": "writSource",
+      "wordGroups": [
+        {
+          "id": "group-1",
+          "start": 0,
+          "end": 37,
+          "label": "Group 1"
+        },
+        {
+          "id": "group-2",
+          "start": 38,
+          "end": 65,
+          "label": "Group 2"
+        },
+        {
+          "id": "group-3",
+          "start": 66,
+          "end": 100,
+          "label": "Group 3"
+        }
+      ],
+      "roleSpan": {
+        "id": "cue",
+        "start": 21,
+        "end": 37,
+        "label": "Fact",
+        "explanation": "The sentence describes what the respondents filed and where they filed it."
+      },
+      "entitySpans": [
+        {
+          "id": "entity-1",
+          "start": 4,
+          "end": 15,
+          "label": "Party"
+        },
+        {
+          "id": "entity-2",
+          "start": 45,
+          "end": 65,
+          "label": "Court"
+        },
+        {
+          "id": "entity-3",
+          "start": 72,
+          "end": 80,
+          "label": "Provision"
+        }
+      ],
+      "lawSpans": [
+        {
+          "id": "provision",
+          "start": 72,
+          "end": 80,
+          "label": "Provision"
+        },
+        {
+          "id": "law",
+          "start": 88,
+          "end": 100,
+          "label": "Legal text"
+        }
+      ],
+      "preparedBrief": "The respondents petitioned the Bombay High Court under Article 226 of the Constitution."
+    },
+    {
+      "id": "competition",
+      "title": "Competition case",
+      "court": "Competition Commission of India",
+      "excerpt": "… this complaint has been received by transfer on 04.03.2010 from the office of DGIR, MRTP Commission under Section 66(6) of the Competition Act, 2002.",
+      "sourceKey": "courtSource",
+      "wordGroups": [
+        {
+          "id": "group-1",
+          "start": 2,
+          "end": 46,
+          "label": "Group 1"
+        },
+        {
+          "id": "group-2",
+          "start": 47,
+          "end": 101,
+          "label": "Group 2"
+        },
+        {
+          "id": "group-3",
+          "start": 102,
+          "end": 151,
+          "label": "Group 3"
+        }
+      ],
+      "roleSpan": {
+        "id": "cue",
+        "start": 26,
+        "end": 46,
+        "label": "Fact",
+        "explanation": "The sentence records when the complaint was transferred and where it came from."
+      },
+      "entitySpans": [
+        {
+          "id": "entity-1",
+          "start": 50,
+          "end": 60,
+          "label": "Date"
+        },
+        {
+          "id": "entity-2",
+          "start": 86,
+          "end": 101,
+          "label": "Authority"
+        },
+        {
+          "id": "entity-3",
+          "start": 108,
+          "end": 121,
+          "label": "Provision"
+        }
+      ],
+      "lawSpans": [
+        {
+          "id": "provision",
+          "start": 108,
+          "end": 121,
+          "label": "Provision"
+        },
+        {
+          "id": "law",
+          "start": 129,
+          "end": 150,
+          "label": "Statute"
+        }
+      ],
+      "preparedBrief": "The complaint was received on 4 March 2010 by transfer under Section 66(6) of the Competition Act, 2002."
+    },
+    {
+      "id": "tax",
+      "title": "Tax appeal",
+      "court": "Supreme Court of India",
+      "excerpt": "… whether it was open to the Commissioner of Income Tax to rectify its own order under Section 154 of the Income Tax Act, 1961 …",
+      "sourceKey": "courtSource",
+      "wordGroups": [
+        {
+          "id": "group-1",
+          "start": 2,
+          "end": 55,
+          "label": "Group 1"
+        },
+        {
+          "id": "group-2",
+          "start": 56,
+          "end": 80,
+          "label": "Group 2"
+        },
+        {
+          "id": "group-3",
+          "start": 81,
+          "end": 126,
+          "label": "Group 3"
+        }
+      ],
+      "roleSpan": {
+        "id": "cue",
+        "start": 2,
+        "end": 21,
+        "label": "Issue",
+        "explanation": "The court frames a question. This excerpt leaves it open."
+      },
+      "entitySpans": [
+        {
+          "id": "entity-1",
+          "start": 29,
+          "end": 55,
+          "label": "Authority"
+        },
+        {
+          "id": "entity-2",
+          "start": 87,
+          "end": 98,
+          "label": "Provision"
+        },
+        {
+          "id": "entity-3",
+          "start": 106,
+          "end": 126,
+          "label": "Statute"
+        }
+      ],
+      "lawSpans": [
+        {
+          "id": "provision",
+          "start": 87,
+          "end": 98,
+          "label": "Provision"
+        },
+        {
+          "id": "law",
+          "start": 106,
+          "end": 126,
+          "label": "Statute"
+        }
+      ],
+      "preparedBrief": "Could the Commissioner of Income Tax correct its own order under Section 154 of the Income Tax Act, 1961?"
+    }
+  ]
+}

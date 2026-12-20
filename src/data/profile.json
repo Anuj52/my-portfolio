@@ -1,0 +1,186 @@
+{
+  "about": {
+    "heading": "About",
+    "intro": "I build and evaluate language models. When I trained them on Indian court judgments, I read the generated passages alongside the loss curves. I wanted to see whether each model could keep track of the parties and the dispute.",
+    "education": {
+      "institution": "Indian Institute of Technology Kanpur",
+      "degree": "B.Tech in Mechanical Engineering",
+      "startYear": 2021,
+      "graduationYear": 2026,
+      "status": "Graduated in 2026"
+    },
+    "moreLabel": "Additional background"
+  },
+  "coursework": {
+    "heading": "Coursework",
+    "hint": "Choose a course to see what I built.",
+    "initial": "CS781",
+    "methodLabel": "Method note",
+    "returnLabel": "Back to About",
+    "courses": [
+      {
+        "code": "CS781",
+        "name": "Large Language Models",
+        "projectId": "legal",
+        "proofKey": "training",
+        "question": "How much of a judgment can each layer read?",
+        "answer": "I trained a decoder with a repeating pattern. Two layers can each read up to 256 recent tokens. The next layer can read the full prefix.",
+        "diagram": {
+          "source": "legalContext",
+          "label": "Layers in order",
+          "names": {
+            "local": "Local window",
+            "global": "Full prefix"
+          }
+        },
+        "method": "I used grouped-query attention (GQA) to share keys and values across query heads, RoPE to encode position and SwiGLU in the feed-forward layers. I used np.memmap for the token data and automatic mixed precision (AMP) for training."
+      },
+      {
+        "code": "CS787",
+        "name": "Generative Artificial Intelligence",
+        "projectId": "diffusion",
+        "proofKey": "task",
+        "question": "What does the model know about the missing line?",
+        "answer": "I gave the same diffusion model two different gap lengths. Its lead over the autoregressive model disappeared when I made the gap longer.",
+        "diagram": {
+          "label": "Two runs with the same model",
+          "pairs": [
+            [
+              "First gap",
+              "Exact token count"
+            ],
+            [
+              "Second gap",
+              "1.5× the count, rounded"
+            ]
+          ]
+        },
+        "method": "I used the true missing length to set both gaps. The autoregressive model wrote a whole function, while the diffusion model filled a gap between fixed lines. I would test length estimation separately."
+      },
+      {
+        "code": "CS779",
+        "name": "Statistical Natural Language Processing",
+        "projectId": "nmt",
+        "proofKey": "translationReport",
+        "question": "What happens when a translation changes a word ending?",
+        "answer": "I trained English-to-Hindi and English-to-Bengali translation models. I compared two ways of scoring a translation to see when a partial match might be overlooked.",
+        "diagram": {
+          "label": "What each metric compares",
+          "pairs": [
+            [
+              "BLEU",
+              "Token sequences"
+            ],
+            [
+              "chrF",
+              "Character sequences"
+            ]
+          ]
+        },
+        "method": "A shared stem can produce a character match even when a word differs. I still need to check the meaning. Model size and tokenization both changed between runs, which limits the conclusions I can draw."
+      },
+      {
+        "code": "CS771",
+        "name": "Introduction to Machine Learning",
+        "projectId": "classification",
+        "proofKey": "classificationReport",
+        "question": "Did combining the features help?",
+        "answer": "In our team study, I compared the validation results for embeddings and for three feature sets together. The classifier also changed, so the comparison left an important question open.",
+        "diagram": {
+          "label": "Validation · Table 1",
+          "pairs": [
+            [
+              "Features",
+              "Support vector machine"
+            ],
+            [
+              "Combined",
+              "Logistic regression"
+            ]
+          ]
+        },
+        "method": "I reduced the embedding dimensions with PCA before fitting the support vector machine. To isolate the contribution of the features, I would repeat the comparison with the same classifier and data split."
+      },
+      {
+        "code": "CS611",
+        "name": "System Level Data Formats and Representations for AI",
+        "projectId": "scales",
+        "proofKey": "study",
+        "question": "Does a better fit carry over to new inputs?",
+        "answer": "I worked on scale selection and tests for our team’s six-bit quantization library. In one experiment, the scale that fit the calibration data better lost its advantage on fresh inputs.",
+        "diagram": {
+          "label": "Dataset C · E2M3",
+          "pairs": [
+            [
+              "Calibration",
+              "Even columns"
+            ],
+            [
+              "Held out",
+              "Odd columns"
+            ]
+          ]
+        },
+        "method": "I compared scales chosen by weight error with scales chosen by output error. I also checked my implementation against our reference for MXFP6, MXINT6 and BFP6. The result applies to the E2M3 format on this split."
+      },
+      {
+        "code": "CS661",
+        "name": "Big Data Visual Analytics",
+        "projectId": "trends",
+        "proofKey": "trendsSource",
+        "question": "How much depends on the dates I choose?",
+        "answer": "I linked a regional map of Google search interest to a timeline. Choosing a region on the map updated the timeline for that region.",
+        "diagram": {
+          "label": "Linked views",
+          "pairs": [
+            [
+              "Keep fixed",
+              "Selected region"
+            ],
+            [
+              "Vary",
+              "Date range"
+            ]
+          ]
+        },
+        "method": "A Flask endpoint supplied data to both JavaScript views. I could check how sensitive a pattern was to the date range without also changing the region."
+      },
+      {
+        "code": "CS425",
+        "name": "Computer Networks",
+        "projectId": "network",
+        "proofKey": "chatServer",
+        "question": "How does a private message reach the right client?",
+        "answer": "I built a multithreaded C++ chat server and traced a message from the sender to the recipient. That showed me where the server needs to track each connection.",
+        "diagram": {
+          "label": "One message · Illustration",
+          "pairs": [
+            [
+              "Look up",
+              "Recipient’s connection"
+            ],
+            [
+              "Send through",
+              "Connected socket"
+            ]
+          ]
+        },
+        "method": "I followed the server’s connection lookup to see where a disconnected client could affect delivery. I studied the TCP handshake and DNS resolution in separate exercises."
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Contact",
+    "intent": "I’m looking for research assistant and machine learning engineering roles, especially in NLP and model evaluation.",
+    "emailLabel": "Email me",
+    "copyLabel": "Copy email",
+    "copiedLabel": "Email copied",
+    "openForm": "Open contact form",
+    "closeForm": "Close contact form",
+    "githubLabel": "GitHub",
+    "linkedinLabel": "LinkedIn"
+  },
+  "footer": {
+    "topLabel": "Back to top"
+  }
+}

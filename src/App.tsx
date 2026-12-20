@@ -34,7 +34,7 @@ export default function App() {
     }
     const metaThemeColor = document.querySelector('meta[name="theme-color"]');
     if (metaThemeColor) {
-      metaThemeColor.setAttribute('content', theme === 'warm-ink' ? '#141311' : '#FAF8F4');
+      metaThemeColor.setAttribute('content', theme === 'warm-ink' ? '#081D49' : '#F9F9F5');
     }
   }, [theme]);
 
@@ -49,7 +49,7 @@ export default function App() {
       </a>
       <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main id="main">
-        <Hero />
+        <Hero theme={theme} />
         <Projects />
         <OpenSource />
         <Skills />

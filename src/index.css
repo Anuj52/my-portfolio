@@ -4,7 +4,7 @@
 @import "./styles/tokens.css";
 
 /* ==========================================================================
-   Base
+   Base & Court in Type semantic variables
    ========================================================================== */
 @layer base {
   *,
@@ -17,10 +17,44 @@
 
   :root {
     color-scheme: light;
+    --court-art: #163EA5;
+    --court-art-muted: #1949C3;
+    --court-ghost: #CDDBF2;
+    --court-axis: #F45022;
+    --court-accent-text: #B83210;
+    --court-pill-bg: #111927;
+    --court-pill-fg: #F9F9F5;
+    /* Phrase highlight fills in source order (Paper) */
+    --court-h0: #FFDBBB;
+    --court-h1: #C6E1FF;
+    --court-h2: #B6EEE1;
+    /* Matching stroke/label colors (WCAG-safe on #F9F9F5) */
+    --court-s0: #B5411D;
+    --court-s1: #064FC1;
+    --court-s2: #006B63;
+    /* Ink inside highlights */
+    --court-h-ink: #111927;
   }
 
   [data-theme="warm-ink"] {
     color-scheme: dark;
+    --court-art: #C0E3FF;
+    --court-art-muted: #8EC6FF;
+    --court-ghost: #274B84;
+    --court-axis: #FF9957;
+    --court-accent-text: #FFAC78;
+    --court-pill-bg: #F5F7FF;
+    --court-pill-fg: #081D49;
+    /* Phrase highlight fills in source order (Blueprint) */
+    --court-h0: #743D36;
+    --court-h1: #184E91;
+    --court-h2: #125A62;
+    /* Matching stroke/label colors (WCAG-safe on #081D49) */
+    --court-s0: #FFAC78;
+    --court-s1: #93D9FF;
+    --court-s2: #77E8CA;
+    /* Ink inside highlights */
+    --court-h-ink: #F5F7FF;
   }
 
   html {
@@ -37,6 +71,7 @@
     background-color: var(--color-canvas);
     color: var(--color-text-primary);
     font-family: var(--font-sans);
+    font-size: 16px;
     overscroll-behavior: none;
     overflow-x: hidden;
     -webkit-font-smoothing: antialiased;
@@ -59,7 +94,7 @@
   }
 
   ::selection {
-    background: color-mix(in srgb, var(--color-accent-primary) 18%, transparent);
+    background: color-mix(in srgb, var(--color-accent-secondary) 22%, transparent);
     color: var(--color-text-primary);
   }
 
@@ -106,7 +141,7 @@
     padding: 0.5rem 1rem;
     font-family: var(--font-mono);
     font-size: 0.75rem;
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-on-accent);
     transition: top 0.2s ease;
   }
@@ -123,8 +158,8 @@
     transition: color 0.15s ease, text-decoration-color 0.15s ease;
   }
   .editorial-link:hover {
-    color: var(--color-accent-primary-text);
-    text-decoration-color: var(--color-accent-primary-text);
+    color: var(--color-accent-secondary);
+    text-decoration-color: var(--color-accent-secondary);
   }
 
   /* Modal enter transition */
@@ -132,9 +167,159 @@
     animation: modalIn 150ms ease-out both;
   }
 
+  /* Native range slider for Court in Type ruler (thumb rendered visually by aligned knob) */
+  .court-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: ew-resize;
+    margin: 0;
+  }
+  .court-range::-webkit-slider-runnable-track {
+    background: transparent;
+    height: 44px;
+  }
+  .court-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 34px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    cursor: ew-resize;
+  }
+  .court-range::-moz-range-track {
+    background: transparent;
+    height: 44px;
+  }
+  .court-range::-moz-range-thumb {
+    width: 34px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    cursor: ew-resize;
+  }
+  .court-range:focus-visible {
+    outline: 2px solid var(--court-art);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  /* Court drafting hairline with subtle vertical end ticks */
+  .court-rule-ticks {
+    position: relative;
+    height: 1px;
+    background: var(--color-border);
+  }
+  .court-rule-ticks::before,
+  .court-rule-ticks::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 1px;
+    height: 13px;
+    background: var(--color-border-strong);
+  }
+  .court-rule-ticks::before {
+    left: 0;
+  }
+  .court-rule-ticks::after {
+    right: 0;
+  }
+
+  /* Phrase highlight button inside the legal excerpt */
+  .court-hl {
+    display: inline;
+    appearance: none;
+    border: 0;
+    padding: 0.05em 0.16em;
+    margin: 0;
+    border-radius: 2px;
+    color: var(--court-h-ink);
+    font: inherit;
+    text-align: inherit;
+    line-height: inherit;
+    cursor: pointer;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    transition: opacity 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+  }
+  .court-hl:focus-visible {
+    outline: 2px solid var(--court-art);
+    outline-offset: 2px;
+  }
+  .court-hl-dim {
+    background-color: color-mix(in srgb, var(--color-border) 38%, transparent) !important;
+    color: var(--color-text-secondary);
+  }
+  .court-hl-selected {
+    box-shadow: inset 0 -2px 0 currentColor;
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .modal-enter {
       animation: none;
     }
+    .court-hl {
+      transition: none;
+    }
+  }
+
+  /* Selected Work: crisp drafting hatches (no animations, theme-aware) */
+  .sw-hatch-axis {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--court-axis) 0,
+      var(--court-axis) 1.5px,
+      transparent 1.5px,
+      transparent 6px
+    );
+  }
+  .sw-hatch-art {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      var(--court-art) 0,
+      var(--court-art) 1.5px,
+      transparent 1.5px,
+      transparent 6px
+    );
+  }
+
+  /* Native two-value range slider for Story 01 token-alignment exercise */
+  .sw-range {
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: ew-resize;
+    margin: 0;
+  }
+  .sw-range::-webkit-slider-runnable-track {
+    background: transparent;
+    height: 44px;
+  }
+  .sw-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 32px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    cursor: ew-resize;
+  }
+  .sw-range::-moz-range-track {
+    background: transparent;
+    height: 44px;
+  }
+  .sw-range::-moz-range-thumb {
+    width: 32px;
+    height: 44px;
+    background: transparent;
+    border: 0;
+    cursor: ew-resize;
+  }
+  .sw-range:focus-visible {
+    outline: 2px solid var(--court-art);
+    outline-offset: 2px;
+    border-radius: 6px;
   }
 }
