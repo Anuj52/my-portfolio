@@ -27,6 +27,10 @@ export interface CourseRaw {
 }
 
 interface ProfileRaw {
+  availability: {
+    openToWork: boolean;
+    label: string;
+  };
   about: {
     heading: string;
     intro: string;
@@ -91,6 +95,7 @@ export interface ResolvedCourse {
 
 const RAW = rawProfile as unknown as ProfileRaw;
 
+export const PROFILE_AVAILABILITY = RAW.availability;
 export const PROFILE_ABOUT = RAW.about;
 export const PROFILE_COURSEWORK_COPY = RAW.coursework;
 export const PROFILE_CONTACT = RAW.contact;

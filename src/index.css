@@ -34,6 +34,12 @@
     --court-s2: #006B63;
     /* Ink inside highlights */
     --court-h-ink: #111927;
+    /* Availability badge (Paper) */
+    --availability-bg: #E6F5EC;
+    --availability-fg: #095839;
+    --availability-border: #A1D3BD;
+    --availability-dot: #138053;
+    --availability-hover-bg: #D9EFE2;
   }
 
   [data-theme="warm-ink"] {
@@ -55,6 +61,12 @@
     --court-s2: #77E8CA;
     /* Ink inside highlights */
     --court-h-ink: #F5F7FF;
+    /* Availability badge (Blueprint) */
+    --availability-bg: #0E3849;
+    --availability-fg: #A0F3D4;
+    --availability-border: #397568;
+    --availability-dot: #76E9BA;
+    --availability-hover-bg: #14485D;
   }
 
   html {
@@ -106,6 +118,11 @@
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
+  }
+
+  .availability-badge-link:hover .availability-badge-pill {
+    background-color: var(--availability-hover-bg);
+    border-color: var(--availability-dot);
   }
 
   @media (prefers-reduced-motion: reduce) {
