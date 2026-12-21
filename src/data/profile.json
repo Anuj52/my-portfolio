@@ -1,4 +1,8 @@
 {
+  "availability": {
+    "openToWork": true,
+    "label": "Open to work"
+  },
   "about": {
     "heading": "About",
     "intro": "I build and evaluate language models. When I trained them on Indian court judgments, I read the generated passages alongside the loss curves. I wanted to see whether each model could keep track of the parties and the dispute.",
