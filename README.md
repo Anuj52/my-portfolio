@@ -1,85 +1,167 @@
-# Anuj Chaudhary — Machine Learning & AI Engineering Portfolio
+# Anuj Chaudhary — Machine Learning & AI Engineer
 
-[![Primary Website — Cloudflare Pages](https://img.shields.io/badge/Live-anuj--iitk.pages.dev-163EA5?style=flat-square)](https://anuj-iitk.pages.dev/)
 [![Open to Work](https://img.shields.io/badge/Status-Open%20to%20work-138053?style=flat-square)](https://anuj-iitk.pages.dev/#contact)
-[![IIT Kanpur 2026](https://img.shields.io/badge/IIT%20Kanpur-B.Tech%202026-495463?style=flat-square)](https://www.iitk.ac.in/)
+[![Primary Website](https://img.shields.io/badge/Primary-anuj--iitk.pages.dev-163EA5?style=flat-square)](https://anuj-iitk.pages.dev/)
+[![IIT Kanpur](https://img.shields.io/badge/IIT%20Kanpur-B.Tech%202026-495463?style=flat-square)](https://www.iitk.ac.in/)
 
-**Primary Website (Cloudflare Pages):** [https://anuj-iitk.pages.dev/](https://anuj-iitk.pages.dev/)
+## Live Portfolio
 
-**Secondary Mirror (Vercel):** [https://my-portfolio-blush-psi-24.vercel.app/](https://my-portfolio-blush-psi-24.vercel.app/)
+- **Primary Website (Cloudflare Pages):** [https://anuj-iitk.pages.dev/](https://anuj-iitk.pages.dev/)
+- **Secondary Mirror (Vercel):** [https://my-portfolio-blush-psi-24.vercel.app/](https://my-portfolio-blush-psi-24.vercel.app/)
 
-I train language models on Indian court judgments, study what they miss in long documents, and build tools to verify model outputs against their sources. This repository powers my research-first **Court in Type** portfolio—built with React, TypeScript, Tailwind CSS, and Vite—with interactive legal NLP demonstrations, pinned code evidence, role-based project exploration, and coursework records.
-
----
+Both websites serve the same verified application and designate `https://anuj-iitk.pages.dev/` as the canonical origin.
 
 ## Portfolio Preview
 
-### Desktop — Paper & Blueprint Themes
+### Desktop Paper & Blueprint Themes
 
 | Paper (default) | Blueprint (`warm-ink`) |
 | --- | --- |
 | ![Desktop Paper theme](docs/images/desktop-paper.png) | ![Desktop Blueprint theme](docs/images/desktop-blueprint.png) |
 
-### Interactive Court in Type & Mobile Layout
+### Interactive Courthouse, Magnifier & Entity Highlighting
 
-| Pinned Entity & Magnifier (`1440×900`) | Mobile Paper (`390×844`) |
+| Interactive Courthouse (`Competition case`) | Magnifier & Entity Highlighting (`High Court of Bombay`) |
 | --- | --- |
-| ![Court in Type pinned entity and magnifier](docs/images/court-in-type-magnifier.png) | ![Mobile Paper layout](docs/images/mobile-paper.png) |
+| ![Interactive courthouse visualization](docs/images/courthouse-competition-case.png) | ![Magnifier and entity highlighting](docs/images/court-in-type-magnifier.png) |
 
----
+### Mobile Experience & Project Filtering Interface
 
-## Key Features
+| Mobile Layout (`390×844`) | Role-Based Project Filtering (`#explore`) |
+| --- | --- |
+| ![Mobile Paper layout](docs/images/mobile-paper.png) | ![Project filtering interface](docs/images/project-filtering.png) |
 
-- **Interactive Court in Type Courthouse Visualization**: A layered HTML5 Canvas illustration where dragging a vertical scanner wipes between an engraved courthouse and clipped text from the active legal passage.
-- **Five-Stage NLP Task Scanner**: Continuous ruler scrubbing and direct selection across **Words**, **Role**, **Entities**, **Statutes**, and **Summary** across three prepared Indian judgment excerpts (`Writ petition`, `Competition case`, and `Tax appeal`). All outputs are explicitly disclosed as prepared examples with zero live-inference claims.
-- **Entity Highlighting & Source Tracing**: Dynamic SVG connector paths (`TracePaths.tsx`) link each source phrase in the excerpt through the courthouse to its output pin, showing exact `[start, end)` character offsets when pinned.
-- **Interactive Text Magnifier**: Compact nonmodal crop docked inside the left excerpt column (`MagnifierPopover.tsx`) for inspecting clipped type across the scanner line without shifting the hero layout.
-- **Paper & Blueprint Themes**: Warm archival paper default (`#F9F9F5`, cobalt `#163EA5`, vermilion `#F45022`) and dark blueprint alternate (`#081D49`, ice blue `#C0E3FF`, coral `#FF9957`), persisted in `localStorage` and validated for WCAG AA/AAA contrast via `npm run tokens:check`.
-- **Research-Focused Case Studies**: Expandable narratives covering legal language modeling (including the `Railway Board` token alignment exercise and twelve-layer context diagram), autoregressive vs. masked diffusion evaluation, and groundedness checking (`Grounded or Not?` and academic-manual assistant).
-- **Role-Based Project Filtering & Search**: Reorders 12 curated projects by role (`Research / RA`, `ML Engineering`, `GenAI`, `Data Science`, `Data Analytics`, `Full-stack`, and `All projects`) with live full-text search and shareable URL query/hash restoration.
-- **Skills & Coursework Explorer**: Interactive mapping from 13 skills and 7 IIT Kanpur courses (`CS781`, `CS787`, `CS779`, `CS771`, `CS611`, `CS661`, `CS425`) straight into pinned project evidence with bi-directional `Back to skills` / `Back to About` navigation.
-- **Configurable “Open to work” Badge**: Data-driven availability pill in the hero (`src/data/profile.json`) with `32px` visible height, `44px` minimum interactive hit area, and smooth navigation to `#contact`.
-- **Keyboard Accessibility & Reduced Motion**: Complete keyboard controls (`Tab`, `Enter`, `Space`, `Escape`, `ArrowLeft`/`ArrowRight`, `Home`/`End`), visible `:focus-visible` outlines, ARIA expanded/pressed states, and `prefers-reduced-motion: reduce` support (instant transitions and discrete `Next view` stepping).
-- **Responsive Layouts**: Verified with zero horizontal overflow across desktop, tablet, and narrow mobile viewports down to `320px`.
+## About the Portfolio
 
----
+I graduated from IIT Kanpur in 2026 (B.Tech in Mechanical Engineering) and focus on machine learning research, legal NLP, language model evaluation, and applied AI engineering. This repository implements **Court in Type**, a research-first portfolio designed to let recruiters, ML engineers, and research supervisors inspect actual project methodology, source alignment exercises, and pinned repository evidence instead of static marketing cards.
+
+## Court in Type — Interactive Legal NLP Experience
+
+The opening centerpiece pairs a real Indian court excerpt with a layered HTML5 Canvas courthouse engraving. Dragging the scanner line wipes smoothly between fine architectural linework and clipped text drawn from the active judgment excerpt.
+
+- **Three prepared excerpts:** `Writ petition`, `Competition case`, and `Tax appeal` (stored in `src/data/courtCases.json`).
+- **Five-stage NLP task ruler:** **Words**, **Role**, **Entities**, **Statutes**, and **Summary**.
+- **Source-to-pin tracing:** Dynamic SVG connectors link each highlighted phrase through the courthouse to its output pin; selecting a phrase pins it and displays exact `[start, end)` character offsets within the excerpt.
+- **Docked text magnifier:** Enlarges the active dome and scanner region inside the left column with zero layout shift at `1440×900`.
+- **Honest disclosure:** Outputs and briefs are explicitly labeled `Prepared example · No live model runs here`—no fabricated live-inference claims.
 
 ## Research and Engineering Projects
 
-All 12 curated portfolio entries (prioritizing ML research, NLP, GenAI, and ML engineering):
+All 12 curated portfolio projects, ordered to prioritize ML research, NLP, GenAI, and ML engineering:
 
-| Project | Research or Engineering Problem | Core Technologies | What I Implemented | Evidence |
-| --- | --- | --- | --- | --- |
-| **Legal language modeling** | Modeling long Indian court judgments and aligning predicted entity spans to source text | PyTorch, GQA, RoPE, SwiGLU, AMP, `np.memmap` | Trained a decoder with alternating local-window and full-prefix attention layers and audited character-vs-token span alignment (`[1963, 1976)` vs `[1963, 1977)`) | [NER notebook](https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase2/phase2-arch4-ner.ipynb) · [Training notebook](https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase1/train-arch4-t4-v4-1.ipynb) |
-| **Autoregressive vs. masked diffusion** | Comparing how autoregressive and masked diffusion models behave under different missing-code gap lengths | Python, Evaluation harness, JSON reporting | Evaluated the same diffusion model across two gap-length settings (`1×` and `1.5×` rounded token count) and inspected where its advantage disappeared | [summary.json](https://github.com/Anuj52/cs787-diffusion-conversion/blob/3bf09bcd4ebc3c7899a65ec77a45e3ba7fdadd66/results/summary.json) · [tasks.py](https://github.com/Anuj52/cs787-diffusion-conversion/blob/3bf09bcd4ebc3c7899a65ec77a45e3ba7fdadd66/eval/tasks.py#L87-L112) |
-| **Six-bit quantization** | Testing whether calibration-set scale optimization transfers to held-out columns in low-bit formats | Python, PyTorch, MXFP6, MXINT6, BFP6 | Built scale selection and reference tests for our team's six-bit quantization library and compared weight-error vs output-error scales on `E2M3` | [scale_study.md](https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/results/scale_study.md) · [scale_opt.py](https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/scale_opt.py) |
-| **Grounded or Not?** | Verifying whether generated answers are supported by their cited source passages | Python, Unit testing, Citation checking | Built a claim-verification checker and automated tests (`test_checker.py`) including negative/sealed-box boundary checks | [test_checker.py](https://github.com/Anuj52/grounded-or-not/blob/222fbbf83cab9cdb425ec6b1315dfc137e177388/test_checker.py) · [checker.py](https://github.com/Anuj52/grounded-or-not/blob/222fbbf83cab9cdb425ec6b1315dfc137e177388/checker.py) |
-| **Academic-manual assistant** | Grounding student-policy Q&A in IIT Kanpur academic-manual passages | RAG, Retrieval, Groundedness checks | Coursework assistant pairing retrieved manual excerpts with answer-grounding checks *(coursework case study)* | [Portfolio case study](https://anuj-iitk.pages.dev/#grounding-assistant) |
-| **English to Hindi and Bengali** | Understanding how evaluation metrics behave when translations change morphological endings | Python, NMT, BLEU, chrF | Trained English-to-Hindi and English-to-Bengali translation models and contrasted token-level BLEU with character-level chrF | [cs779-reports.pdf](https://github.com/Anuj52/Neural-Machine-Translation-for-Indian-Languages-Report/blob/814214bc1d9f3cd857d1b825632681695047ebc8/cs779-reports.pdf) |
-| **Reinforcement learning in HackBio** | Controlling simulated bacterial evolution with a testable PyTorch RL agent | PyTorch, Unit tests, Agent simulation | Implemented the RL agent and unit tests verifying output shape/NaNs, replay capacity, sampling size, single/batch action selection, and survival/division/death rewards | [test_rl_agent.py](https://github.com/Anuj52/HackBio/blob/7195a0eac5d56384dab9608ded5337afada2be1f/tests/test_rl_agent.py) · [rl_agent.py](https://github.com/Anuj52/HackBio/blob/7195a0eac5d56384dab9608ded5337afada2be1f/rl_agent.py) |
-| **Comparing feature representations** | Evaluating whether combining embeddings and engineered features improves classification | Python, PCA, SVM, Logistic Regression | Compared embedding features and combined feature sets in a team ML study while documenting classifier-confounding limits | [Project_report.pdf](https://github.com/Anuj52/cs771-project/blob/ccba7debad8e7cfe0687ac73059284b08f18e255/Project_report.pdf) |
-| **Google Trends visual analytics** | Separating regional patterns from date-range sensitivity in search interest data | Python, Flask, JavaScript, Interactive maps | Built linked regional map and timeline views backed by a Flask endpoint so date ranges can vary while holding a region fixed | [CS-661_project](https://github.com/Anuj52/CS-661_project/tree/f1cfecde9ec2033437d13a922296c09517d7cdd2/Visual%20Analytics%20System%20based%20on%20Google%20Trends%20Visualization) |
-| **Inventory and orders** | Managing stock, orders, and workflows in a full-stack application | Full-stack web stack | Implemented end-to-end inventory tracking and order management workflows | [inventory-management-system](https://github.com/Anuj52/inventory-management-system/tree/1d83972f31dea704e9e8c8cbfcf16875b3b09215) |
-| **SuperDoc equation import** | Preserving mathematical equations accurately when importing DOCX documents | TypeScript, Open source PR | Contributed equation-import handling to the open-source `superdoc/docx-editor` repository | [PR #2784](https://github.com/superdoc/docx-editor/pull/2784) · [Changed files](https://github.com/superdoc/docx-editor/pull/2784/files) |
-| **Networking lab** | Tracking per-client sockets, TCP handshakes, and DNS resolution from first principles | C++, TCP, Sockets, DNS | Built a multithreaded chat server supporting groups and private messages alongside TCP handshake and DNS resolver exercises | [Chat Server](https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/Chat%20Server%20with%20Groups%20and%20Private%20Messages-A1) · [TCP](https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/tcp-handshake-simulator) · [DNS](https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/DNS%20Resolver) |
+### 1. Legal language modeling
+- **Problem addressed:** Modeling long Indian court judgments and verifying how predicted entity spans align with character offsets in source text.
+- **Technical approach:** Decoder Transformer using alternating local-window (`256` recent tokens) and full-prefix attention layers, evaluated on span-alignment edge cases.
+- **Personal implementation:** Trained the architecture with grouped-query attention (GQA), RoPE, SwiGLU, AMP, and `np.memmap`, and built the interactive `Railway Board` alignment exercise (`[1963, 1976)` vs `[1963, 1977)`).
+- **Technologies used:** Python, PyTorch, GQA, RoPE, SwiGLU, AMP, `np.memmap`.
+- **Key learning or engineering insight:** One trailing character in tokenizer coverage turns a human-exact entity boundary into an off-by-one mismatch unless span alignment is audited explicitly.
+- **Verified supporting evidence:** [NER notebook](https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase2/phase2-arch4-ner.ipynb) · [Training notebook](https://github.com/Anuj52/cs781-project/blob/8350f7587d858780e83af08d0090e19195ad129d/code/phase1/train-arch4-t4-v4-1.ipynb)
 
-*Three older public projects (`election-dashboard`, `pdf-tools-gui`, `Black-Friday-Sales-Data-Analysis`) are preserved separately in the collapsible **Earlier work (3)** section inside the portfolio.*
+### 2. Autoregressive vs. masked diffusion
+- **Problem addressed:** Understanding how masked diffusion models compare with autoregressive decoding when the missing code gap length increases.
+- **Technical approach:** Controlled evaluation of the same diffusion model under two gap lengths (`1×` exact token count and `1.5×` rounded token count) between fixed surrounding lines.
+- **Personal implementation:** Ran the comparative evaluation harness and recorded structured outputs to inspect where performance shifted.
+- **Technologies used:** Python, Evaluation harness, JSON reporting.
+- **Key learning or engineering insight:** Evaluation advantages depend heavily on task framing; knowing the true missing length favors infilling models, so length estimation should be tested separately.
+- **Verified supporting evidence:** [summary.json](https://github.com/Anuj52/cs787-diffusion-conversion/blob/3bf09bcd4ebc3c7899a65ec77a45e3ba7fdadd66/results/summary.json) · [tasks.py](https://github.com/Anuj52/cs787-diffusion-conversion/blob/3bf09bcd4ebc3c7899a65ec77a45e3ba7fdadd66/eval/tasks.py#L87-L112)
 
----
+### 3. Six-bit quantization
+- **Problem addressed:** Checking whether calibration-set scale optimization generalizes to held-out columns in low-bit numeric formats.
+- **Technical approach:** Comparison of weight-error vs output-error scale selection on `E2M3` using split even (calibration) and odd (held-out) columns.
+- **Personal implementation:** Worked on scale selection (`scale_opt.py`) and reference tests across `MXFP6`, `MXINT6`, and `BFP6` for our team's quantization library.
+- **Technologies used:** Python, PyTorch, MXFP6, MXINT6, BFP6, unit testing.
+- **Key learning or engineering insight:** A better fit on calibration columns does not automatically transfer to held-out inputs; low-bit scale choices require out-of-sample checks.
+- **Verified supporting evidence:** [scale_study.md](https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/results/scale_study.md) · [scale_opt.py](https://github.com/Anuj52/cs611-g8/blob/d9d8d1e7c874f2439c65430e9ce0b12f14f66087/scale_opt.py)
 
-## Technical Architecture
+### 4. Grounded or Not?
+- **Problem addressed:** Verifying whether generated answers are actually supported by cited source passages.
+- **Technical approach:** Deterministic claim-checking logic paired with targeted boundary and negative test cases.
+- **Personal implementation:** Implemented `checker.py` and automated verification tests in `test_checker.py` (including the sealed-boxes boundary test).
+- **Technologies used:** Python, unit testing, citation verification.
+- **Key learning or engineering insight:** Groundedness checks need explicit negative tests to catch plausible answers that overstate or omit constraints from the source text.
+- **Verified supporting evidence:** [test_checker.py](https://github.com/Anuj52/grounded-or-not/blob/222fbbf83cab9cdb425ec6b1315dfc137e177388/test_checker.py) · [checker.py](https://github.com/Anuj52/grounded-or-not/blob/222fbbf83cab9cdb425ec6b1315dfc137e177388/checker.py)
 
-### Stack (`package.json`)
-- **UI & Build**: React `18.2`, TypeScript `5.9`, Vite `7.2`, Tailwind CSS `4.1` (`@tailwindcss/postcss`)
-- **Icons & Contact**: `lucide-react` `0.395`, `@emailjs/browser` `4.4` (with direct `mailto:` fallback)
-- **Quality & Design Checks**: ESLint `9.39`, `typescript-eslint`, `scripts/design-tokens.mjs` (WCAG contrast verifier & token exporter)
-- **Typography**: `Inter` (display/headings), `DM Sans` (body/controls), `Lora` (legal excerpts), `DM Mono` (offsets/labels)
+### 5. Academic-manual assistant
+- **Problem addressed:** Answering student-policy questions accurately from IIT Kanpur academic-manual passages without unsupported claims.
+- **Technical approach:** Retrieval-augmented workflow pairing cited manual excerpts with groundedness verification checks.
+- **Personal implementation:** Built the coursework assistant case study connecting retrieved policy passages with answer checking.
+- **Technologies used:** RAG, retrieval, groundedness evaluation.
+- **Key learning or engineering insight:** Showing the exact retrieved rule beside the answer lets users audit policy edge cases directly rather than trusting a fluent summary.
+- **Verified supporting evidence:** [Portfolio case study](https://anuj-iitk.pages.dev/#grounding-assistant) *(coursework case study)*
 
-### Architecture Overview
+### 6. English to Hindi and Bengali
+- **Problem addressed:** Measuring translation quality for morphologically rich Indian languages where word endings shift across predictions.
+- **Technical approach:** Neural machine translation evaluated with both token-sequence (`BLEU`) and character-sequence (`chrF`) metrics.
+- **Personal implementation:** Trained English-to-Hindi and English-to-Bengali models and analyzed metric differences across outputs.
+- **Technologies used:** Python, NMT, BLEU, chrF.
+- **Key learning or engineering insight:** Shared stems produce character-level matches even when word endings differ, and simultaneous changes in model size and tokenization limit cross-run attribution.
+- **Verified supporting evidence:** [cs779-reports.pdf](https://github.com/Anuj52/Neural-Machine-Translation-for-Indian-Languages-Report/blob/814214bc1d9f3cd857d1b825632681695047ebc8/cs779-reports.pdf)
+
+### 7. Reinforcement learning in HackBio
+- **Problem addressed:** Building testable PyTorch RL agent logic inside a team bacterial-evolution simulator.
+- **Technical approach:** Policy/value agent module verified through focused unit tests covering tensor shapes, replay buffer behavior, action selection, and reward shaping.
+- **Personal implementation:** Built the RL agent (`rl_agent.py`) and unit tests (`tests/test_rl_agent.py`) checking output shape/NaNs, replay capacity, sampling size, single vs. batch action selection, and survival/division/death rewards.
+- **Technologies used:** PyTorch, Python, unit testing, agent simulation.
+- **Key learning or engineering insight:** Testing numerical invariants (shapes, NaN guards, buffer capacity, reward signs) separately catches silent RL bugs before long simulation runs.
+- **Verified supporting evidence:** [test_rl_agent.py](https://github.com/Anuj52/HackBio/blob/7195a0eac5d56384dab9608ded5337afada2be1f/tests/test_rl_agent.py) · [rl_agent.py](https://github.com/Anuj52/HackBio/blob/7195a0eac5d56384dab9608ded5337afada2be1f/rl_agent.py)
+
+### 8. Comparing feature representations
+- **Problem addressed:** Testing whether combining embeddings with additional engineered feature sets improves classification performance.
+- **Technical approach:** Team study comparing embeddings alone against combined feature sets across validation splits.
+- **Personal implementation:** Reduced embedding dimensions with PCA before fitting the support vector machine and documented the comparison against logistic regression on combined features.
+- **Technologies used:** Python, PCA, SVM, Logistic Regression.
+- **Key learning or engineering insight:** Changing both the feature set and classifier in the same experiment confounds attribution; isolate one variable per run to measure real feature gains.
+- **Verified supporting evidence:** [Project_report.pdf](https://github.com/Anuj52/cs771-project/blob/ccba7debad8e7cfe0687ac73059284b08f18e255/Project_report.pdf)
+
+### 9. Google Trends visual analytics
+- **Problem addressed:** Exploring how apparent trends in regional search interest shift when changing the selected date range.
+- **Technical approach:** Linked map-and-timeline visualization keeping the selected region fixed while varying the date window.
+- **Personal implementation:** Built a Flask endpoint serving coordinated data to both interactive JavaScript views.
+- **Technologies used:** Python, Flask, JavaScript, visual analytics.
+- **Key learning or engineering insight:** Linked interactive views expose date-range sensitivity immediately compared with static aggregate charts.
+- **Verified supporting evidence:** [CS-661_project](https://github.com/Anuj52/CS-661_project/tree/f1cfecde9ec2033437d13a922296c09517d7cdd2/Visual%20Analytics%20System%20based%20on%20Google%20Trends%20Visualization)
+
+### 10. Inventory and orders
+- **Problem addressed:** Coordinating product stock tracking and order workflows in a full-stack web application.
+- **Technical approach:** Structured frontend/backend CRUD workflow for inventory items and order lifecycle management.
+- **Personal implementation:** Built end-to-end inventory and order management features.
+- **Technologies used:** Full-stack web stack.
+- **Key learning or engineering insight:** Keeping order and stock state transitions consistent reduces mismatch bugs across user views.
+- **Verified supporting evidence:** [inventory-management-system](https://github.com/Anuj52/inventory-management-system/tree/1d83972f31dea704e9e8c8cbfcf16875b3b09215)
+
+### 11. SuperDoc equation import
+- **Problem addressed:** Preserving mathematical equations faithfully when importing DOCX documents into the editor.
+- **Technical approach:** Targeted open-source contribution inside `superdoc/docx-editor`.
+- **Personal implementation:** Implemented and submitted equation-import handling via pull request.
+- **Technologies used:** TypeScript, DOCX parsing, open-source workflow.
+- **Key learning or engineering insight:** Small, well-scoped fixes against existing document-editor abstractions are easier for maintainers to review and keep regression-free.
+- **Verified supporting evidence:** [PR #2784](https://github.com/superdoc/docx-editor/pull/2784) · [Changed files](https://github.com/superdoc/docx-editor/pull/2784/files)
+
+### 12. Networking lab
+- **Problem addressed:** Tracking per-client socket connections, TCP handshakes, and DNS resolution from first principles.
+- **Technical approach:** Modular systems exercises covering concurrent message routing, handshake simulation, and DNS lookup.
+- **Personal implementation:** Built a multithreaded C++ chat server supporting groups and private messages alongside TCP handshake and DNS resolver labs.
+- **Technologies used:** C++, TCP, Sockets, DNS, multithreading.
+- **Key learning or engineering insight:** Explicit connection lookup highlights how disconnected clients affect private-message routing under concurrency.
+- **Verified supporting evidence:** [Chat Server](https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/Chat%20Server%20with%20Groups%20and%20Private%20Messages-A1) · [TCP](https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/tcp-handshake-simulator) · [DNS](https://github.com/Anuj52/cs425-project/tree/8a2d288d21634412d00bdad3ca54f8de0757504c/DNS%20Resolver)
+
+*Three older public projects (`election-dashboard`, `pdf-tools-gui`, `Black-Friday-Sales-Data-Analysis`) remain preserved separately inside the collapsible **Earlier work (3)** section.*
+
+## Technology Stack
+
+Verified directly from `package.json`:
+
+- **Framework & Language:** React `^18.2.0`, React DOM `^18.2.0`, TypeScript `~5.9.3`
+- **Build & Styling:** Vite `^7.2.4`, Tailwind CSS `^4.1.17` (`@tailwindcss/postcss`), PostCSS `^8.5.6`, Autoprefixer `^10.4.22`
+- **UI & Contact:** `lucide-react` `^0.395.0`, `@emailjs/browser` `^4.4.1` (with `mailto:` fallback)
+- **Linting & Tooling:** ESLint `^9.39.1`, `typescript-eslint` `^8.46.4`, `scripts/design-tokens.mjs`
+- **Fonts:** `Inter` (display/headings), `DM Sans` (body/controls), `Lora` (legal excerpts), `DM Mono` (offsets/labels)
+
+## System Architecture
 
 ```mermaid
 flowchart TD
-  subgraph Data["src/data/ & src/styles/"]
+  subgraph Sources["Data & Tokens (src/data/, src/styles/)"]
     CC["courtCases.json / .ts"]
     SW["selectedWork.json / .ts"]
     PI["projectIndex.json / .ts"]
@@ -88,7 +170,7 @@ flowchart TD
     TK["styles/tokens.css + index.css"]
   end
 
-  subgraph App["React App (src/App.tsx)"]
+  subgraph Shell["React Application (src/App.tsx)"]
     NB["Navbar + Theme Toggle"]
     HR["Hero + Open to work Badge"]
     CT["CourtInType"]
@@ -96,8 +178,8 @@ flowchart TD
     TP["TracePaths (SVG)"]
     MP["MagnifierPopover (Canvas)"]
     SEL["SelectedWork + ProjectIndex"]
-    SKC["Skills"]
-    AB["About + CourseworkSelector"]
+    SKC["Skills (13 rows)"]
+    AB["About + CourseworkSelector (7)"]
     CO["Contact + ContactForm"]
   end
 
@@ -108,112 +190,111 @@ flowchart TD
   SW --> SEL
   PI --> SEL
   SK --> SKC
-  TK --> App
+  TK --> Shell
 
   HR --> CT
   CT --> CA
   CT --> TP
   CT --> MP
-  SKC -->|"Jump & return hash"| SEL
-  AB -->|"Coursework jump & return"| SEL
+  SKC -->|"Jump & return #skills"| SEL
+  AB -->|"Coursework jump & return #about"| SEL
 ```
 
-### Structure
-```text
-src/
-├── assets/court/        # Courthouse engraving, grain, guides, type mask, AC mark
-├── components/
-│   ├── court/           # AcMark, CourtInType, CourthouseArt, MagnifierPopover, TracePaths
-│   ├── work/            # SelectedWork, ProjectIndex, RoleConnector, figures, CourseworkSelector, SkillExample
-│   ├── Navbar.tsx       # Navigation, theme switch, GitHub, Email me
-│   ├── Hero.tsx         # Identity masthead, Open to work badge, CourtInType mount
-│   ├── OpenSource.tsx   # SuperDoc contribution section
-│   ├── Skills.tsx       # 13 evidence-linked skill rows
-│   ├── About.tsx        # Education & 7-course interactive selector
-│   ├── Contact.tsx      # Reachable mailto:, copy email, expandable EmailJS form
-│   └── Footer.tsx       # Minimal footer and back-to-top link
-├── data/                # Structured JSON sources + typed TypeScript resolvers
-├── styles/tokens.css    # Paper & Blueprint palette tokens, spacing, radius, type scale
-├── constants.ts         # Public contact links & Earlier work records
-├── index.css            # Base styles, court & availability semantic variables
-└── App.tsx              # Root layout and theme persistence
-docs/images/             # Verified production screenshots referenced by this README
-design/                  # Generated contrast-report.md, tokens.json, swatches/*.svg
-scripts/design-tokens.mjs
-```
+## Interactive Features
 
-### Engineering Notes
-- **Canvas Rendering & Performance**: `CourthouseArt.tsx` composites engraving layers and clipped text only when state or theme changes (zero idle redraw loops). `MagnifierPopover.tsx` crops the existing composite canvas without spawning extra canvas allocations per drag frame.
-- **Theme & Design Token System**: `src/styles/tokens.css` defines `Paper` (default) and `Blueprint` (`data-theme="warm-ink"`). `npm run tokens:check` validates all 28 foreground/background contrast pairs per palette (`4.5:1` text, `3:1` UI).
-- **Navigation & URL State**: Hash/query coordination in `SelectedWork.tsx` preserves `?source`, `?role`, and `?q` across `#skills`, `#about`, `#projects`, and project anchors while leaving the URL untouched during passive scrolling.
+- **Role-based project discovery:** Reorders the 12 curated projects across `Research / RA`, `ML Engineering`, `GenAI`, `Data Science`, `Data Analytics`, `Full-stack`, and `All projects` with live text search.
+- **Shareable URL restoration:** Preserves `?source`, `?role`, and `?q` across `#projects`, `#skills`, `#about`, and project anchors, leaving the URL unchanged during passive scrolling.
+- **Bi-directional Skills & Coursework jumps:** Selecting a proof link from `#skills` or `#about` navigates straight to the target project and returns focus to the originating link on Back.
+- **Configurable Open to work badge:** Single boolean toggle (`openToWork`) inside `src/data/profile.json`; setting it to `false` removes the badge with zero leftover gap.
+- **Dual themes:** Paper (default) and Blueprint (`data-theme="warm-ink"`) persisted in `localStorage`.
 
----
+## Accessibility and Performance
+
+- **Contrast verification:** `npm run tokens:check` validates 28 foreground/background pairs per palette against WCAG AA/AAA thresholds (`4.5:1` text, `3:1` UI).
+- **Keyboard & ARIA:** Full `Tab`, `Enter`, `Space`, `Escape`, `ArrowLeft`/`ArrowRight`, `Home`/`End` support, visible `:focus-visible` outlines, `aria-expanded`, `aria-pressed`, `aria-controls`, and `44px` minimum hit areas.
+- **Reduced motion:** Respects `prefers-reduced-motion: reduce` with instant transitions and discrete `Next view` stepping.
+- **Canvas efficiency:** `CourthouseArt.tsx` avoids idle redraw loops; `MagnifierPopover.tsx` crops from the existing composite canvas without allocating new canvases on drag frames.
+- **Responsive stability:** Verified with zero horizontal overflow in both themes down to `320px`.
 
 ## Local Development
 
-### Prerequisites
-- Node.js `22+` (verified on `v22.14.0`) and npm `11+` (verified on `11.2.0`)
+**Prerequisites:** Node.js `22+` (verified on `v22.14.0`) and npm `11+` (verified on `11.2.0`).
 
-### Commands
 ```bash
 npm ci                 # Install locked dependencies
-npm run dev            # Start Vite development server
-npm run tokens:check   # Validate WCAG contrast pairs & design/ exports
+npm run dev            # Start Vite dev server
+npm run tokens:check   # Validate WCAG contrast pairs and design/ exports
 npm run lint           # Run ESLint across the repository
-npm run build          # Type-check (tsc -b) and build production dist/
-npm run preview        # Serve the built dist/ bundle locally
+npm run build          # Type-check (tsc -b) and build dist/
+npm run preview        # Preview dist/ locally
+npm run tokens         # Regenerate design/ exports from src/styles/tokens.css
 ```
 
-To regenerate `design/` exports after editing `src/styles/tokens.css`:
-```bash
-npm run tokens
-```
+Optional EmailJS configuration (never commit `.env`):
 
-Optional EmailJS form variables (never commit `.env`):
 ```env
 VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
----
+## Project Structure
+
+```text
+src/
+├── assets/court/        # Engraved courthouse layers, grain, guides, type mask, AC mark
+├── components/
+│   ├── court/           # AcMark, CourtInType, CourthouseArt, MagnifierPopover, TracePaths
+│   ├── work/            # SelectedWork, ProjectIndex, RoleConnector, CourseworkSelector, figures
+│   ├── Navbar.tsx       # Navigation, theme switch, GitHub, Email me
+│   ├── Hero.tsx         # Identity masthead, Open to work badge, CourtInType mount
+│   ├── OpenSource.tsx   # SuperDoc contribution section
+│   ├── Skills.tsx       # 13 evidence-linked skill rows
+│   ├── About.tsx        # IIT Kanpur degree & 7-course selector
+│   ├── Contact.tsx      # mailto:, copy email, expandable EmailJS form
+│   └── Footer.tsx       # Minimal footer & back-to-top link
+├── data/                # Structured JSON content + typed TypeScript resolvers
+├── styles/tokens.css    # Paper & Blueprint design tokens
+├── constants.ts         # Public Gmail contact, social links, Earlier work records
+├── index.css            # Base styles, court & availability badge variables
+└── App.tsx              # Root layout and theme persistence
+docs/images/             # Verified production screenshots referenced by this README
+design/                  # Generated contrast report, tokens.json, swatches, og-image.html
+scripts/design-tokens.mjs
+```
 
 ## Content Management
 
-| What to Update | Source File |
+| Content | File |
 | --- | --- |
-| **Open to work badge (`openToWork`, `label`)** | `src/data/profile.json` |
-| **About text, education & 7 courses** | `src/data/profile.json` |
-| **Contact copy & labels** | `src/data/profile.json` |
-| **Primary public email & social links** | `src/constants.ts`, `index.html` (JSON-LD & `<noscript>`) |
-| **Court in Type excerpts & prepared task spans** | `src/data/courtCases.json` |
-| **Selected Work stories & evidence links** | `src/data/selectedWork.json` |
-| **Role orders, project index & additional projects** | `src/data/projectIndex.json` |
-| **Skills & linked proof records** | `src/data/skills.json` |
-| **Theme colors & availability badge colors** | `src/styles/tokens.css`, `src/index.css` |
-
----
+| Availability badge (`openToWork`, `label`) | `src/data/profile.json` |
+| About bio, education & 7 courses | `src/data/profile.json` |
+| Contact labels & intent line | `src/data/profile.json` |
+| Public Gmail address & social URLs | `src/constants.ts`, `index.html` |
+| Court in Type excerpts & offsets | `src/data/courtCases.json` |
+| Selected Work case studies & evidence | `src/data/selectedWork.json` |
+| Role priorities, index & additional projects | `src/data/projectIndex.json` |
+| Skills & linked evidence | `src/data/skills.json` |
+| Palette & badge tokens | `src/styles/tokens.css`, `src/index.css` |
 
 ## Deployment
 
-| Platform | Role | Hosting Setup | Canonical Origin |
+| Platform | Role | Setup | Canonical Origin |
 | --- | --- | --- | --- |
-| **Cloudflare Pages** | **Primary** | Free-tier static Direct Upload (`anuj-iitk` → `https://anuj-iitk.pages.dev/`) | `https://anuj-iitk.pages.dev/` |
-| **Vercel** | **Secondary mirror** | Existing independent project (`https://my-portfolio-blush-psi-24.vercel.app/`) | `https://anuj-iitk.pages.dev/` |
+| **Cloudflare Pages** | **Primary** | Free-tier static Direct Upload (`anuj-iitk`) | `https://anuj-iitk.pages.dev/` |
+| **Vercel** | **Secondary mirror** | Independent existing project (`my-portfolio-blush-psi-24.vercel.app`) | `https://anuj-iitk.pages.dev/` |
 
-### Keeping Both Websites Synchronized
+### Synchronization Workflow
 1. Run `npm run tokens:check && npm run lint && npm run build`.
-2. Deploy to **Vercel** via the existing connected branch/workflow to update the secondary mirror.
-3. Package the **contents** of `dist/` (with `index.html` at the ZIP root next to `assets/`) and upload it via **Cloudflare Pages → `anuj-iitk` → Create deployment → Upload assets**.
-4. Verify both live URLs independently (HTTPS `200`, `Open to work` badge, Paper/Blueprint themes, courthouse magnifier, projects/search, and zero console errors).
-
----
+2. Deploy to **Vercel** via the connected repository workflow to keep the secondary mirror synchronized.
+3. Archive the **contents** of `dist/` (`index.html` at ZIP root next to `assets/`) and upload via **Cloudflare Pages → `anuj-iitk` → Create deployment → Upload assets**.
+4. Verify both live URLs independently (HTTPS `200`, `Open to work` badge, Paper & Blueprint themes, courthouse magnifier, projects/search, canonical tag, and zero console errors).
 
 ## Contact
 
-- **Portfolio:** [https://anuj-iitk.pages.dev/#contact](https://anuj-iitk.pages.dev/#contact)
+- **Primary Portfolio:** [https://anuj-iitk.pages.dev/#contact](https://anuj-iitk.pages.dev/#contact)
 - **Email:** [anujmtr07@gmail.com](mailto:anujmtr07@gmail.com)
 - **GitHub:** [https://github.com/Anuj52](https://github.com/Anuj52)
 - **LinkedIn:** [https://www.linkedin.com/in/anuj-chaudhary-44907421b/](https://www.linkedin.com/in/anuj-chaudhary-44907421b/)
 
-*(Note: No software license file is included in this repository.)*
+*(No software license file is included in this repository.)*
